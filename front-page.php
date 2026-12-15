@@ -3,13 +3,13 @@
 	<?php
 	get_template_part( 'template-parts/sections/home/hero' );
 	get_template_part( 'template-parts/sections/home/courses' );
-	get_template_part( 'template-parts/sections/home/about' );
-	get_template_part( 'template-parts/sections/home/questions' );
+	get_template_part( 'template-parts/sections/home/tradition' );
+	get_template_part( 'template-parts/sections/home/learn' );
+	get_template_part( 'template-parts/sections/home/teacher' );
+	get_template_part( 'template-parts/sections/home/how' );
+	get_template_part( 'template-parts/sections/home/certificate' );
 	get_template_part( 'template-parts/sections/home/mission' );
-	get_template_part( 'template-parts/sections/home/events' );
-	get_template_part( 'template-parts/sections/home/books' );
-	get_template_part( 'template-parts/sections/home/astrology' );
-	get_template_part( 'template-parts/sections/home/faq' );
+	get_template_part( 'template-parts/sections/home/contact' );
 	?>
 </main>
 <?php get_footer(); ?>

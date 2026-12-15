@@ -57,23 +57,23 @@
 	</div>
 	<div class="site-width hero__content">
 		<div class="hero__inner">
-				<div class="hero__brandline" aria-label="<?php esc_attr_e( 'Jyotisha - Authentic Vedic Astrology', 'oac-theme' ); ?>">
+				<div class="hero__brandline" aria-label="<?php esc_attr_e( 'Jyotisha - Online Vedic Astrology Education', 'oac-theme' ); ?>">
 					<span class="hero__brandline-mark" aria-hidden="true"></span>
 					<span class="hero__brandline-name"><?php esc_html_e( 'ज्योतिष', 'oac-theme' ); ?></span>
 					<span class="hero__brandline-divider" aria-hidden="true"></span>
-					<span class="hero__brandline-copy"><?php esc_html_e( 'JYOTISHA · AUTHENTIC VEDIC ASTROLOGY', 'oac-theme' ); ?></span>
+					<span class="hero__brandline-copy"><?php esc_html_e( 'ONLINE VEDIC ASTROLOGY EDUCATION', 'oac-theme' ); ?></span>
 				</div>
-				<h1 id="hero-title"><?php esc_html_e( 'The Ancient Science of', 'oac-theme' ); ?> <span class="hero__jyotisha">Jyotisha</span><?php esc_html_e( ', Made for Modern Minds', 'oac-theme' ); ?></h1>
-				<p class="hero__intro"><?php esc_html_e( 'Learn classical Vedic Astrology with Dr. Ravi Rao: authentic foundations, practical application, and a format that fits your life.', 'oac-theme' ); ?></p>
+				<h1 id="hero-title"><?php esc_html_e( 'Study Vedic Astrology', 'oac-theme' ); ?> (<span class="hero__jyotisha">Jyotisha</span>): <?php esc_html_e( 'From Foundations to Professional Practice', 'oac-theme' ); ?></h1>
+				<p class="hero__intro"><?php esc_html_e( 'Structured online courses with Dr. Ravi Rao. Study Jyotisha for personal and family use, or prepare for practice as an astrologer.', 'oac-theme' ); ?></p>
 				<div class="hero__actions">
 					<a class="journey-btn" href="<?php echo esc_url( home_url( '/our-courses/' ) ); ?>">
-						<span class="journey-btn__label"><?php esc_html_e( 'Begin Your Journey', 'oac-theme' ); ?></span>
+						<span class="journey-btn__label"><?php esc_html_e( 'Explore Courses', 'oac-theme' ); ?></span>
 						<span class="journey-btn__icon" aria-hidden="true">
 							<i class="fa-solid fa-arrow-right"></i>
 						</span>
 					</a>
 					<a class="hero__mission-btn" href="#mission">
-						<span class="hero__mission-btn__label"><?php esc_html_e( 'Discover our mission', 'oac-theme' ); ?></span>
+						<span class="hero__mission-btn__label"><?php esc_html_e( 'Explore the Tradition', 'oac-theme' ); ?></span>
 						<span class="hero__mission-btn__icon" aria-hidden="true">
 							<i class="fa-solid fa-arrow-right"></i>
 						</span>
