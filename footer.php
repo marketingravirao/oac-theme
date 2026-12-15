@@ -1,7 +1,7 @@
 <footer class="site-footer" id="contact">
 	<div class="site-width footer__grid">
 		<div class="footer__brand">
-			<img src="<?php echo esc_url( oac_upload_url( '2025/03/cropped-Astro-Class-Logo-png.png' ) ); ?>" alt="Online Astrology Classes" width="180" height="43" loading="lazy">
+			<img src="<?php echo esc_url( get_theme_file_uri( '/assets/images/oac-logo.png' ) ); ?>" alt="Online Astrology Classes" width="180" height="43" loading="lazy">
 			<p><?php esc_html_e( 'Join our online courses and access astrology education from anywhere in the world — including Asia, Europe, North America, South America, Africa, Australia, and even Antarctica.', 'oac-theme' ); ?></p>
 		</div>
 		<nav class="footer__explore" aria-label="<?php esc_attr_e( 'Explore', 'oac-theme' ); ?>">

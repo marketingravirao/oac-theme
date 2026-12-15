@@ -39,7 +39,7 @@
 <header class="site-header" data-scroll-header>
 	<div class="site-width site-header__inner">
 		<a class="brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="<?php esc_attr_e( 'Online Astrology Classes home', 'oac-theme' ); ?>">
-			<img src="<?php echo esc_url( oac_upload_url( '2025/03/cropped-Astro-Class-Logo-png.png' ) ); ?>" alt="Online Astrology Classes" width="190" height="46">
+			<img src="<?php echo esc_url( get_theme_file_uri( '/assets/images/oac-logo.png' ) ); ?>" alt="Online Astrology Classes" width="190" height="46">
 		</a>
 			<button class="menu-toggle" type="button" aria-controls="main-menu" aria-expanded="false">
 				<span class="menu-toggle__label"><?php esc_html_e( 'Open menu', 'oac-theme' ); ?></span>
