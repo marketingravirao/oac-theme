@@ -101,7 +101,7 @@
 			return;
 		}
 
-		const releaseDuration = mobileQuery.matches ? 180 : 500;
+		const releaseDuration = 500;
 		transitionHandler = (event) => {
 			if (event.target === header && event.propertyName === 'transform') {
 				finish();

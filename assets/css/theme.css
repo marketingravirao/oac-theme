@@ -195,7 +195,7 @@ a {
 
 .site-header,
 .site-header-group {
-    z-index: 2;
+    z-index: 5000;
     position: relative;
 }
 
@@ -690,10 +690,12 @@ h2 {
 
 .site-header.is-scroll-fixed {
     position: fixed;
-    z-index: 1000;
+    z-index: 5000;
     inset: 0 0 auto;
     transform: translateY(-100%);
-    transition: transform 0.38s var(--ease-standard);
+    will-change: transform;
+    backface-visibility: hidden;
+    transition: transform 0.5s var(--ease-standard);
 }
 
 .site-header.is-scroll-preparing {
@@ -1175,8 +1177,20 @@ h2 {
 }
 
 @media (max-width: 42.5rem) {
+    .menu-toggle {
+        z-index: 6000;
+    }
+
+    .mobile-menu__backdrop {
+        z-index: 4998;
+    }
+
+    .main-nav {
+        z-index: 4999;
+    }
+
     .site-header.is-scroll-fixed {
-        transition-duration: 0.18s;
+        transition-duration: 0.5s;
     }
 
     .footer__grid .footer__contact .footer__contact-item,
