@@ -60,11 +60,17 @@ get_header();
 						</div>
 					</div>
 					<div class="hero-south-kundli" aria-hidden="true">
-						<img src="<?php echo esc_url( get_theme_file_uri( '/assets/images/hero-south-kundli.jpg' ) ); ?>" alt="">
+						<img src="<?php echo esc_url( get_theme_file_uri( '/assets/images/card-sky.jpg' ) ); ?>" alt="">
 						<svg viewBox="0 0 220 220">
 							<g stroke="#F5EDE2" stroke-width="1.1" fill="none">
 								<rect x="10" y="10" width="200" height="200"></rect>
 								<path d="M10,60H210M10,160H210M60,10V210M160,10V210M10,110H60M160,110H210M110,10V60M110,160V210"></path>
+							</g>
+							<line x1="60" y1="10" x2="78" y2="28" stroke="#E0614A" stroke-width="1.8"></line>
+							<g fill="#F5EDE2" text-anchor="middle" font-size="14" font-style="italic">
+								<text x="35" y="40">Pi</text><text x="88" y="42">Ar</text><text x="135" y="40">Ta</text><text x="185" y="40">Ge</text>
+								<text x="35" y="90">Aq</text><text x="185" y="90">Cn</text><text x="35" y="140">Cp</text><text x="185" y="140">Le</text>
+								<text x="35" y="190">Sg</text><text x="85" y="190">Sc</text><text x="135" y="190">Li</text><text x="185" y="190">Vi</text>
 							</g>
 							<text x="110" y="106" text-anchor="middle" fill="#F5EDE2" font-size="26" font-style="italic">Kundli</text>
 							<text x="110" y="126" text-anchor="middle" fill="#C9CFE6" font-size="8" letter-spacing="2">SOUTH INDIAN</text>
@@ -95,10 +101,10 @@ get_header();
 						)
 					);
 					$levels = array(
-						array( '१', 'Level 1, Foundations', 'Predictive Astrologer', 'The 27 nakshatras, signs, planets, ascendants and houses, with horary astrology and birth numbers.', '₹9,500', '13 lessons' ),
-						array( '२', 'Level 2, Practice', 'Professional Astrologer', 'House judgment, planetary periods, Muhurta and a complete method for interpreting the birth chart.', '₹12,500', '13 lessons' ),
-						array( '३', 'Level 3, Mastery', 'Master of Astrology', 'Advanced calculations, divisional charts, transits and classical predictive techniques for professional practice.', '₹15,000', '13 lessons' ),
-						array( '४', 'Level 4, Mastery', 'Guru of Astrology', 'Jaimini, Tajika, Prashna and Medini: refine your reading with the full range of Jyotisha systems.', '₹25,000', '13 lessons' ),
+						array( '१', 'Level 1, Foundations', 'Predictive Astrologer', 'The 27 nakshatras, the signs, planets, ascendants and houses, with horary astrology and birth numbers.', '₹9,500', '13 lessons' ),
+						array( '२', 'Level 2, Interpretation', 'Professional Astrologer', 'Astronomy and the history of Vedic astrology, the houses and their judgement, and marriage matching.', '₹12,500', '11 lessons' ),
+						array( '३', 'Level 3, Calculation and Timing', 'Master of Astrology', 'Panchanga and Muhurta, horoscope casting, Vimshottari Dasha, Shadbala, mundane astrology and the Tajika system.', '₹15,000', '17 lessons' ),
+						array( '४', 'Level 4, Specialisation', 'Guru of Astrology', 'Includes advanced modules such as transits (Gochar and Kakshya), divisional charts, Ashtakavarga, medical astrology and Jaimini astrology.', '₹25,000', '11 lessons' ),
 					);
 					$index = 0;
 					while ( $courses_query->have_posts() ) :
@@ -120,7 +126,7 @@ get_header();
 								</svg>
 							</div>
 							<div class="c-num"><span class="deva"><?php echo esc_html( $level[0] ); ?></span><em><?php echo esc_html( $level[1] ); ?></em></div>
-							<h3><?php the_title(); ?></h3>
+							<h3><?php echo esc_html( $level[2] ); ?></h3>
 							<p><?php echo esc_html( $level[3] ); ?></p>
 							<div class="c-pr"><b><?php echo esc_html( $level[4] ); ?></b><span><?php echo esc_html( $level[5] ); ?></span></div>
 							<div class="c-act">
@@ -129,6 +135,11 @@ get_header();
 							</div>
 						</article>
 					<?php endwhile; ?>
+				</div>
+				<div class="c-thr">
+					<div><h3><?php esc_html_e( 'Complete Path', 'oac-theme' ); ?></h3><p><?php esc_html_e( 'All four levels, 15% off', 'oac-theme' ); ?></p></div>
+					<div><b class="big">₹52,700</b></div>
+					<div><a class="btn" href="#path"><?php esc_html_e( 'Enrol in Complete Path', 'oac-theme' ); ?></a></div>
 				</div>
 			</div>
 		</div>
@@ -207,6 +218,44 @@ get_header();
 				</ul>
 			</div>
 		</div>
+		<div class="wrap c-vids">
+			<div class="c-vhead">
+				<div><h3><?php esc_html_e( 'Short videos with Dr. Ravi Rao', 'oac-theme' ); ?></h3><p><?php esc_html_e( 'A few minutes on one idea of Jyotisha at a time.', 'oac-theme' ); ?></p></div>
+				<div class="c-vnav">
+					<button type="button" class="c-vprev" aria-label="<?php esc_attr_e( 'Previous videos', 'oac-theme' ); ?>" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+					<button type="button" class="c-vnext" aria-label="<?php esc_attr_e( 'Next videos', 'oac-theme' ); ?>"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+				</div>
+			</div>
+			<ul class="c-vtrack" aria-label="<?php esc_attr_e( 'Short videos', 'oac-theme' ); ?>">
+				<li><button class="c-vcard" type="button" aria-label="<?php esc_attr_e( 'Play: An Invitation to Jyotisha', 'oac-theme' ); ?>"><img src="<?php echo esc_url( get_theme_file_uri( '/assets/images/ravi-rao-lecture.jpg' ) ); ?>" alt=""><i class="c-vplay" aria-hidden="true"><b></b></i></button><p><?php esc_html_e( 'An Invitation to Jyotisha', 'oac-theme' ); ?></p></li>
+				<?php
+				$video_titles = array(
+					'Your Sign May Not Be What You Think',
+					'The 27 Nakshatras: the Zodiac of the Moon',
+					'Dasha: the Timeline of a Life',
+					'Muhurta: the Power of the Right Moment',
+					'Prashna: an Answer from the Moment of the Question',
+					'The Charts of Nations',
+					'Fate or Free Will?',
+					'How to Learn Jyotisha',
+				);
+				foreach ( $video_titles as $video_index => $video_title ) :
+				?>
+					<li><button class="c-vcard" type="button" aria-label="<?php echo esc_attr( sprintf( 'Play: %s', $video_title ) ); ?>"><span class="slot">video <?php echo esc_html( $video_index + 2 ); ?></span><i class="c-vplay" aria-hidden="true"><b></b></i></button><p><?php echo esc_html( $video_title ); ?></p></li>
+				<?php endforeach; ?>
+			</ul>
+		</div>
+		<script>
+		(function(){
+			var track=document.querySelector('.c-vtrack'); if(!track) return;
+			var prev=document.querySelector('.c-vprev'), next=document.querySelector('.c-vnext');
+			function step(){var item=track.querySelector('li'); return item ? item.getBoundingClientRect().width+24 : 300;}
+			function update(){prev.disabled=track.scrollLeft<4; next.disabled=track.scrollLeft+track.clientWidth>=track.scrollWidth-4;}
+			prev.addEventListener('click',function(){track.scrollBy({left:-step(),behavior:'smooth'});});
+			next.addEventListener('click',function(){track.scrollBy({left:step(),behavior:'smooth'});});
+			track.addEventListener('scroll',update,{passive:true}); window.addEventListener('resize',update); update();
+		})();
+		</script>
 	</section>
 
 	<section class="c-sec c-light" id="how">
@@ -223,6 +272,8 @@ get_header();
 				<li><span class="deva">३</span><span><?php esc_html_e( 'Log in', 'oac-theme' ); ?></span></li>
 				<li><span class="deva">४</span><span><?php esc_html_e( 'Start learning', 'oac-theme' ); ?></span></li>
 			</ol>
+			<p class="c-intro c-note"><?php esc_html_e( 'All lessons are recorded videos, so you can study at your own pace on a computer, tablet or phone. Each course gives you 6 months of access.', 'oac-theme' ); ?></p>
+			<ul class="c-chips"><li><?php esc_html_e( 'Multilingual', 'oac-theme' ); ?></li><li><?php esc_html_e( 'Secure online payment', 'oac-theme' ); ?></li></ul>
 		</div>
 	</section>
 
@@ -230,15 +281,34 @@ get_header();
 		<div class="wrap c-crt">
 			<div>
 				<h2><?php esc_html_e( 'Certificates and Diploma', 'oac-theme' ); ?></h2>
-				<p class="c-intro"><?php esc_html_e( 'Each course ends with a digital certificate upon completion. A diploma from Jyotish-Yoga Sastra University is available on individual request.', 'oac-theme' ); ?></p>
-				<a class="lk" href="#contact"><?php esc_html_e( 'Ask about the diploma', 'oac-theme' ); ?></a>
+				<p class="c-intro"><?php esc_html_e( 'Each course ends with a digital certificate upon completion. A diploma from Jyotish-Yoga Sastra University is available on individual request. Contact us and we will explain the requirements.', 'oac-theme' ); ?></p>
+				<a class="lk" href="#certificate"><?php esc_html_e( 'Ask about the diploma', 'oac-theme' ); ?></a>
 			</div>
-			<div class="c-frame"><div class="c-cert"><small>Online Astrology Classes</small><h4><?php esc_html_e( 'Certificate of Completion', 'oac-theme' ); ?></h4><b><?php esc_html_e( 'Student Name', 'oac-theme' ); ?></b><span><?php esc_html_e( 'Level 1, Predictive Astrologer, 13 video lessons', 'oac-theme' ); ?></span></div></div>
+			<div class="c-frame">
+				<div class="c-cert">
+					<small>Online Astrology Classes</small><h4><?php esc_html_e( 'Certificate of Completion', 'oac-theme' ); ?></h4><b><?php esc_html_e( 'Student Name', 'oac-theme' ); ?></b><span><?php esc_html_e( 'Level 1, Predictive Astrologer, 13 video lessons', 'oac-theme' ); ?></span>
+					<svg class="c-medal" viewBox="0 0 100 100" aria-hidden="true">
+						<defs><radialGradient id="cFoil" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#F3DFA8"></stop><stop offset=".5" stop-color="#C9A45E"></stop><stop offset="1" stop-color="#7A5A26"></stop></radialGradient></defs>
+						<circle cx="50" cy="50" r="47" fill="url(#cFoil)"></circle><circle cx="50" cy="50" r="40" fill="none" stroke="#6E4F1E" stroke-width="1"></circle>
+						<path d="M50 18c4 8 4 14 0 20-4-6-4-12 0-20zM50 82c-4-8-4-14 0-20 4 6 4 12 0 20zM18 50c8-4 14-4 20 0-6 4-12 4-20 0zM82 50c-8 4-14 4-20 0 6-4 12-4 20 0z" fill="#6E4F1E"></path><circle cx="50" cy="50" r="7" fill="#B83F2A"></circle>
+					</svg>
+				</div>
+			</div>
 		</div>
 	</section>
 
 	<section class="c-sec ms dk" id="mission">
 		<div class="ms-stars tw" aria-hidden="true"></div>
+		<svg class="ms-sky" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+			<g fill="none" stroke="#F5EDE2" stroke-linecap="round">
+				<g class="ms-pole ms-r1"><circle cx="1180" cy="60" r="140" stroke-width="2" stroke-dasharray="1 16" opacity=".5"></circle><circle cx="1180" cy="60" r="290" stroke-width="2" stroke-dasharray="1 20" opacity=".4"></circle><circle cx="1180" cy="60" r="480" stroke-width="2" stroke-dasharray="1 24" opacity=".32"></circle></g>
+				<g class="ms-pole ms-r2"><circle cx="1180" cy="60" r="210" stroke-width="1.4" stroke-dasharray="190 3000" opacity=".5"></circle><circle cx="1180" cy="60" r="385" stroke-width="1.4" stroke-dasharray="260 3000" opacity=".4"></circle><circle cx="1180" cy="60" r="590" stroke-width="1.4" stroke-dasharray="320 4000" opacity=".3"></circle></g>
+				<g class="ms-pole ms-r3"><circle cx="1180" cy="60" r="700" stroke-width="2" stroke-dasharray="1 28" opacity=".25"></circle><circle cx="1180" cy="60" r="820" stroke-width="1.2" stroke-dasharray="240 5000" opacity=".25"></circle></g>
+			</g>
+			<path d="M1180,46 l2,12 12,2 -12,2 -2,12 -2,-12 -12,-2 12,-2z" fill="#fff"></path>
+			<text x="1198" y="38" font-size="9" letter-spacing="2.4" fill="#C9CFE6">DHRUVA · THE POLE STAR</text>
+		</svg>
+		<div class="ms-shoot" aria-hidden="true"></div>
 		<div class="wrap ms-in">
 			<div class="ms-fit">
 				<div class="ms-fig">
@@ -247,14 +317,23 @@ get_header();
 						<img class="drift" src="<?php echo esc_url( get_theme_file_uri( '/assets/images/mission-sky.jpg' ) ); ?>" alt="" loading="lazy">
 						<div class="ms-tint"></div><div class="ms-shade"></div>
 						<svg viewBox="0 0 520 460" width="520" height="460" aria-label="<?php esc_attr_e( 'Constellation of students connected to Dr. Ravi Rao', 'oac-theme' ); ?>">
+							<polygon points="96,112 262,64 430,118 452,280 330,386 68,278" fill="none" stroke="#F5EDE2" stroke-width=".8" stroke-dasharray="2 5" opacity=".5"></polygon>
 							<g class="ms-flow" stroke="#F5EDE2" stroke-width="1.1" fill="none" opacity=".75">
 								<path d="M260,215 L96,112"></path><path d="M260,215 L262,64"></path><path d="M260,215 L430,118"></path>
 								<path d="M260,215 L68,278"></path><path d="M260,215 L452,280"></path><path d="M260,215 L330,386"></path>
 							</g>
 							<circle class="ms-pulse" cx="260" cy="215" r="12" fill="none" stroke="#E0614A" stroke-width="1.4"></circle>
+							<circle class="ms-pulse" cx="260" cy="215" r="12" fill="none" stroke="#E0614A" stroke-width="1.4" style="animation-delay:1.8s"></circle>
+							<circle cx="260" cy="215" r="18" fill="#E0614A" opacity=".25"></circle>
 							<circle cx="260" cy="215" r="7" fill="#fff"></circle>
+							<g fill="#F5EDE2"><circle class="tw" cx="96" cy="112" r="4"></circle><circle class="tw" cx="262" cy="64" r="4" style="animation-delay:1s"></circle><circle class="tw" cx="430" cy="118" r="4" style="animation-delay:2s"></circle><circle class="tw" cx="68" cy="278" r="4" style="animation-delay:3s"></circle><circle class="tw" cx="452" cy="280" r="4" style="animation-delay:4s"></circle><circle class="tw" cx="330" cy="386" r="4" style="animation-delay:5s"></circle></g>
+							<g font-size="9.5" letter-spacing="1.8" fill="#F5EDE2">
+								<text x="108" y="108">MUMBAI</text><text x="262" y="48" text-anchor="middle">LONDON</text><text x="418" y="102" text-anchor="end">MOSCOW</text>
+								<text x="82" y="300">AHMEDABAD</text><text x="440" y="304" text-anchor="end">MADRID</text><text x="342" y="390">PARIS</text><text x="260" y="248" text-anchor="middle" fill="#fff">DR. RAVI RAO</text>
+							</g>
 						</svg>
 						<div class="ms-badge"><span class="tw"></span><?php esc_html_e( 'ONLINE CLASSES', 'oac-theme' ); ?></div>
+						<div class="ms-cap"><b><?php esc_html_e( 'A class, as the sky sees it', 'oac-theme' ); ?></b><small><?php esc_html_e( 'FIG. 3 · ONE SKY, MANY LANGUAGES', 'oac-theme' ); ?></small></div>
 					</div>
 					<div class="ms-sill"></div>
 				</div>
@@ -284,21 +363,55 @@ get_header();
 			<div class="fm-card">
 				<h3><?php esc_html_e( 'Ask a question', 'oac-theme' ); ?></h3>
 				<p class="fm-sub"><?php esc_html_e( 'Tell us a little about yourself and we will help you choose the right level.', 'oac-theme' ); ?></p>
-				<form class="fm" action="<?php echo esc_url( home_url( '/contact-us/' ) ); ?>" method="post">
+				<form class="fm" novalidate aria-label="<?php esc_attr_e( 'Ask a question', 'oac-theme' ); ?>">
 					<div class="fm-grid">
-						<div class="fm-f"><label for="f-name"><?php esc_html_e( 'Name', 'oac-theme' ); ?></label><input id="f-name" name="name" autocomplete="name" required></div>
-						<div class="fm-f"><label for="f-email"><?php esc_html_e( 'Email', 'oac-theme' ); ?></label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-						<div class="fm-f"><label for="f-wa"><?php esc_html_e( 'WhatsApp', 'oac-theme' ); ?> <small>optional</small></label><input id="f-wa" name="whatsapp" type="tel" autocomplete="tel"></div>
+						<div class="fm-f"><label for="f-name"><?php esc_html_e( 'Name', 'oac-theme' ); ?></label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><span class="fm-err" id="e-name"><?php esc_html_e( 'Enter your name', 'oac-theme' ); ?></span></div>
+						<div class="fm-f"><label for="f-email"><?php esc_html_e( 'Email', 'oac-theme' ); ?></label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><span class="fm-err" id="e-email"><?php esc_html_e( 'Enter an email address like name@example.com', 'oac-theme' ); ?></span></div>
+						<div class="fm-f"><label for="f-wa"><?php esc_html_e( 'WhatsApp', 'oac-theme' ); ?> <small>optional</small></label><input id="f-wa" name="whatsapp" type="tel" autocomplete="tel" placeholder="+91 98765 43210"></div>
 						<div class="fm-f"><label for="f-country"><?php esc_html_e( 'Country', 'oac-theme' ); ?> <small>optional</small></label><input id="f-country" name="country" autocomplete="country-name"></div>
-						<fieldset class="fm-f full"><legend><?php esc_html_e( 'Your goal', 'oac-theme' ); ?></legend><div class="fm-chips"><label><input type="radio" name="goal" value="personal" checked><span><?php esc_html_e( 'For myself and my family', 'oac-theme' ); ?></span></label><label><input type="radio" name="goal" value="professional"><span><?php esc_html_e( 'Professional practice', 'oac-theme' ); ?></span></label></div></fieldset>
-						<div class="fm-f full"><label for="f-course"><?php esc_html_e( 'Course', 'oac-theme' ); ?></label><select id="f-course" name="course"><option value=""><?php esc_html_e( 'Not sure yet', 'oac-theme' ); ?></option><option>Level 1: Predictive Astrologer</option><option>Level 2: Professional Astrologer</option><option>Level 3: Master of Astrology</option><option>Level 4: Guru of Astrology</option></select></div>
+						<fieldset class="fm-f full"><legend><?php esc_html_e( 'Your experience with Jyotisha', 'oac-theme' ); ?></legend>
+							<div class="fm-chips">
+								<label><input type="radio" name="experience" value="none" checked><span><?php esc_html_e( 'None yet', 'oac-theme' ); ?></span></label>
+								<label><input type="radio" name="experience" value="basics"><span><?php esc_html_e( 'I know the basics', 'oac-theme' ); ?></span></label>
+								<label><input type="radio" name="experience" value="self-study"><span><?php esc_html_e( 'I study on my own', 'oac-theme' ); ?></span></label>
+								<label><input type="radio" name="experience" value="practise"><span><?php esc_html_e( 'I already practise', 'oac-theme' ); ?></span></label>
+							</div>
+						</fieldset>
+						<fieldset class="fm-f full"><legend><?php esc_html_e( 'Your goal', 'oac-theme' ); ?></legend>
+							<div class="fm-chips">
+								<label><input type="radio" name="goal" value="personal" checked><span><?php esc_html_e( 'For myself and my family', 'oac-theme' ); ?></span></label>
+								<label><input type="radio" name="goal" value="professional"><span><?php esc_html_e( 'Professional practice', 'oac-theme' ); ?></span></label>
+								<label><input type="radio" name="goal" value="unsure"><span><?php esc_html_e( 'Not sure yet', 'oac-theme' ); ?></span></label>
+							</div>
+						</fieldset>
+						<div class="fm-f full"><label for="f-course"><?php esc_html_e( 'Course', 'oac-theme' ); ?></label><select id="f-course" name="course"><option value=""><?php esc_html_e( 'Not sure yet', 'oac-theme' ); ?></option><option>Level 1: Predictive Astrologer</option><option>Level 2: Professional Astrologer</option><option>Level 3: Master of Astrology</option><option>Level 4: Guru of Astrology</option><option>Complete Path</option><option>For organisations</option></select></div>
 						<div class="fm-f full"><label for="f-q"><?php esc_html_e( 'Your question', 'oac-theme' ); ?> <small>optional</small></label><textarea id="f-q" name="question" rows="4"></textarea></div>
 					</div>
-					<label class="fm-ok"><input type="checkbox" name="consent" required><span><?php esc_html_e( 'I agree to the', 'oac-theme' ); ?> <a href="<?php echo esc_url( home_url( '/privacy-policy/' ) ); ?>"><?php esc_html_e( 'Privacy Policy', 'oac-theme' ); ?></a>.</span></label>
+					<label class="fm-ok"><input type="checkbox" name="consent" required aria-describedby="e-ok"><span><?php esc_html_e( 'I agree to the', 'oac-theme' ); ?> <a href="#contact"><?php esc_html_e( 'Privacy Policy', 'oac-theme' ); ?></a>.</span></label>
+					<span class="fm-err" id="e-ok"><?php esc_html_e( 'Please agree to the Privacy Policy to send the form', 'oac-theme' ); ?></span>
 					<button class="btn fm-send" type="submit"><?php esc_html_e( 'Send', 'oac-theme' ); ?></button>
+					<p class="fm-note"><?php esc_html_e( 'We will reply by email, or on WhatsApp if you leave your number.', 'oac-theme' ); ?></p>
 				</form>
+				<div class="fm-done" role="status" aria-live="polite" hidden><h3><?php esc_html_e( 'Thank you', 'oac-theme' ); ?></h3><p><?php esc_html_e( 'Your question has been sent. We will reply by email, or on WhatsApp if you left your number.', 'oac-theme' ); ?></p></div>
 			</div>
 		</div>
+		<script>
+		(function(){
+			var form=document.querySelector('.fsc .fm'); if(!form) return;
+			form.addEventListener('submit',function(event){
+				event.preventDefault();
+				form.classList.add('tried');
+				if(!form.checkValidity()){
+					var invalid=form.querySelector(':invalid');
+					if(invalid) invalid.focus();
+					return;
+				}
+				form.hidden=true;
+				var done=form.parentElement.querySelector('.fm-done');
+				if(done) done.hidden=false;
+			});
+		})();
+		</script>
 	</section>
 </main>
 <?php
