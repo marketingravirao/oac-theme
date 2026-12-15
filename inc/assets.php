@@ -25,6 +25,21 @@ function oac_enqueue_assets() {
 	$nav_pill_script = '/assets/js/nav-pill.js';
 	wp_enqueue_script( 'oac-nav-pill', get_theme_file_uri( $nav_pill_script ), array(), oac_asset_version( $nav_pill_script ), true );
 	wp_script_add_data( 'oac-nav-pill', 'strategy', 'defer' );
+	if ( class_exists( '\\OAC\\Commerce\\Account' ) ) {
+		$account_css = '/assets/css/account.css';
+		wp_enqueue_style( 'oac-account', get_theme_file_uri( $account_css ), array( 'oac-theme' ), oac_asset_version( $account_css ) );
+		$account_script = '/assets/js/customer-auth.js';
+		wp_enqueue_script( 'oac-customer-auth', get_theme_file_uri( $account_script ), array(), oac_asset_version( $account_script ), true );
+		wp_script_add_data( 'oac-customer-auth', 'strategy', 'defer' );
+		wp_localize_script( 'oac-customer-auth', 'oacAuth', array(
+			'ajaxUrl' => admin_url( 'admin-ajax.php' ),
+			'nonce' => wp_create_nonce( 'oac_account' ),
+			'origin' => home_url(),
+			'loginUrl' => home_url( '/login/' ),
+			'cartUrl' => home_url( '/cart/' ),
+			'authenticated' => is_user_logged_in(),
+		) );
+	}
 
 	$is_home = is_front_page();
 	$is_about = is_page_template( 'templates/template-about.php' );

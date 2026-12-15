@@ -33,7 +33,15 @@ $levels = array(
 							<h3><?php echo esc_html( $course['title'] ); ?></h3>
 							<p><?php echo esc_html( $course['copy'] ); ?></p>
 							<div class="c-pr"><b><?php echo esc_html( $course['price'] ); ?></b><span><?php echo esc_html( $course['lessons'] ); ?></span></div>
-							<div class="c-act"><a class="btn" href="<?php echo esc_url( home_url( '/our-courses/' ) ); ?>"><?php esc_html_e( 'Enrol', 'oac-theme' ); ?></a><a class="lk" href="<?php echo esc_url( home_url( '/our-courses/' ) ); ?>"><?php esc_html_e( 'Course details', 'oac-theme' ); ?></a></div>
+							<?php $course_post = get_page_by_title( $course['title'], OBJECT, 'course' ); ?>
+							<div class="c-act">
+								<?php if ( $course_post && function_exists( 'oac_course_action' ) ) : ?>
+									<?php echo oac_course_action( $course_post->ID, is_user_logged_in() ? __( 'Add to Cart', 'oac-theme' ) : __( 'Sign in to Add', 'oac-theme' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+								<?php else : ?>
+									<a class="btn" href="<?php echo esc_url( home_url( '/our-courses/' ) ); ?>"><?php esc_html_e( 'Enrol', 'oac-theme' ); ?></a>
+								<?php endif; ?>
+								<a class="lk" href="<?php echo esc_url( $course_post ? get_permalink( $course_post ) : home_url( '/our-courses/' ) ); ?>"><?php esc_html_e( 'Course details', 'oac-theme' ); ?></a>
+							</div>
 						</article>
 					<?php endforeach; ?>
 				</div>

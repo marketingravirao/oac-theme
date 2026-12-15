@@ -75,6 +75,42 @@
 					</div>
 				</div>
 		</nav>
+		<div class="oac-header-actions" aria-label="<?php esc_attr_e( 'Account and cart', 'oac-theme' ); ?>">
+			<a class="oac-header-cart" href="<?php echo esc_url( home_url( '/cart/' ) ); ?>" aria-label="<?php esc_attr_e( 'View shopping cart', 'oac-theme' ); ?>">
+				<i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+				<span class="oac-header-cart__count" data-oac-cart-count>0</span>
+			</a>
+			<?php if ( class_exists( '\\OAC\\Commerce\\Account' ) && is_user_logged_in() ) : ?>
+				<?php
+				$user = wp_get_current_user();
+				$first_name = trim( (string) get_user_meta( $user->ID, 'first_name', true ) );
+				if ( '' === $first_name ) {
+					$first_name = trim( (string) $user->display_name );
+				}
+				if ( '' === $first_name ) {
+					$first_name = strstr( $user->user_email, '@', true );
+				}
+				$welcome = 'new' === get_user_meta( $user->ID, 'oac_welcome_status', true ) ? __( 'Welcome', 'oac-theme' ) : __( 'Welcome back', 'oac-theme' );
+				?>
+				<details class="oac-account-menu">
+					<summary><?php echo esc_html( $first_name ? $welcome . ', ' . $first_name : __( 'My account', 'oac-theme' ) ); ?></summary>
+					<nav aria-label="<?php esc_attr_e( 'Customer account', 'oac-theme' ); ?>">
+						<a href="<?php echo esc_url( home_url( '/my-account/' ) ); ?>"><?php esc_html_e( 'My Account', 'oac-theme' ); ?></a>
+						<a href="https://mycourses.onlineastrologyclasses.com" rel="noopener noreferrer"><?php esc_html_e( 'My Courses', 'oac-theme' ); ?></a>
+						<a href="<?php echo esc_url( home_url( '/my-orders/' ) ); ?>"><?php esc_html_e( 'My Orders', 'oac-theme' ); ?></a>
+						<a href="<?php echo esc_url( home_url( '/my-profile/' ) ); ?>"><?php esc_html_e( 'My Profile', 'oac-theme' ); ?></a>
+						<button type="button" data-oac-logout><?php esc_html_e( 'Sign Out', 'oac-theme' ); ?></button>
+					</nav>
+				</details>
+			<?php elseif ( class_exists( '\\OAC\\Commerce\\Account' ) ) : ?>
+				<button class="oac-header-login" type="button" data-oac-login-open>
+					<?php esc_html_e( 'Login', 'oac-theme' ); ?>
+				</button>
+			<?php endif; ?>
+		</div>
+		<?php if ( class_exists( '\\OAC\\Commerce\\Account' ) ) : ?>
+			<?php oac_account_auth_markup(); ?>
+		<?php endif; ?>
 	</div>
 </header>
 </div>

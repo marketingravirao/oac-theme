@@ -61,9 +61,13 @@ while ( have_posts() ) :
 						<?php if ( $lesson_count ) : ?><div class="course-purchase__meta"><span><?php esc_html_e( 'Course content', 'oac-theme' ); ?></span><strong><?php echo esc_html( $lesson_count ); ?></strong></div><?php endif; ?>
 					</div>
 					<?php if ( $enroll_url ) : ?>
-						<a class="button button--coral" href="<?php echo esc_url( $enroll_url ); ?>" target="_blank" rel="noopener noreferrer">
-							<?php echo esc_html( $enroll_label ? $enroll_label : __( 'Explore enrollment', 'oac-theme' ) ); ?><span aria-hidden="true">→</span>
-						</a>
+						<?php if ( function_exists( 'oac_course_action' ) ) : ?>
+							<?php echo oac_course_action( $course_id, $enroll_label ? $enroll_label : __( 'Add to Cart', 'oac-theme' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+						<?php else : ?>
+							<a class="button button--coral" href="<?php echo esc_url( $enroll_url ); ?>" target="_blank" rel="noopener noreferrer">
+								<?php echo esc_html( $enroll_label ? $enroll_label : __( 'Explore enrollment', 'oac-theme' ) ); ?><span aria-hidden="true">→</span>
+							</a>
+						<?php endif; ?>
 					<?php endif; ?>
 				</div>
 			</section>
@@ -140,7 +144,11 @@ while ( have_posts() ) :
 			<section class="course-final-cta">
 				<div class="site-width course-final-cta__inner">
 					<div><p class="eyebrow eyebrow--coral"><?php esc_html_e( 'Ready to begin?', 'oac-theme' ); ?></p><h2><?php esc_html_e( 'Take the next step in your learning journey.', 'oac-theme' ); ?></h2></div>
-					<a class="button button--coral" href="<?php echo esc_url( $enroll_url ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $enroll_label ? $enroll_label : __( 'Explore enrollment', 'oac-theme' ) ); ?><span aria-hidden="true">→</span></a>
+					<?php if ( function_exists( 'oac_course_action' ) ) : ?>
+						<?php echo oac_course_action( $course_id, $enroll_label ? $enroll_label : __( 'Add to Cart', 'oac-theme' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<?php else : ?>
+						<a class="button button--coral" href="<?php echo esc_url( $enroll_url ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $enroll_label ? $enroll_label : __( 'Explore enrollment', 'oac-theme' ) ); ?><span aria-hidden="true">→</span></a>
+					<?php endif; ?>
 				</div>
 			</section>
 		<?php endif; ?>
