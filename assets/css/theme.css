@@ -1631,8 +1631,8 @@ h2 {
 
 .contact-bar {
     min-height: 2.5rem;
-    background: var(--oac-night);
-    color: var(--oac-cream);
+    background: var(--oac-cream);
+    color: var(--oac-night);
     font-size: 0.75rem;
 }
 
@@ -1647,7 +1647,7 @@ h2 {
 .contact-bar__link i,
 .contact-bar a,
 .contact-bar__social-label {
-    color: var(--oac-cream);
+    color: var(--oac-night);
 }
 
 .contact-bar__link i {
@@ -1657,14 +1657,14 @@ h2 {
 .contact-bar__social a {
     width: 1.75rem;
     height: 1.75rem;
-    border: 0.0625rem solid rgba(241, 235, 224, 0.16);
+    border: 0.0625rem solid rgba(17, 24, 51, 0.16);
     border-radius: 50%;
-    color: var(--oac-cream);
+    color: var(--oac-night);
     background: transparent;
 }
 
 .contact-bar__social a[href*="facebook.com"] {
-    color: var(--oac-cream);
+    color: var(--oac-night);
     background: transparent;
 }
 
@@ -1673,13 +1673,15 @@ h2 {
 .contact-bar__social a[href*="whatsapp.com"],
 .contact-bar__social a[href*="linkedin.com"],
 .contact-bar__social a[href*="youtube.com"] {
-    color: var(--oac-cream);
+    color: var(--oac-night);
     background: transparent;
 }
 
 .site-header {
-    background: var(--oac-cream);
-    box-shadow: 0 0.0625rem 0 rgba(176, 138, 69, 0.45);
+    color: var(--oac-cream);
+    background: var(--oac-night);
+    box-shadow: 0 0.0625rem 0 rgba(215, 180, 108, 0.32);
+    font-family: "Hanken Grotesk", "DM Sans", Arial, sans-serif;
 }
 
 .site-header__inner {
@@ -1713,7 +1715,7 @@ h2 {
 
 .main-nav__list>li:not(.nav-login-item)>a {
     padding: 0.625rem 0;
-    color: var(--oac-night);
+    color: var(--oac-cream);
     font-size: 0.875rem;
     font-weight: 500;
     line-height: 1.4;
@@ -1730,7 +1732,7 @@ h2 {
 .main-nav__list:not(.has-active-pill)>li.current_page_ancestor:not(.nav-login-item)>a,
 .main-nav__list:not(.has-active-pill)>li.current_page_item:not(.nav-login-item)>a {
     border-radius: 0;
-    color: var(--oac-red);
+    color: var(--oac-brass-light);
     background: transparent;
 }
 
@@ -1766,7 +1768,7 @@ h2 {
     min-height: auto;
     padding: 0.625rem 0;
     border-radius: 0;
-    color: var(--oac-night);
+    color: var(--oac-cream);
     background: transparent;
     font-size: 0.875rem;
     font-weight: 500;
@@ -1776,8 +1778,8 @@ h2 {
     min-height: 2.75rem;
     padding: 0 1.375rem;
     border-radius: 62.4375rem;
-    color: var(--oac-cream);
-    background: var(--oac-night);
+    color: var(--oac-night);
+    background: var(--oac-brass-light);
     font-size: 0.875rem;
     font-weight: 600;
     transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
@@ -1785,8 +1787,9 @@ h2 {
 
 .main-nav__list>.header-login-btn>a:hover,
 .main-nav__list>.header-login-btn>a:focus-visible {
-    background: #1f2d5c;
-    box-shadow: 0 0.5rem 1.25rem rgba(17, 24, 51, 0.14);
+    color: var(--oac-night);
+    background: #f1d99f;
+    box-shadow: 0 0.5rem 1.25rem rgba(17, 24, 51, 0.24);
     transform: translateY(-0.0625rem);
 }
 
@@ -1916,8 +1919,8 @@ h2 {
     }
 
     .menu-toggle {
-        border: 0.0625rem solid rgba(17, 24, 51, 0.25);
-        color: var(--oac-night);
+        border: 0.0625rem solid rgba(241, 235, 224, 0.38);
+        color: var(--oac-cream);
         background: transparent;
         box-shadow: none;
     }
@@ -1934,7 +1937,7 @@ h2 {
 
     .main-nav__list>.header-login-btn>a {
         color: var(--oac-night);
-        background: var(--oac-cream);
+        background: var(--oac-brass-light);
     }
 
     .footer__grid {
