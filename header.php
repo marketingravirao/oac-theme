@@ -7,29 +7,6 @@
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
-<?php if ( is_front_page() ) : ?>
-<div class="page">
-	<div class="topbar">
-		<div class="wrap">
-			<span><a class="mail" href="mailto:support@onlineastrologyclasses.com">support@onlineastrologyclasses.com&ensp;·&ensp;</a><a href="https://wa.me/918320345627">WhatsApp +91 83203 45627</a></span>
-			<span class="langs"><b>EN</b><span>RU · HI · GU</span><small>coming soon</small></span>
-		</div>
-	</div>
-	<header class="bar">
-		<div class="wrap">
-			<a class="logo" href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="<?php echo esc_url( get_theme_file_uri( '/assets/images/oac-logo.png' ) ); ?>" alt="Online Astrology Classes" width="560" height="151"></a>
-			<nav class="nav" aria-label="<?php esc_attr_e( 'Main', 'oac-theme' ); ?>">
-				<ul class="menu">
-					<li><button type="button">Courses ▾</button><ul class="drop"><li><a href="#path">Level 1: Predictive Astrologer</a></li><li><a href="#path">Level 2: Professional Astrologer</a></li><li><a href="#path">Level 3: Master of Astrology</a></li><li><a href="#path">Level 4: Guru of Astrology</a></li><li><a href="#path">Complete Path</a></li><li><a href="#path">For Organisations</a></li></ul></li>
-					<li><a href="#tradition">Journal</a></li><li><a href="#tradition">Knowledge Library</a></li>
-					<li><button type="button">About ▾</button><ul class="drop"><li><a href="#teacher">About the School</a></li><li><a href="#teacher">Dr. Ravi Rao</a></li><li><a href="#certificate">Certificates</a></li></ul></li>
-					<li><a href="#contact">Contact</a></li>
-				</ul>
-			</nav>
-			<div class="bar-right"><a href="#main">Login</a><a class="btn" href="#path">Explore Courses</a><button class="burger" type="button" aria-label="Open menu">☰</button></div>
-		</div>
-	</header>
-<?php else : ?>
 <div class="site-preloader" role="status" aria-label="<?php esc_attr_e( 'Loading page', 'oac-theme' ); ?>">
 	<div class="site-preloader__content">
 		<span class="site-preloader__mark" aria-hidden="true"></span>
@@ -101,4 +78,3 @@
 	</div>
 </header>
 </div>
-<?php endif; ?>
