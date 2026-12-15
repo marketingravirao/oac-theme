@@ -2,417 +2,370 @@
 get_header();
 ?>
 <main id="main">
-	<section class="hero" aria-labelledby="hero-title">
-		<div class="hero-in">
-			<div class="hero-copy">
-				<div class="eyebrow">
-					<i aria-hidden="true"></i>
-					<span class="deva" lang="sa">ज्योतिष</span>
-					<span><?php esc_html_e( 'ONLINE VEDIC ASTROLOGY EDUCATION', 'oac-theme' ); ?></span>
-				</div>
-				<h1 id="hero-title"><?php esc_html_e( 'Study Vedic Astrology (', 'oac-theme' ); ?><em><?php esc_html_e( 'Jyotisha', 'oac-theme' ); ?></em><?php esc_html_e( '): From Foundations to Professional Practice', 'oac-theme' ); ?></h1>
-				<p class="hero-sub"><?php esc_html_e( 'Structured online courses with Dr. Ravi Rao. Study Jyotisha for personal and family use, or prepare for practice as an astrologer.', 'oac-theme' ); ?></p>
-				<ul class="marks">
-					<li><?php esc_html_e( '4 Levels', 'oac-theme' ); ?></li>
-					<li><?php esc_html_e( '52 Video Lessons', 'oac-theme' ); ?></li>
-					<li><?php esc_html_e( 'Multilingual', 'oac-theme' ); ?></li>
-				</ul>
-				<div class="hero-cta">
-					<a class="pill" href="#path"><?php esc_html_e( 'Explore Courses', 'oac-theme' ); ?><span aria-hidden="true">→</span></a>
-					<a class="hero-2nd" href="#mission"><?php esc_html_e( 'Explore the Tradition', 'oac-theme' ); ?> ↓</a>
-				</div>
-			</div>
-			<div class="arch-fit" role="img" aria-label="<?php esc_attr_e( 'The Kundli, a map of the sky', 'oac-theme' ); ?>">
-				<div class="arch">
-					<div class="hero-arch-outline" aria-hidden="true"></div>
-					<div class="hero-arch-window">
-						<img class="drift" src="<?php echo esc_url( get_theme_file_uri( '/assets/images/hero-sky2.jpg' ) ); ?>" alt="" loading="eager">
-						<div class="hero-arch-tint" aria-hidden="true"></div>
-						<div class="hero-arch-shade" aria-hidden="true"></div>
-						<div class="tw hero-arch-stars" aria-hidden="true"></div>
-						<svg class="hero-kundli" viewBox="0 0 520 640" aria-hidden="true">
-							<g fill="none" stroke="#F5EDE2">
-								<g class="spin"><circle cx="260" cy="260" r="238" stroke-width="7" stroke-dasharray="1.6 53.79" transform="rotate(-90 260 260)" opacity=".7"></circle></g>
-								<circle cx="260" cy="260" r="226" stroke-width=".8" opacity=".35"></circle>
-								<circle cx="260" cy="260" r="250" stroke-width=".8" opacity=".25"></circle>
-								<ellipse cx="260" cy="260" rx="255" ry="75" transform="rotate(-24 260 260)" stroke-width=".9" stroke-dasharray="2 5" opacity=".45"></ellipse>
-							</g>
-							<g stroke="#F5EDE2" stroke-width="1.2" fill="#1F2D5C" stroke-linejoin="round">
-								<rect class="dr" pathLength="1" x="110" y="110" width="300" height="300"></rect>
-								<polygon class="hot" points="335,185 410,260 335,335 260,260" fill="#B83F2A"></polygon>
-							</g>
-							<g stroke="#F5EDE2" stroke-width="1.2" fill="none">
-								<path class="dr" pathLength="1" d="M260,110 L410,260 L260,410 L110,260 Z"></path>
-								<path class="dr" pathLength="1" d="M110,110 L410,410"></path>
-								<path class="dr" pathLength="1" d="M410,110 L110,410"></path>
-							</g>
-							<g class="nums" fill="#F5EDE2" text-anchor="middle" font-size="19" font-style="italic">
-								<text x="260" y="191">1</text><text x="185" y="162">2</text><text x="156" y="191">3</text>
-								<text x="185" y="266">4</text><text x="156" y="339">5</text><text x="185" y="370">6</text>
-								<text x="260" y="339">7</text><text x="335" y="370">8</text><text x="364" y="339">9</text>
-								<text x="335" y="266">10</text><text x="364" y="191">11</text><text x="335" y="162">12</text>
-							</g>
-						</svg>
-						<div class="hero-arch-caption">
-							<div></div>
-							<em><?php esc_html_e( 'The Kundli, a map of the sky', 'oac-theme' ); ?></em>
-							<small><?php esc_html_e( 'FIG. 1–2 · NORTH & SOUTH INDIAN', 'oac-theme' ); ?></small>
-						</div>
-					</div>
-					<div class="hero-south-kundli" aria-hidden="true">
-						<img src="<?php echo esc_url( get_theme_file_uri( '/assets/images/card-sky.jpg' ) ); ?>" alt="">
-						<svg viewBox="0 0 220 220">
-							<g stroke="#F5EDE2" stroke-width="1.1" fill="none">
-								<rect x="10" y="10" width="200" height="200"></rect>
-								<path d="M10,60H210M10,160H210M60,10V210M160,10V210M10,110H60M160,110H210M110,10V60M110,160V210"></path>
-							</g>
-							<line x1="60" y1="10" x2="78" y2="28" stroke="#E0614A" stroke-width="1.8"></line>
-							<g fill="#F5EDE2" text-anchor="middle" font-size="14" font-style="italic">
-								<text x="35" y="40">Pi</text><text x="88" y="42">Ar</text><text x="135" y="40">Ta</text><text x="185" y="40">Ge</text>
-								<text x="35" y="90">Aq</text><text x="185" y="90">Cn</text><text x="35" y="140">Cp</text><text x="185" y="140">Le</text>
-								<text x="35" y="190">Sg</text><text x="85" y="190">Sc</text><text x="135" y="190">Li</text><text x="185" y="190">Vi</text>
-							</g>
-							<text x="110" y="106" text-anchor="middle" fill="#F5EDE2" font-size="26" font-style="italic">Kundli</text>
-							<text x="110" y="126" text-anchor="middle" fill="#C9CFE6" font-size="8" letter-spacing="2">SOUTH INDIAN</text>
-						</svg>
-					</div>
-				</div>
-			</div>
-		</div>
-		<div class="hero-band"></div>
-	</section>
+<section class="hero" aria-labelledby="h1">
+  <div class="hero-in">
+    <div class="hero-copy">
+      <div class="eyebrow"><i></i><span class="deva" lang="sa">ज्योतिष</span><span>ONLINE VEDIC ASTROLOGY EDUCATION</span></div>
+      <h1 id="h1">Study Vedic Astrology (<em>Jyotisha</em>): From Foundations to Professional Practice</h1>
+      <p class="hero-sub">Structured online courses with Dr. Ravi Rao. Study Jyotisha for personal and family use, or prepare for practice as an astrologer.</p>
+      <ul class="marks"><li>4 Levels</li><li>52 Video Lessons</li><li>Multilingual</li></ul>
+      <div class="hero-cta">
+        <a class="pill" href="#path">Explore Courses<span aria-hidden="true">→</span></a>
+        <a class="hero-2nd" href="#tradition">Explore the Tradition ↓</a>
+      </div>
+    </div>
+    <div class="arch-fit" role="img" aria-label="The Kundli, a map of the sky: North and South Indian birth chart diagrams">
+      <div class="arch">
+        <div style="position:absolute;left:-28px;top:-28px;width:520px;height:668px;border:1.2px solid #B83F2A;border-bottom:0;border-radius:260px 260px 0 0"></div>
+        <div style="position:absolute;inset:0;border-radius:260px 260px 0 0;overflow:hidden;background:radial-gradient(ellipse 70% 45% at 78% 14%,rgba(110,130,215,.38),transparent 70%),radial-gradient(ellipse 55% 35% at 10% 72%,rgba(184,63,42,.24),transparent 70%),linear-gradient(118deg,transparent 26%,rgba(185,198,255,.15) 40%,rgba(246,208,178,.17) 50%,rgba(185,198,255,.12) 60%,transparent 74%),linear-gradient(180deg,#141F47 0%,#1F2D5C 50%,#27224A 100%)">
+          <img class="drift" src="<?php echo esc_url( get_theme_file_uri( '/assets/images/hero-sky2.jpg' ) ); ?>" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%">
+          <div style="position:absolute;inset:0;background:#1F2D5C;mix-blend-mode:color;opacity:.6"></div>
+          <div style="position:absolute;inset:0;background:radial-gradient(ellipse 55% 35% at 10% 72%,rgba(184,63,42,.3),transparent 70%),radial-gradient(ellipse 80% 50% at 50% 45%,rgba(20,31,71,.35),transparent 80%)"></div>
+          <div class="tw" style="position:absolute;inset:0;background:radial-gradient(1.6px 1.6px at 12% 16%,#fff,transparent),radial-gradient(1.2px 1.2px at 24% 8%,#fff,transparent),radial-gradient(1.8px 1.8px at 83% 12%,#fff,transparent),radial-gradient(1.2px 1.2px at 68% 27%,#fff,transparent),radial-gradient(1.4px 1.4px at 8% 41%,#fff,transparent),radial-gradient(1.2px 1.2px at 91% 46%,#fff,transparent),radial-gradient(1.6px 1.6px at 19% 63%,#fff,transparent),radial-gradient(1.2px 1.2px at 77% 69%,#fff,transparent),radial-gradient(1.8px 1.8px at 52% 88%,#fff,transparent),radial-gradient(1.2px 1.2px at 35% 94%,#fff,transparent),radial-gradient(1.4px 1.4px at 93% 84%,#fff,transparent),radial-gradient(1.2px 1.2px at 6% 82%,#fff,transparent)"></div>
+          <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,31,71,.9),transparent 34%)"></div>
+          <svg viewBox="0 0 520 640" width="520" height="640" style="position:absolute;inset:0;max-width:none" aria-hidden="true">
+            <g fill="none" stroke="#F5EDE2">
+              <g class="spin"><circle cx="260" cy="260" r="238" stroke-width="7" stroke-dasharray="1.6 53.79" transform="rotate(-90 260 260)" opacity=".7"></circle></g>
+              <circle cx="260" cy="260" r="226" stroke-width=".8" opacity=".35"></circle>
+              <circle cx="260" cy="260" r="250" stroke-width=".8" opacity=".25"></circle>
+              <ellipse cx="260" cy="260" rx="255" ry="75" transform="rotate(-24 260 260)" stroke-width=".9" stroke-dasharray="2 5" opacity=".45"></ellipse>
+            </g>
+            <circle cx="36" cy="334" r="4.5" fill="#E0614A"></circle><circle cx="36" cy="334" r="10" fill="none" stroke="#E0614A" stroke-width="1"></circle>
+            <g fill="#F5EDE2"><circle cx="250" cy="68" r="2.2"></circle><circle cx="259" cy="62" r="1.6"></circle><circle cx="266" cy="66" r="2"></circle><circle cx="272" cy="73" r="1.5"></circle><circle cx="264" cy="78" r="1.8"></circle><circle cx="255" cy="80" r="1.4"></circle><circle cx="245" cy="74" r="1.5"></circle></g>
+            <text x="260" y="99" text-anchor="middle" font-size="8" letter-spacing="2.4" fill="#C9CFE6" style="font-family:'Hanken Grotesk',sans-serif">KRITTIKA · PLEIADES</text>
+            <g fill="#F5EDE2" opacity=".9"><path d="M60,150 l1.4,-6 6,-1.4 -6,-1.4 -1.4,-6 -1.4,6 -6,1.4 6,1.4z"></path><path d="M470,330 l1.2,-5 5,-1.2 -5,-1.2 -1.2,-5 -1.2,5 -5,1.2 5,1.2z"></path><path d="M455,60 l1.2,-5 5,-1.2 -5,-1.2 -1.2,-5 -1.2,5 -5,1.2 5,1.2z"></path></g>
+            <g stroke="#F5EDE2" stroke-width="1.2" fill="rgba(31,45,92,.55)" stroke-linejoin="round">
+              <rect class="dr" pathLength="1" style="animation-delay:.3s;animation-duration:2s" x="110" y="110" width="300" height="300"></rect>
+              <polygon class="hot" points="335,185 410,260 335,335 260,260" fill="#B83F2A"></polygon>
+            </g>
+            <g stroke="#F5EDE2" stroke-width="1.2" fill="none"><path class="dr" pathLength="1" style="animation-delay:1s" d="M260,110 L410,260 L260,410 L110,260 Z"></path><path class="dr" pathLength="1" style="animation-delay:1.7s" d="M110,110 L410,410"></path><path class="dr" pathLength="1" style="animation-delay:2s" d="M410,110 L110,410"></path></g>
+            <g class="nums" fill="#F5EDE2" text-anchor="middle" font-size="19" font-style="italic" style="font-family:'Instrument Serif',serif">
+              <text x="260" y="191">1</text><text x="185" y="162">2</text><text x="156" y="191">3</text><text x="185" y="266">4</text><text x="156" y="339">5</text><text x="185" y="370">6</text><text x="260" y="339">7</text><text x="335" y="370">8</text><text x="364" y="339">9</text><text x="335" y="266">10</text><text x="364" y="191">11</text><text x="335" y="162">12</text>
+            </g>
+          </svg>
+          <div style="position:absolute;right:34px;bottom:46px;width:260px;text-align:right">
+            <div style="width:36px;height:2px;background:#E0614A;margin:0 0 14px auto"></div>
+            <div style="font:italic 400 30px/1.05 'Instrument Serif',serif;color:#F5EDE2">The Kundli, a map of the sky</div>
+            <div style="margin-top:10px;font-size:11px;letter-spacing:.18em;color:#C9CFE6">FIG. 1–2 · NORTH &amp; SOUTH INDIAN</div>
+          </div>
+        </div>
+        <div style="position:absolute;left:-56px;bottom:34px;width:220px;height:220px;background:#141F47;box-shadow:10px 10px 0 #B83F2A;outline:1px solid rgba(245,237,226,.7);outline-offset:-6px;overflow:hidden">
+          <img src="<?php echo esc_url( get_theme_file_uri( '/assets/images/card-sky.jpg' ) ); ?>" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:18% 22%">
+          <div style="position:absolute;inset:0;background:#1F2D5C;mix-blend-mode:color;opacity:.55"></div>
+          <div style="position:absolute;inset:0;background:rgba(20,31,71,.45)"></div>
+          <svg viewBox="0 0 220 220" width="220" height="220" aria-hidden="true" style="position:relative">
+            <g stroke="#F5EDE2" stroke-width="1.1" fill="none"><rect class="dr" pathLength="1" style="animation-delay:1s;animation-duration:2s" x="10" y="10" width="200" height="200"></rect><path class="dr" pathLength="1" style="animation-delay:1.8s;animation-duration:2.4s" d="M10,60H210M10,160H210M60,10V210M160,10V210M10,110H60M160,110H210M110,10V60M110,160V210"></path></g>
+            <line class="dr" pathLength="1" style="animation-delay:3.6s;animation-duration:.6s" x1="60" y1="10" x2="78" y2="28" stroke="#E0614A" stroke-width="1.8"></line>
+            <g class="fi hlab" fill="#F5EDE2" text-anchor="middle" font-size="14" font-style="italic" style="font-family:'Instrument Serif',serif">
+              <text x="35" y="40">Pi</text><text x="88" y="42">Ar</text><text x="135" y="40">Ta</text><text x="185" y="40">Ge</text><text x="35" y="90">Aq</text><text x="185" y="90">Cn</text><text x="35" y="140">Cp</text><text x="185" y="140">Le</text><text x="35" y="190">Sg</text><text x="85" y="190">Sc</text><text x="135" y="190">Li</text><text x="185" y="190">Vi</text>
+            </g>
+            <text class="fi hlab" x="110" y="106" text-anchor="middle" font-size="26" font-style="italic" fill="#F5EDE2" style="font-family:'Instrument Serif',serif">Kundli</text>
+            <text class="fi hlab" x="110" y="126" text-anchor="middle" font-size="8" letter-spacing="2" fill="#C9CFE6" style="font-family:'Hanken Grotesk',sans-serif">SOUTH INDIAN</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-band"></div>
+</section>
 
-	<section class="c-sec c-light" id="path">
-		<div class="wrap">
-			<div class="c-gate">
-				<div class="c-center">
-					<span class="deva" lang="sa">मार्ग</span>
-					<h2><?php esc_html_e( 'Your Educational Path', 'oac-theme' ); ?></h2>
-					<p class="c-intro"><?php esc_html_e( 'Four levels, one path. Each course gives you 6 months of access to its lessons.', 'oac-theme' ); ?></p>
-				</div>
-				<div class="c-folios">
-					<?php
-					$courses_query = new WP_Query(
-						array(
-							'post_type'      => 'course',
-							'post_status'    => 'publish',
-							'posts_per_page' => 4,
-							'orderby'        => array( 'menu_order' => 'ASC', 'title' => 'ASC' ),
-						)
-					);
-					$levels = array(
-						array( '१', 'Level 1, Foundations', 'Predictive Astrologer', 'The 27 nakshatras, the signs, planets, ascendants and houses, with horary astrology and birth numbers.', '₹9,500', '13 lessons' ),
-						array( '२', 'Level 2, Interpretation', 'Professional Astrologer', 'Astronomy and the history of Vedic astrology, the houses and their judgement, and marriage matching.', '₹12,500', '11 lessons' ),
-						array( '३', 'Level 3, Calculation and Timing', 'Master of Astrology', 'Panchanga and Muhurta, horoscope casting, Vimshottari Dasha, Shadbala, mundane astrology and the Tajika system.', '₹15,000', '17 lessons' ),
-						array( '४', 'Level 4, Specialisation', 'Guru of Astrology', 'Includes advanced modules such as transits (Gochar and Kakshya), divisional charts, Ashtakavarga, medical astrology and Jaimini astrology.', '₹25,000', '11 lessons' ),
-					);
-					$index = 0;
-					while ( $courses_query->have_posts() ) :
-						$courses_query->the_post();
-						$level = $levels[ $index ] ?? $levels[0];
-						$index++;
-						$enroll_url = oac_course_field( 'course_enrollment_url', get_the_ID() );
-						?>
-						<article class="c-folio c-s<?php echo esc_attr( $index ); ?>">
-							<div class="slot c-mini">
-								<svg class="c-sky" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-									<rect width="400" height="300" fill="#111833"></rect>
-									<circle cx="68" cy="52" r="1" fill="#F7F1E2"></circle><circle cx="132" cy="88" r="1" fill="#F7F1E2"></circle>
-									<circle cx="238" cy="42" r="1" fill="#F7F1E2"></circle><circle cx="322" cy="96" r="1" fill="#F7F1E2"></circle>
-									<circle cx="286" cy="184" r="1" fill="#F7F1E2"></circle><circle cx="98" cy="218" r="1" fill="#F7F1E2"></circle>
-									<rect x="124" y="50" width="152" height="152" fill="rgba(10,15,44,.55)"></rect>
-									<path d="M124,50h152v152h-152ZM124,50L276,202M276,50L124,202M200,50L276,126L200,202L124,126Z" fill="none" stroke="#D7B46C" stroke-width="1.3"></path>
-									<text x="200" y="128" text-anchor="middle" fill="#F1E8D2" font-size="26" font-family="Instrument Serif,serif">Kundli</text>
-								</svg>
-							</div>
-							<div class="c-num"><span class="deva"><?php echo esc_html( $level[0] ); ?></span><em><?php echo esc_html( $level[1] ); ?></em></div>
-							<h3><?php echo esc_html( $level[2] ); ?></h3>
-							<p><?php echo esc_html( $level[3] ); ?></p>
-							<div class="c-pr"><b><?php echo esc_html( $level[4] ); ?></b><span><?php echo esc_html( $level[5] ); ?></span></div>
-							<div class="c-act">
-								<?php if ( $enroll_url ) : ?><a class="btn" href="<?php echo esc_url( $enroll_url ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Enrol', 'oac-theme' ); ?></a><?php endif; ?>
-								<a class="lk" href="<?php the_permalink(); ?>"><?php esc_html_e( 'Course details', 'oac-theme' ); ?></a>
-							</div>
-						</article>
-					<?php endwhile; ?>
-				</div>
-				<div class="c-thr">
-					<div><h3><?php esc_html_e( 'Complete Path', 'oac-theme' ); ?></h3><p><?php esc_html_e( 'All four levels, 15% off', 'oac-theme' ); ?></p></div>
-					<div><b class="big">₹52,700</b></div>
-					<div><a class="btn" href="#path"><?php esc_html_e( 'Enrol in Complete Path', 'oac-theme' ); ?></a></div>
-				</div>
-			</div>
-		</div>
-	</section>
-	<?php wp_reset_postdata(); ?>
+<!-- ===== 2 · PATH (right after the hero) ===== -->
+<section class="c-sec c-light" id="path">
+  <div class="wrap">
+    <div class="c-gate">
+      <div class="c-center">
+        <span class="deva" lang="sa">मार्ग</span>
+        <h2>Your Educational Path</h2>
+        <p class="c-intro">Four levels, one path. Each course gives you 6 months of access to its lessons.</p>
+      </div>
+      <div class="c-folios">
+        <article class="c-folio c-s1">
+          <div class="slot c-mini"><svg class="c-sky" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><filter id="l1s" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="2.4"/></filter><linearGradient id="l1v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A0F2C" stop-opacity=".12"/><stop offset=".7" stop-color="#0A0F2C" stop-opacity="0"/><stop offset="1" stop-color="#0A0F2C" stop-opacity=".62"/></linearGradient><radialGradient id="l1p" cx=".78" cy=".72" r=".55"><stop offset="0" stop-color="#FF6FB0" stop-opacity=".55"/><stop offset="1" stop-color="#FF6FB0" stop-opacity="0"/></radialGradient><radialGradient id="l1u" cx=".2" cy=".25" r=".6"><stop offset="0" stop-color="#6F7CFF" stop-opacity=".55"/><stop offset="1" stop-color="#6F7CFF" stop-opacity="0"/></radialGradient><radialGradient id="l1o" cx=".65" cy=".35" r=".6"><stop offset="0" stop-color="#FFB27A" stop-opacity=".6"/><stop offset="1" stop-color="#FFB27A" stop-opacity="0"/></radialGradient></defs><rect width="400" height="300" fill="url(#l1u)" style="mix-blend-mode:screen"/><rect width="400" height="300" fill="url(#l1p)" style="mix-blend-mode:screen"/><rect width="400" height="300" fill="url(#l1v)"/><circle cx="152.4" cy="69.2" r="0.7" fill="#F7F1E2" opacity="0.90"/><circle cx="154.3" cy="268.9" r="0.9" fill="#F7F1E2" opacity="0.70"/><circle cx="153.4" cy="219.5" r="0.5" fill="#F7F1E2" opacity="0.83"/><circle cx="264.6" cy="251.8" r="1.4" fill="#F7F1E2" opacity="0.92"/><circle cx="394.7" cy="294.0" r="0.9" fill="#F7F1E2" opacity="0.49"/><circle cx="261.9" cy="186.2" r="0.5" fill="#F7F1E2" opacity="0.47"/><circle cx="235.1" cy="129.8" r="0.9" fill="#F7F1E2" opacity="0.86"/><circle cx="86.3" cy="217.9" r="1.4" fill="#F7F1E2" opacity="0.47"/><circle cx="268.0" cy="37.1" r="0.7" fill="#F7F1E2" opacity="0.78"/><circle cx="392.0" cy="16.1" r="0.9" fill="#F7F1E2" opacity="0.52"/><circle cx="10.4" cy="173.3" r="1.4" fill="#F7F1E2" opacity="0.89"/><circle cx="338.6" cy="90.4" r="0.7" fill="#F7F1E2" opacity="0.46"/><circle cx="37.4" cy="6.5" r="1.4" fill="#F7F1E2" opacity="0.87"/><circle cx="92.2" cy="25.8" r="0.5" fill="#F7F1E2" opacity="0.65"/><circle cx="291.3" cy="127.7" r="0.9" fill="#F7F1E2" opacity="0.70"/><circle cx="352.1" cy="196.5" r="0.9" fill="#F7F1E2" opacity="0.50"/><circle cx="322.9" cy="214.9" r="0.5" fill="#F7F1E2" opacity="0.94"/><circle cx="282.1" cy="268.4" r="1.4" fill="#F7F1E2" opacity="0.76"/><circle cx="299.8" cy="182.7" r="1.4" fill="#F7F1E2" opacity="0.73"/><circle cx="39.8" cy="283.6" r="0.7" fill="#F7F1E2" opacity="0.64"/><circle cx="293.4" cy="204.0" r="1.4" fill="#F7F1E2" opacity="0.83"/><circle cx="33.2" cy="200.6" r="0.7" fill="#F7F1E2" opacity="0.91"/><circle cx="99.5" cy="113.2" r="0.9" fill="#F7F1E2" opacity="0.84"/><circle cx="249.1" cy="236.3" r="0.9" fill="#F7F1E2" opacity="0.81"/><circle cx="292.8" cy="64.3" r="0.7" fill="#F7F1E2" opacity="0.52"/><circle cx="90.2" cy="140.6" r="0.7" fill="#F7F1E2" opacity="0.44"/><circle cx="94.9" cy="170.1" r="0.7" fill="#F7F1E2" opacity="0.67"/><circle cx="48.8" cy="115.3" r="0.5" fill="#F7F1E2" opacity="0.85"/><circle cx="178.9" cy="222.0" r="0.7" fill="#F7F1E2" opacity="0.70"/><circle cx="199.1" cy="291.2" r="0.9" fill="#F7F1E2" opacity="0.85"/><circle cx="11.9" cy="176.9" r="0.7" fill="#F7F1E2" opacity="0.75"/><circle cx="205.2" cy="194.9" r="0.7" fill="#F7F1E2" opacity="0.63"/><circle cx="389.1" cy="288.5" r="0.5" fill="#F7F1E2" opacity="0.68"/><circle cx="238.1" cy="105.6" r="1.4" fill="#F7F1E2" opacity="0.91"/><circle cx="362.5" cy="92.3" r="0.7" fill="#F7F1E2" opacity="0.54"/><circle cx="151.9" cy="69.2" r="0.5" fill="#F7F1E2" opacity="0.88"/><circle cx="111.8" cy="176.2" r="0.9" fill="#F7F1E2" opacity="0.62"/><circle cx="196.6" cy="255.3" r="0.5" fill="#F7F1E2" opacity="0.68"/><circle cx="237.7" cy="69.9" r="0.7" fill="#F7F1E2" opacity="0.90"/><circle cx="116.6" cy="74.1" r="1.4" fill="#F7F1E2" opacity="0.92"/><circle cx="317.4" cy="28.2" r="4.5" fill="#FFFFFF" opacity=".28" filter="url(#l1s)"/><path d="M317.35578101172587,23.1670952495746 Q317.9557810117259,27.5670952495746 322.35578101172587,28.1670952495746 Q317.9557810117259,28.767095249574602 317.35578101172587,33.1670952495746 Q316.75578101172584,28.767095249574602 312.35578101172587,28.1670952495746 Q316.75578101172584,27.5670952495746 317.35578101172587,23.1670952495746Z" fill="#FFFFFF" opacity="0.9"/><circle cx="292.6" cy="157.2" r="8.1" fill="#FFFFFF" opacity=".28" filter="url(#l1s)"/><path d="M292.59267086955316,148.21765169335225 Q293.67267086955314,156.13765169335224 301.59267086955316,157.21765169335225 Q293.67267086955314,158.29765169335226 292.59267086955316,166.21765169335225 Q291.5126708695532,158.29765169335226 283.59267086955316,157.21765169335225 Q291.5126708695532,156.13765169335224 292.59267086955316,148.21765169335225Z" fill="#FFFFFF" opacity="0.9"/><circle cx="309.1" cy="88.2" r="6.3" fill="#FFFFFF" opacity=".28" filter="url(#l1s)"/><path d="M309.09562363836005,81.22856388778456 Q309.93562363836,87.38856388778456 316.09562363836005,88.22856388778456 Q309.93562363836,89.06856388778456 309.09562363836005,95.22856388778456 Q308.2556236383601,89.06856388778456 302.09562363836005,88.22856388778456 Q308.2556236383601,87.38856388778456 309.09562363836005,81.22856388778456Z" fill="#FFFFFF" opacity="0.9"/><circle cx="228.7" cy="111.8" r="4.5" fill="#FFFFFF" opacity=".28" filter="url(#l1s)"/><path d="M228.7036629171175,106.80462576701856 Q229.3036629171175,111.20462576701857 233.7036629171175,111.80462576701856 Q229.3036629171175,112.40462576701856 228.7036629171175,116.80462576701856 Q228.1036629171175,112.40462576701856 223.7036629171175,111.80462576701856 Q228.1036629171175,111.20462576701857 228.7036629171175,106.80462576701856Z" fill="#FFFFFF" opacity="0.9"/><circle cx="99.9" cy="211.5" r="8.1" fill="#FFFFFF" opacity=".28" filter="url(#l1s)"/><path d="M99.85382869584662,202.51091606819494 Q100.93382869584661,210.43091606819493 108.85382869584662,211.51091606819494 Q100.93382869584661,212.59091606819496 99.85382869584662,220.51091606819494 Q98.77382869584662,212.59091606819496 90.85382869584662,211.51091606819494 Q98.77382869584662,210.43091606819493 99.85382869584662,202.51091606819494Z" fill="#FFFFFF" opacity="0.9"/><rect x="124" y="50" width="152" height="152" fill="rgba(10,15,44,.55)"/><path d="M200.0,50 L238.0,88.0 L200.0,126.0 L162.0,88.0Z" fill="#D2563E" opacity=".85"/><path d="M124,50h152v152h-152Z M124,50L276,202 M276,50L124,202 M200.0,50L276,126.0L200.0,202L124,126.0Z" fill="none" stroke="#D7B46C" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.95" /><text x="200.0" y="118.9" font-size="10" fill="#D7B46C" text-anchor="middle" opacity="0.85" stroke="rgba(10,14,40,.75)" stroke-width="3" paint-order="stroke" stroke-linejoin="round" style="font-family:'Instrument Serif',serif;font-style:normal" >1</text><text x="162.0" y="83.9" font-size="10" fill="#D7B46C" text-anchor="middle" opacity="0.85" stroke="rgba(10,14,40,.75)" stroke-width="3" paint-order="stroke" stroke-linejoin="round" style="font-family:'Instrument Serif',serif;font-style:normal" >2</text><text x="154.4" y="91.5" font-size="10" fill="#D7B46C" text-anchor="middle" opacity="0.85" stroke="rgba(10,14,40,.75)" stroke-width="3" paint-order="stroke" stroke-linejoin="round" style="font-family:'Instrument Serif',serif;font-style:normal" >3</text><text x="189.4" y="129.5" font-size="10" fill="#D7B46C" text-anchor="middle" opacity="0.85" stroke="rgba(10,14,40,.75)" stroke-width="3" paint-order="stroke" stroke-linejoin="round" style="font-family:'Instrument Serif',serif;font-style:normal" >4</text><text x="154.4" y="167.5" font-size="10" fill="#D7B46C" text-anchor="middle" opacity="0.85" stroke="rgba(10,14,40,.75)" stroke-width="3" paint-order="stroke" stroke-linejoin="round" style="font-family:'Instrument Serif',serif;font-style:normal" >5</text><text x="162.0" y="175.1" font-size="10" fill="#D7B46C" text-anchor="middle" opacity="0.85" stroke="rgba(10,14,40,.75)" stroke-width="3" paint-order="stroke" stroke-linejoin="round" style="font-family:'Instrument Serif',serif;font-style:normal" >6</text><text x="200.0" y="140.1" font-size="10" fill="#D7B46C" text-anchor="middle" opacity="0.85" stroke="rgba(10,14,40,.75)" stroke-width="3" paint-order="stroke" stroke-linejoin="round" style="font-family:'Instrument Serif',serif;font-style:normal" >7</text><text x="238.0" y="175.1" font-size="10" fill="#D7B46C" text-anchor="middle" opacity="0.85" stroke="rgba(10,14,40,.75)" stroke-width="3" paint-order="stroke" stroke-linejoin="round" style="font-family:'Instrument Serif',serif;font-style:normal" >8</text><text x="245.6" y="167.5" font-size="10" fill="#D7B46C" text-anchor="middle" opacity="0.85" stroke="rgba(10,14,40,.75)" stroke-width="3" paint-order="stroke" stroke-linejoin="round" style="font-family:'Instrument Serif',serif;font-style:normal" >9</text><text x="210.6" y="129.5" font-size="10" fill="#D7B46C" text-anchor="middle" opacity="0.85" stroke="rgba(10,14,40,.75)" stroke-width="3" paint-order="stroke" stroke-linejoin="round" style="font-family:'Instrument Serif',serif;font-style:normal" >10</text><text x="245.6" y="91.5" font-size="10" fill="#D7B46C" text-anchor="middle" opacity="0.85" stroke="rgba(10,14,40,.75)" stroke-width="3" paint-order="stroke" stroke-linejoin="round" style="font-family:'Instrument Serif',serif;font-style:normal" >11</text><text x="238.0" y="83.9" font-size="10" fill="#D7B46C" text-anchor="middle" opacity="0.85" stroke="rgba(10,14,40,.75)" stroke-width="3" paint-order="stroke" stroke-linejoin="round" style="font-family:'Instrument Serif',serif;font-style:normal" >12</text><text x="200.0" y="84.4" font-size="12.5" fill="#F1E8D2" text-anchor="middle" opacity="1" stroke="rgba(10,14,40,.75)" stroke-width="3" paint-order="stroke" stroke-linejoin="round" style="font-family:'Instrument Serif',serif;font-style:normal" >Su Me</text><text x="162.0" y="130.0" font-size="12.5" fill="#F1E8D2" text-anchor="middle" opacity="1" stroke="rgba(10,14,40,.75)" stroke-width="3" paint-order="stroke" stroke-linejoin="round" style="font-family:'Instrument Serif',serif;font-style:normal" >Mo</text><text x="200.0" y="172.6" font-size="12.5" fill="#F1E8D2" text-anchor="middle" opacity="1" stroke="rgba(10,14,40,.75)" stroke-width="3" paint-order="stroke" stroke-linejoin="round" style="font-family:'Instrument Serif',serif;font-style:normal" >Sa</text><text x="238.0" y="130.0" font-size="12.5" fill="#F1E8D2" text-anchor="middle" opacity="1" stroke="rgba(10,14,40,.75)" stroke-width="3" paint-order="stroke" stroke-linejoin="round" style="font-family:'Instrument Serif',serif;font-style:normal" >Ju</text><text x="260.8" y="99.6" font-size="12.5" fill="#F1E8D2" text-anchor="middle" opacity="1" stroke="rgba(10,14,40,.75)" stroke-width="3" paint-order="stroke" stroke-linejoin="round" style="font-family:'Instrument Serif',serif;font-style:normal" >Ve</text><text x="142.2" y="160.4" font-size="12.5" fill="#F1E8D2" text-anchor="middle" opacity="1" stroke="rgba(10,14,40,.75)" stroke-width="3" paint-order="stroke" stroke-linejoin="round" style="font-family:'Instrument Serif',serif;font-style:normal" >Ma</text><text x="139.2" y="99.6" font-size="12.5" fill="#F1E8D2" text-anchor="middle" opacity="1" stroke="rgba(10,14,40,.75)" stroke-width="3" paint-order="stroke" stroke-linejoin="round" style="font-family:'Instrument Serif',serif;font-style:normal" >Ra</text><text x="260.8" y="160.4" font-size="12.5" fill="#F1E8D2" text-anchor="middle" opacity="1" stroke="rgba(10,14,40,.75)" stroke-width="3" paint-order="stroke" stroke-linejoin="round" style="font-family:'Instrument Serif',serif;font-style:normal" >Ke</text><text x="200.0" y="106.6" font-size="10.5" fill="#FFE6C9" text-anchor="middle" opacity="1" stroke="rgba(10,14,40,.75)" stroke-width="3" paint-order="stroke" stroke-linejoin="round" style="font-family:'Instrument Serif',serif;font-style:italic" >Asc</text><path d="M58,59 Q59.32,68.68 69,70 Q59.32,71.32 58,81 Q56.68,71.32 47,70 Q56.68,68.68 58,59Z" fill="#F7F1E2" opacity="0.95"/><path d="M346,56 Q346.96,63.04 354,64 Q346.96,64.96 346,72 Q345.04,64.96 338,64 Q345.04,63.04 346,56Z" fill="#F7F1E2" opacity="0.95"/><path d="M340,191 Q340.6,195.4 345,196 Q340.6,196.6 340,201 Q339.4,196.6 335,196 Q339.4,195.4 340,191Z" fill="#D7B46C" opacity="0.95"/><text x="200.0" y="288.0" font-size="13.5" fill="#E9CF95" text-anchor="middle" opacity="1" stroke="rgba(10,14,40,.75)" stroke-width="3" paint-order="stroke" stroke-linejoin="round" style="font-family:'Instrument Serif',serif;font-style:italic" >Janma Kundali · the birth chart</text></svg></div>
+          <div class="c-num"><span class="deva" lang="sa">१</span><em>Level 1, Foundations</em></div>
+          <h3>Predictive Astrologer</h3>
+          <p>The 27 nakshatras, the signs, planets, ascendants and houses, with horary astrology and birth numbers.</p>
+          <div class="c-pr"><b>₹9,500</b><span>13 lessons</span></div>
+          <div class="c-act"><a class="btn" href="#path">Enrol</a><a class="lk" href="#path">Course details</a></div>
+        </article>
+        <article class="c-folio c-s2">
+          <div class="slot c-mini"><svg class="c-sky" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><filter id="l2s" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="2.4"/></filter><linearGradient id="l2v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A0F2C" stop-opacity=".12"/><stop offset=".7" stop-color="#0A0F2C" stop-opacity="0"/><stop offset="1" stop-color="#0A0F2C" stop-opacity=".62"/></linearGradient><radialGradient id="l2p" cx=".78" cy=".72" r=".55"><stop offset="0" stop-color="#FF6FB0" stop-opacity=".55"/><stop offset="1" stop-color="#FF6FB0" stop-opacity="0"/></radialGradient><radialGradient id="l2u" cx=".2" cy=".25" r=".6"><stop offset="0" stop-color="#6F7CFF" stop-opacity=".55"/><stop offset="1" stop-color="#6F7CFF" stop-opacity="0"/></radialGradient><radialGradient id="l2o" cx=".65" cy=".35" r=".6"><stop offset="0" stop-color="#FFB27A" stop-opacity=".6"/><stop offset="1" stop-color="#FFB27A" stop-opacity="0"/></radialGradient><path id="l2e" d="M-107.1,119.5 L-100.4,117.7 L-93.6,116.0 L-86.9,114.5 L-80.1,112.9 L-73.2,111.5 L-66.3,110.1 L-59.4,108.9 L-52.4,107.7 L-45.4,106.6 L-38.4,105.6 L-31.4,104.6 L-24.3,103.8 L-17.2,103.1 L-10.0,102.4 L-2.9,101.9 L4.3,101.4 L11.4,101.1 L18.6,100.8 L25.8,100.7 L33.0,100.6 L40.2,100.7 L47.4,100.8 L54.6,101.1 L61.7,101.4 L68.9,101.9 L76.0,102.4 L83.2,103.1 L90.3,103.8 L97.4,104.6 L104.4,105.6 L111.4,106.6 L118.4,107.7 L125.4,108.9 L132.3,110.1 L139.2,111.5 L146.1,112.9 L152.9,114.5 L159.6,116.0 L166.4,117.7 L173.1,119.5 L179.7,121.3 L186.3,123.1 L192.9,125.1 L199.5,127.1 L205.9,129.1 L212.4,131.2 L218.8,133.4 L225.2,135.6 L231.6,137.8 L237.9,140.1 L244.2,142.5 L250.4,144.9 L256.7,147.3 L262.9,149.7 L269.1,152.2 L275.2,154.7 L281.4,157.2 L287.5,159.8 L293.6,162.3 L299.7,164.9 L305.8,167.5 L311.8,170.1 L317.9,172.8 L323.9,175.4 L330.0,178.0 L336.1,180.6 L342.1,183.2 L348.2,185.9 L354.2,188.5 L360.3,191.1 L366.4,193.7 L372.5,196.2 L378.6,198.8 L384.8,201.3 L390.9,203.8 L397.1,206.3 L403.3,208.7 L409.6,211.1 L415.8,213.5 L422.1,215.9"/><path id="l2q" d="M-10,178 L410,178"/></defs><rect width="400" height="300" fill="url(#l2u)" style="mix-blend-mode:screen"/><rect width="400" height="300" fill="url(#l2p)" style="mix-blend-mode:screen"/><rect width="400" height="300" fill="url(#l2v)"/><circle cx="255.8" cy="7.5" r="0.9" fill="#F7F1E2" opacity="0.53"/><circle cx="55.8" cy="30.7" r="0.5" fill="#F7F1E2" opacity="0.72"/><circle cx="12.7" cy="28.1" r="0.7" fill="#F7F1E2" opacity="0.68"/><circle cx="10.6" cy="59.7" r="1.4" fill="#F7F1E2" opacity="0.52"/><circle cx="235.7" cy="242.8" r="0.5" fill="#F7F1E2" opacity="0.82"/><circle cx="63.9" cy="126.8" r="0.9" fill="#F7F1E2" opacity="0.49"/><circle cx="382.9" cy="101.0" r="0.5" fill="#F7F1E2" opacity="0.61"/><circle cx="143.6" cy="103.2" r="0.9" fill="#F7F1E2" opacity="0.84"/><circle cx="291.9" cy="160.9" r="1.4" fill="#F7F1E2" opacity="0.44"/><circle cx="117.3" cy="188.6" r="0.9" fill="#F7F1E2" opacity="0.72"/><circle cx="281.8" cy="13.7" r="0.7" fill="#F7F1E2" opacity="0.83"/><circle cx="394.1" cy="256.6" r="0.5" fill="#F7F1E2" opacity="0.61"/><circle cx="181.4" cy="250.2" r="0.7" fill="#F7F1E2" opacity="0.60"/><circle cx="83.8" cy="80.1" r="0.5" fill="#F7F1E2" opacity="0.74"/><circle cx="68.5" cy="218.7" r="0.7" fill="#F7F1E2" opacity="0.65"/><circle cx="108.0" cy="277.6" r="0.7" fill="#F7F1E2" opacity="0.78"/><circle cx="337.1" cy="232.8" r="0.7" fill="#F7F1E2" opacity="0.85"/><circle cx="322.0" cy="120.3" r="0.5" fill="#F7F1E2" opacity="0.52"/><circle cx="377.2" cy="262.9" r="0.9" fill="#F7F1E2" opacity="0.52"/><circle cx="199.7" cy="265.4" r="1.4" fill="#F7F1E2" opacity="0.48"/><circle cx="55.9" cy="223.5" r="0.9" fill="#F7F1E2" opacity="0.81"/><circle cx="171.4" cy="175.1" r="0.9" fill="#F7F1E2" opacity="0.52"/><circle cx="399.0" cy="152.9" r="0.5" fill="#F7F1E2" opacity="0.82"/><circle cx="344.4" cy="45.9" r="0.7" fill="#F7F1E2" opacity="0.84"/><circle cx="168.9" cy="19.1" r="1.4" fill="#F7F1E2" opacity="0.73"/><circle cx="187.2" cy="75.4" r="0.5" fill="#F7F1E2" opacity="0.77"/><circle cx="45.8" cy="265.4" r="0.9" fill="#F7F1E2" opacity="0.82"/><circle cx="136.1" cy="88.1" r="0.7" fill="#F7F1E2" opacity="0.65"/><circle cx="381.5" cy="262.8" r="0.9" fill="#F7F1E2" opacity="0.93"/><circle cx="304.8" cy="152.3" r="0.5" fill="#F7F1E2" opacity="0.88"/><circle cx="119.4" cy="191.7" r="0.7" fill="#F7F1E2" opacity="0.48"/><circle cx="305.0" cy="161.8" r="0.5" fill="#F7F1E2" opacity="0.73"/><circle cx="195.4" cy="33.6" r="0.9" fill="#F7F1E2" opacity="0.88"/><circle cx="332.7" cy="92.3" r="0.5" fill="#F7F1E2" opacity="0.53"/><circle cx="226.9" cy="23.6" r="1.4" fill="#F7F1E2" opacity="0.85"/><circle cx="391.2" cy="159.8" r="0.7" fill="#F7F1E2" opacity="0.47"/><circle cx="190.1" cy="164.9" r="0.9" fill="#F7F1E2" opacity="0.69"/><circle cx="242.6" cy="289.3" r="0.7" fill="#F7F1E2" opacity="0.79"/><circle cx="159.6" cy="201.5" r="0.9" fill="#F7F1E2" opacity="0.64"/><circle cx="207.0" cy="36.3" r="0.7" fill="#F7F1E2" opacity="0.44"/><circle cx="27.6" cy="140.1" r="5.4" fill="#FFFFFF" opacity=".28" filter="url(#l2s)"/><path d="M27.572333602541196,134.07842102308348 Q28.292333602541195,139.35842102308348 33.57233360254119,140.07842102308348 Q28.292333602541195,140.79842102308348 27.572333602541196,146.07842102308348 Q26.852333602541197,140.79842102308348 21.572333602541196,140.07842102308348 Q26.852333602541197,139.35842102308348 27.572333602541196,134.07842102308348Z" fill="#FFFFFF" opacity="0.9"/><circle cx="22.6" cy="174.6" r="4.5" fill="#FFFFFF" opacity=".28" filter="url(#l2s)"/><path d="M22.588702034633673,169.55637202685372 Q23.188702034633675,173.95637202685373 27.588702034633673,174.55637202685372 Q23.188702034633675,175.15637202685372 22.588702034633673,179.55637202685372 Q21.988702034633672,175.15637202685372 17.588702034633673,174.55637202685372 Q21.988702034633672,173.95637202685373 22.588702034633673,169.55637202685372Z" fill="#FFFFFF" opacity="0.9"/><circle cx="102.4" cy="218.8" r="6.3" fill="#FFFFFF" opacity=".28" filter="url(#l2s)"/><path d="M102.41904217201558,211.81408291337266 Q103.25904217201558,217.97408291337265 109.41904217201558,218.81408291337266 Q103.25904217201558,219.65408291337266 102.41904217201558,225.81408291337266 Q101.57904217201558,219.65408291337266 95.41904217201558,218.81408291337266 Q101.57904217201558,217.97408291337265 102.41904217201558,211.81408291337266Z" fill="#FFFFFF" opacity="0.9"/><circle cx="45.5" cy="69.3" r="8.1" fill="#FFFFFF" opacity=".28" filter="url(#l2s)"/><path d="M45.50864595991524,60.31303809865493 Q46.58864595991524,68.23303809865493 54.50864595991524,69.31303809865493 Q46.58864595991524,70.39303809865493 45.50864595991524,78.31303809865493 Q44.428645959915244,70.39303809865493 36.50864595991524,69.31303809865493 Q44.428645959915244,68.23303809865493 45.50864595991524,60.31303809865493Z" fill="#FFFFFF" opacity="0.9"/><circle cx="97.1" cy="45.6" r="8.1" fill="#FFFFFF" opacity=".28" filter="url(#l2s)"/><path d="M97.1252506533579,36.6378541144056 Q98.2052506533579,44.5578541144056 106.1252506533579,45.6378541144056 Q98.2052506533579,46.7178541144056 97.1252506533579,54.6378541144056 Q96.0452506533579,46.7178541144056 88.1252506533579,45.6378541144056 Q96.0452506533579,44.5578541144056 97.1252506533579,36.6378541144056Z" fill="#FFFFFF" opacity="0.9"/><path d="M-107.1,119.5 L-100.4,117.7 L-93.6,116.0 L-86.9,114.5 L-80.1,112.9 L-73.2,111.5 L-66.3,110.1 L-59.4,108.9 L-52.4,107.7 L-45.4,106.6 L-38.4,105.6 L-31.4,104.6 L-24.3,103.8 L-17.2,103.1 L-10.0,102.4 L-2.9,101.9 L4.3,101.4 L11.4,101.1 L18.6,100.8 L25.8,100.7 L33.0,100.6 L40.2,100.7 L47.4,100.8 L54.6,101.1 L61.7,101.4 L68.9,101.9 L76.0,102.4 L83.2,103.1 L90.3,103.8 L97.4,104.6 L104.4,105.6 L111.4,106.6 L118.4,107.7 L125.4,108.9 L132.3,110.1 L139.2,111.5 L146.1,112.9 L152.9,114.5 L159.6,116.0 L166.4,117.7 L173.1,119.5 L179.7,121.3 L186.3,123.1 L192.9,125.1 L199.5,127.1 L205.9,129.1 L212.4,131.2 L218.8,133.4 L225.2,135.6 L231.6,137.8 L237.9,140.1 L244.2,142.5 L250.4,144.9 L256.7,147.3 L262.9,149.7 L269.1,152.2 L275.2,154.7 L281.4,157.2 L287.5,159.8 L293.6,162.3 L299.7,164.9 L305.8,167.5 L311.8,170.1 L317.9,172.8 L323.9,175.4 L330.0,178.0 L336.1,180.6 L342.1,183.2 L348.2,185.9 L354.2,188.5 L360.3,191.1 L366.4,193.7 L372.5,196.2 L378.6,198.8 L384.8,201.3 L390.9,203.8 L397.1,206.3 L403.3,208.7 L409.6,211.1 L415.8,213.5 L422.1,215.9" fill="none" stroke="#D7B46C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.95" /><path d="M-10,178 L410,178" fill="none" stroke="#F1E8D2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.6" stroke-dasharray="3 5"/><text font-size="11.5" fill="#E9CF95" stroke="rgba(10,14,40,.75)" stroke-width="3" paint-order="stroke" style="font-family:'Instrument Serif',serif;font-style:italic" dy="16"><textPath href="#l2e" startOffset="63%">ecliptic</textPath></text><text font-size="11" fill="#F1E8D2" stroke="rgba(10,14,40,.75)" stroke-width="3" paint-order="stroke" style="font-family:'Instrument Serif',serif;font-style:italic" dy="15"><textPath href="#l2q" startOffset="3%">celestial equator</textPath></text><path d="M330.0,170.0 Q330.96,177.04 338.0,178.0 Q330.96,178.96 330.0,186.0 Q329.04,178.96 322.0,178.0 Q329.04,177.04 330.0,170.0Z" fill="#D2563E" opacity="1"/><text x="330.0" y="202.0" font-size="11" fill="#F3B9A9" text-anchor="middle" opacity="1" stroke="rgba(10,14,40,.75)" stroke-width="3" paint-order="stroke" stroke-linejoin="round" style="font-family:'Instrument Serif',serif;font-style:italic" >equinox</text><path d="M236.3,114.3 L235.4,109.3 L225.1,100.6" fill="none" stroke="#F1E8D2" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.7" /><circle cx="236.3" cy="114.3" r="4.4" fill="#F1E8D2" opacity=".35" filter="url(#l2s)"/><circle cx="236.3" cy="114.3" r="1.7" fill="#F1E8D2"/><circle cx="235.4" cy="109.3" r="4.4" fill="#F1E8D2" opacity=".35" filter="url(#l2s)"/><circle cx="235.4" cy="109.3" r="1.7" fill="#F1E8D2"/><circle cx="225.1" cy="100.6" r="4.4" fill="#F1E8D2" opacity=".35" filter="url(#l2s)"/><circle cx="225.1" cy="100.6" r="1.7" fill="#F1E8D2"/><text x="221.1" y="90.6" font-size="11" fill="#E9CF95" text-anchor="middle" opacity="1" stroke="rgba(10,14,40,.75)" stroke-width="3" paint-order="stroke" stroke-linejoin="round" style="font-family:'Instrument Serif',serif;font-style:italic" >Mesha</text><circle cx="142.3" cy="98.5" r="3.4" fill="#F1E8D2" opacity=".35" filter="url(#l2s)"/><circle cx="142.3" cy="98.5" r="1.3" fill="#F1E8D2"/><circle cx="136.8" cy="99.1" r="3.4" fill="#F1E8D2" opacity=".35" filter="url(#l2s)"/><circle cx="136.8" cy="99.1" r="1.3" fill="#F1E8D2"/><circle cx="150.9" cy="98.3" r="3.4" fill="#F1E8D2" opacity=".35" filter="url(#l2s)"/><circle cx="150.9" cy="98.3" r="1.3" fill="#F1E8D2"/><circle cx="147.7" cy="94.9" r="3.4" fill="#F1E8D2" opacity=".35" filter="url(#l2s)"/><circle cx="147.7" cy="94.9" r="1.3" fill="#F1E8D2"/><circle cx="146.2" cy="100.5" r="3.4" fill="#F1E8D2" opacity=".35" filter="url(#l2s)"/><circle cx="146.2" cy="100.5" r="1.3" fill="#F1E8D2"/><circle cx="149.9" cy="93.6" r="3.4" fill="#F1E8D2" opacity=".35" filter="url(#l2s)"/><circle cx="149.9" cy="93.6" r="1.3" fill="#F1E8D2"/><circle cx="136.8" cy="97.9" r="3.4" fill="#F1E8D2" opacity=".35" filter="url(#l2s)"/><circle cx="136.8" cy="97.9" r="1.3" fill="#F1E8D2"/><text x="142.3" y="84.5" font-size="11" fill="#E9CF95" text-anchor="middle" opacity="1" stroke="rgba(10,14,40,.75)" stroke-width="3" paint-order="stroke" stroke-linejoin="round" style="font-family:'Instrument Serif',serif;font-style:italic" >Krittika</text><circle cx="372.5" cy="196.2" r="28.6" fill="#F0C27A" opacity=".35" filter="url(#l2s)"/><circle cx="372.5" cy="196.2" r="11" fill="#EFC985"/><text x="372.5" y="226.2" font-size="11" fill="#E9CF95" text-anchor="middle" opacity="1" stroke="rgba(10,14,40,.75)" stroke-width="3" paint-order="stroke" stroke-linejoin="round" style="font-family:'Instrument Serif',serif;font-style:italic" >Sun</text><circle cx="68.9" cy="101.9" r="8" fill="rgba(10,14,40,.35)" stroke="#F1E8D2" stroke-width=".7" opacity=".6"/><path d="M68.9,93.9 A8,8 0 0 1 68.9,109.9 A0.56,8 0 0 1 68.9,93.9Z" fill="#F1E8D2"/><text x="68.9" y="125.9" font-size="11" fill="#E9CF95" text-anchor="middle" opacity="1" stroke="rgba(10,14,40,.75)" stroke-width="3" paint-order="stroke" stroke-linejoin="round" style="font-family:'Instrument Serif',serif;font-style:italic" >Moon</text><circle cx="189.6" cy="124.1" r="6.8" fill="#F5D9A8" opacity=".35" filter="url(#l2s)"/><circle cx="189.6" cy="124.1" r="2.6" fill="#F5D9A8"/><circle cx="-24.3" cy="103.8" r="7.3" fill="#E78A6E" opacity=".35" filter="url(#l2s)"/><circle cx="-24.3" cy="103.8" r="2.8" fill="#E78A6E"/><path d="M352,227 Q353.08,234.92 361,236 Q353.08,237.08 352,245 Q350.92,237.08 343,236 Q350.92,234.92 352,227Z" fill="#F7F1E2" opacity="0.95"/><path d="M40,190 Q40.72,195.28 46,196 Q40.72,196.72 40,202 Q39.28,196.72 34,196 Q39.28,195.28 40,190Z" fill="#F7F1E2" opacity="0.95"/><text x="200.0" y="288.0" font-size="13.5" fill="#E9CF95" text-anchor="middle" opacity="1" stroke="rgba(10,14,40,.75)" stroke-width="3" paint-order="stroke" stroke-linejoin="round" style="font-family:'Instrument Serif',serif;font-style:italic" >the ecliptic, the equator and the stars behind the chart</text></svg></div>
+          <div class="c-num"><span class="deva" lang="sa">२</span><em>Level 2, Interpretation</em></div>
+          <h3>Professional Astrologer</h3>
+          <p>Astronomy and the history of Vedic astrology, the houses and their judgement, and marriage matching.</p>
+          <div class="c-pr"><b>₹12,500</b><span>11 lessons</span></div>
+          <div class="c-act"><a class="btn" href="#path">Enrol</a><a class="lk" href="#path">Course details</a></div>
+        </article>
+        <article class="c-folio c-s3">
+          <div class="slot c-mini"><svg class="c-sky" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><filter id="l3s" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="2.4"/></filter><linearGradient id="l3v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A0F2C" stop-opacity=".12"/><stop offset=".7" stop-color="#0A0F2C" stop-opacity="0"/><stop offset="1" stop-color="#0A0F2C" stop-opacity=".62"/></linearGradient><radialGradient id="l3p" cx=".78" cy=".72" r=".55"><stop offset="0" stop-color="#FF6FB0" stop-opacity=".55"/><stop offset="1" stop-color="#FF6FB0" stop-opacity="0"/></radialGradient><radialGradient id="l3u" cx=".2" cy=".25" r=".6"><stop offset="0" stop-color="#6F7CFF" stop-opacity=".55"/><stop offset="1" stop-color="#6F7CFF" stop-opacity="0"/></radialGradient><radialGradient id="l3o" cx=".65" cy=".35" r=".6"><stop offset="0" stop-color="#FFB27A" stop-opacity=".6"/><stop offset="1" stop-color="#FFB27A" stop-opacity="0"/></radialGradient></defs><rect width="400" height="300" fill="url(#l3u)" style="mix-blend-mode:screen"/><rect width="400" height="300" fill="url(#l3p)" style="mix-blend-mode:screen"/><rect width="400" height="300" fill="url(#l3v)"/><circle cx="15.4" cy="208.9" r="0.7" fill="#F7F1E2" opacity="0.93"/><circle cx="148.0" cy="209.5" r="0.5" fill="#F7F1E2" opacity="0.65"/><circle cx="199.3" cy="5.7" r="1.4" fill="#F7F1E2" opacity="0.72"/><circle cx="249.8" cy="284.1" r="1.4" fill="#F7F1E2" opacity="0.62"/><circle cx="23.1" cy="32.2" r="0.5" fill="#F7F1E2" opacity="0.61"/><circle cx="38.3" cy="153.7" r="1.4" fill="#F7F1E2" opacity="0.47"/><circle cx="154.7" cy="293.5" r="0.9" fill="#F7F1E2" opacity="0.72"/><circle cx="150.8" cy="14.7" r="0.5" fill="#F7F1E2" opacity="0.50"/><circle cx="24.6" cy="49.7" r="0.9" fill="#F7F1E2" opacity="0.89"/><circle cx="208.9" cy="30.9" r="0.5" fill="#F7F1E2" opacity="0.45"/><circle cx="249.1" cy="236.1" r="0.9" fill="#F7F1E2" opacity="0.58"/><circle cx="265.6" cy="131.6" r="0.7" fill="#F7F1E2" opacity="0.87"/><circle cx="312.3" cy="15.0" r="0.9" fill="#F7F1E2" opacity="0.60"/><circle cx="74.4" cy="181.3" r="0.5" fill="#F7F1E2" opacity="0.56"/><circle cx="359.7" cy="218.6" r="0.9" fill="#F7F1E2" opacity="0.79"/><circle cx="16.5" cy="290.0" r="0.5" fill="#F7F1E2" opacity="0.60"/><circle cx="258.0" cy="262.1" r="0.7" fill="#F7F1E2" opacity="0.72"/><circle cx="123.0" cy="207.0" r="1.4" fill="#F7F1E2" opacity="0.64"/><circle cx="15.2" cy="0.8" r="0.5" fill="#F7F1E2" opacity="0.47"/><circle cx="6.8" cy="231.9" r="0.9" fill="#F7F1E2" opacity="0.47"/><circle cx="212.9" cy="77.7" r="1.4" fill="#F7F1E2" opacity="0.86"/><circle cx="342.9" cy="115.7" r="0.5" fill="#F7F1E2" opacity="0.45"/><circle cx="82.4" cy="281.0" r="1.4" fill="#F7F1E2" opacity="0.51"/><circle cx="374.1" cy="121.0" r="1.4" fill="#F7F1E2" opacity="0.90"/><circle cx="130.9" cy="104.1" r="0.7" fill="#F7F1E2" opacity="0.70"/><circle cx="313.3" cy="56.3" r="0.5" fill="#F7F1E2" opacity="0.77"/><circle cx="383.5" cy="66.6" r="0.7" fill="#F7F1E2" opacity="0.83"/><circle cx="392.1" cy="246.8" r="1.4" fill="#F7F1E2" opacity="0.52"/><circle cx="183.3" cy="18.4" r="0.5" fill="#F7F1E2" opacity="0.41"/><circle cx="344.4" cy="254.1" r="0.5" fill="#F7F1E2" opacity="0.72"/><circle cx="105.4" cy="39.0" r="1.4" fill="#F7F1E2" opacity="0.49"/><circle cx="2.4" cy="209.8" r="0.5" fill="#F7F1E2" opacity="0.71"/><circle cx="166.2" cy="113.0" r="0.5" fill="#F7F1E2" opacity="0.41"/><circle cx="150.5" cy="98.5" r="0.9" fill="#F7F1E2" opacity="0.70"/><circle cx="216.4" cy="45.4" r="0.7" fill="#F7F1E2" opacity="0.51"/><circle cx="17.5" cy="80.5" r="0.9" fill="#F7F1E2" opacity="0.86"/><circle cx="317.7" cy="144.5" r="0.9" fill="#F7F1E2" opacity="0.48"/><circle cx="89.3" cy="218.9" r="1.4" fill="#F7F1E2" opacity="0.93"/><circle cx="60.1" cy="170.8" r="1.4" fill="#F7F1E2" opacity="0.56"/><circle cx="192.4" cy="133.2" r="1.4" fill="#F7F1E2" opacity="0.86"/><circle cx="239.6" cy="178.1" r="4.5" fill="#FFFFFF" opacity=".28" filter="url(#l3s)"/><path d="M239.62075854836857,173.1316504562987 Q240.22075854836856,177.5316504562987 244.62075854836857,178.1316504562987 Q240.22075854836856,178.7316504562987 239.62075854836857,183.1316504562987 Q239.02075854836858,178.7316504562987 234.62075854836857,178.1316504562987 Q239.02075854836858,177.5316504562987 239.62075854836857,173.1316504562987Z" fill="#FFFFFF" opacity="0.9"/><circle cx="96.9" cy="224.5" r="5.4" fill="#FFFFFF" opacity=".28" filter="url(#l3s)"/><path d="M96.93138346829348,218.4806706658983 Q97.65138346829347,223.7606706658983 102.93138346829348,224.4806706658983 Q97.65138346829347,225.2006706658983 96.93138346829348,230.4806706658983 Q96.21138346829348,225.2006706658983 90.93138346829348,224.4806706658983 Q96.21138346829348,223.7606706658983 96.93138346829348,218.4806706658983Z" fill="#FFFFFF" opacity="0.9"/><circle cx="238.3" cy="21.6" r="4.5" fill="#FFFFFF" opacity=".28" filter="url(#l3s)"/><path d="M238.29294523901044,16.559559231860277 Q238.89294523901043,20.959559231860275 243.29294523901044,21.559559231860277 Q238.89294523901043,22.15955923186028 238.29294523901044,26.559559231860277 Q237.69294523901044,22.15955923186028 233.29294523901044,21.559559231860277 Q237.69294523901044,20.959559231860275 238.29294523901044,16.559559231860277Z" fill="#FFFFFF" opacity="0.9"/><circle cx="307.6" cy="158.9" r="4.5" fill="#FFFFFF" opacity=".28" filter="url(#l3s)"/><path d="M307.6196211386107,153.87144539297051 Q308.2196211386107,158.27144539297052 312.6196211386107,158.87144539297051 Q308.2196211386107,159.4714453929705 307.6196211386107,163.87144539297051 Q307.01962113861066,159.4714453929705 302.6196211386107,158.87144539297051 Q307.01962113861066,158.27144539297052 307.6196211386107,153.87144539297051Z" fill="#FFFFFF" opacity="0.9"/><circle cx="345.6" cy="216.1" r="5.4" fill="#FFFFFF" opacity=".28" filter="url(#l3s)"/><path d="M345.5828293949815,210.14407457541992 Q346.30282939498153,215.42407457541992 351.5828293949815,216.14407457541992 Q346.30282939498153,216.86407457541992 345.5828293949815,222.14407457541992 Q344.8628293949815,216.86407457541992 339.5828293949815,216.14407457541992 Q344.8628293949815,215.42407457541992 345.5828293949815,210.14407457541992Z" fill="#FFFFFF" opacity="0.9"/><path d="M322,226 A136,136 0 0 0 50,226" fill="none" stroke="#D7B46C" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.75" stroke-dasharray="2 6"/><path d="M356,226 L186,226" fill="none" stroke="#D7B46C" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.5" /><circle cx="370.0" cy="226.0" r="31.2" fill="#F0C27A" opacity=".35" filter="url(#l3s)"/><circle cx="370.0" cy="226.0" r="12" fill="#EFC985"/><text x="368.0" y="204.0" font-size="11.5" fill="#E9CF95" text-anchor="middle" opacity="1" stroke="rgba(10,14,40,.75)" stroke-width="3" paint-order="stroke" stroke-linejoin="round" style="font-family:'Instrument Serif',serif;font-style:italic" >Sun</text><path d="M186,226 L319.0,197.7" fill="none" stroke="#D7B46C" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.4" /><circle cx="319.0" cy="197.7" r="11" fill="rgba(10,14,40,.35)" stroke="#F1E8D2" stroke-width=".7" opacity=".6"/><path d="M319.0,186.7 A11,11 0 0 1 319.0,208.7 A10.76,11 0 0 0 319.0,186.7Z" fill="#F1E8D2"/><text x="340.5" y="197.1" font-size="12" fill="#E9CF95" text-anchor="middle" opacity="1" stroke="rgba(10,14,40,.75)" stroke-width="3" paint-order="stroke" stroke-linejoin="round" style="font-family:'Instrument Serif',serif;font-style:italic" >1</text><path d="M186,226 L277.0,124.9" fill="none" stroke="#D7B46C" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.4" /><circle cx="277.0" cy="124.9" r="11" fill="rgba(10,14,40,.35)" stroke="#F1E8D2" stroke-width=".7" opacity=".6"/><path d="M277.0,113.9 A11,11 0 0 1 277.0,135.9 A7.36,11 0 0 0 277.0,113.9Z" fill="#F1E8D2"/><text x="291.7" y="112.6" font-size="12" fill="#E9CF95" text-anchor="middle" opacity="1" stroke="rgba(10,14,40,.75)" stroke-width="3" paint-order="stroke" stroke-linejoin="round" style="font-family:'Instrument Serif',serif;font-style:italic" >4</text><path d="M186,226 L171.8,90.7" fill="none" stroke="#D7B46C" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.4" /><circle cx="171.8" cy="90.7" r="11" fill="rgba(10,14,40,.35)" stroke="#F1E8D2" stroke-width=".7" opacity=".6"/><path d="M171.8,79.7 A11,11 0 0 1 171.8,101.7 A1.15,11 0 0 1 171.8,79.7Z" fill="#F1E8D2"/><text x="169.5" y="72.9" font-size="12" fill="#E9CF95" text-anchor="middle" opacity="1" stroke="rgba(10,14,40,.75)" stroke-width="3" paint-order="stroke" stroke-linejoin="round" style="font-family:'Instrument Serif',serif;font-style:italic" >8</text><path d="M186,226 L95.0,124.9" fill="none" stroke="#D7B46C" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.4" /><circle cx="95.0" cy="124.9" r="11" fill="rgba(10,14,40,.35)" stroke="#F1E8D2" stroke-width=".7" opacity=".6"/><path d="M95.0,113.9 A11,11 0 0 1 95.0,135.9 A7.36,11 0 0 1 95.0,113.9Z" fill="#F1E8D2"/><text x="80.3" y="112.6" font-size="12" fill="#E9CF95" text-anchor="middle" opacity="1" stroke="rgba(10,14,40,.75)" stroke-width="3" paint-order="stroke" stroke-linejoin="round" style="font-family:'Instrument Serif',serif;font-style:italic" >11</text><path d="M186,226 L50.0,226.0" fill="none" stroke="#D7B46C" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.4" /><circle cx="50.0" cy="226.0" r="11" fill="rgba(10,14,40,.35)" stroke="#F1E8D2" stroke-width=".7" opacity=".6"/><circle cx="50.0" cy="226.0" r="11" fill="#F1E8D2"/><text x="50.0" y="208.0" font-size="11.5" fill="#E9CF95" text-anchor="middle" opacity="1" stroke="rgba(10,14,40,.75)" stroke-width="3" paint-order="stroke" stroke-linejoin="round" style="font-family:'Instrument Serif',serif;font-style:italic" >15 · Purnima</text><path d="M232,226 A46,46 0 0 0 231.0,216.4" fill="none" stroke="#D2563E" stroke-width="2.2"/><text x="236.0" y="243.0" font-size="11.5" fill="#F3B9A9" text-anchor="start" opacity="1" stroke="rgba(10,14,40,.75)" stroke-width="3" paint-order="stroke" stroke-linejoin="round" style="font-family:'Instrument Serif',serif;font-style:italic" >12° = 1 tithi</text><circle cx="186" cy="226" r="3.5" fill="#F1E8D2"/><text x="186.0" y="243.0" font-size="10.5" fill="#F1E8D2" text-anchor="middle" opacity="0.85" stroke="rgba(10,14,40,.75)" stroke-width="3" paint-order="stroke" stroke-linejoin="round" style="font-family:'Instrument Serif',serif;font-style:italic" >Earth</text><path d="M48,37 Q49.08,44.92 57,46 Q49.08,47.08 48,55 Q46.92,47.08 39,46 Q46.92,44.92 48,37Z" fill="#F7F1E2" opacity="0.95"/><path d="M330,64 Q330.72,69.28 336,70 Q330.72,70.72 330,76 Q329.28,70.72 324,70 Q329.28,69.28 330,64Z" fill="#F7F1E2" opacity="0.95"/><text x="200.0" y="288.0" font-size="13.5" fill="#E9CF95" text-anchor="middle" opacity="1" stroke="rgba(10,14,40,.75)" stroke-width="3" paint-order="stroke" stroke-linejoin="round" style="font-family:'Instrument Serif',serif;font-style:italic" >tithi · the Moon’s distance from the Sun</text></svg></div>
+          <div class="c-num"><span class="deva" lang="sa">३</span><em>Level 3, Calculation and Timing</em></div>
+          <h3>Master of Astrology</h3>
+          <p>Panchanga and Muhurta, horoscope casting, Vimshottari Dasha, Shadbala, mundane astrology and the Tajika system.</p>
+          <div class="c-pr"><b>₹15,000</b><span>17 lessons</span></div>
+          <div class="c-act"><a class="btn" href="#path">Enrol</a><a class="lk" href="#path">Course details</a></div>
+        </article>
+        <article class="c-folio c-s4">
+          <div class="slot c-mini"><svg class="c-sky" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><filter id="l4s" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="2.4"/></filter><linearGradient id="l4v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A0F2C" stop-opacity=".12"/><stop offset=".7" stop-color="#0A0F2C" stop-opacity="0"/><stop offset="1" stop-color="#0A0F2C" stop-opacity=".62"/></linearGradient><radialGradient id="l4p" cx=".78" cy=".72" r=".55"><stop offset="0" stop-color="#FF6FB0" stop-opacity=".55"/><stop offset="1" stop-color="#FF6FB0" stop-opacity="0"/></radialGradient><radialGradient id="l4u" cx=".2" cy=".25" r=".6"><stop offset="0" stop-color="#6F7CFF" stop-opacity=".55"/><stop offset="1" stop-color="#6F7CFF" stop-opacity="0"/></radialGradient><radialGradient id="l4o" cx=".65" cy=".35" r=".6"><stop offset="0" stop-color="#FFB27A" stop-opacity=".6"/><stop offset="1" stop-color="#FFB27A" stop-opacity="0"/></radialGradient></defs><rect width="400" height="300" fill="#C8462C" style="mix-blend-mode:color"/><rect width="400" height="300" fill="url(#l4o)" style="mix-blend-mode:screen"/><rect width="400" height="300" fill="url(#l4p)" style="mix-blend-mode:screen" opacity=".7"/><rect width="400" height="300" fill="url(#l4v)"/><circle cx="163.4" cy="162.6" r="0.5" fill="#F7F1E2" opacity="0.50"/><circle cx="90.1" cy="8.7" r="0.5" fill="#F7F1E2" opacity="0.71"/><circle cx="40.1" cy="232.3" r="0.9" fill="#F7F1E2" opacity="0.78"/><circle cx="151.4" cy="121.5" r="0.9" fill="#F7F1E2" opacity="0.60"/><circle cx="135.5" cy="84.8" r="0.7" fill="#F7F1E2" opacity="0.46"/><circle cx="28.0" cy="28.4" r="0.9" fill="#F7F1E2" opacity="0.46"/><circle cx="250.1" cy="290.9" r="0.5" fill="#F7F1E2" opacity="0.59"/><circle cx="38.3" cy="142.8" r="0.7" fill="#F7F1E2" opacity="0.50"/><circle cx="103.3" cy="74.4" r="0.5" fill="#F7F1E2" opacity="0.42"/><circle cx="384.2" cy="204.0" r="0.5" fill="#F7F1E2" opacity="0.81"/><circle cx="277.9" cy="253.3" r="0.9" fill="#F7F1E2" opacity="0.60"/><circle cx="188.4" cy="136.1" r="0.7" fill="#F7F1E2" opacity="0.53"/><circle cx="182.2" cy="238.2" r="0.9" fill="#F7F1E2" opacity="0.74"/><circle cx="389.3" cy="221.3" r="0.9" fill="#F7F1E2" opacity="0.49"/><circle cx="89.3" cy="4.4" r="0.9" fill="#F7F1E2" opacity="0.95"/><circle cx="142.7" cy="59.7" r="0.5" fill="#F7F1E2" opacity="0.60"/><circle cx="44.9" cy="67.1" r="0.5" fill="#F7F1E2" opacity="0.95"/><circle cx="304.3" cy="202.8" r="1.4" fill="#F7F1E2" opacity="0.47"/><circle cx="71.8" cy="192.7" r="0.5" fill="#F7F1E2" opacity="0.74"/><circle cx="117.5" cy="193.6" r="0.9" fill="#F7F1E2" opacity="0.44"/><circle cx="174.1" cy="53.5" r="0.7" fill="#F7F1E2" opacity="0.87"/><circle cx="391.6" cy="18.2" r="1.4" fill="#F7F1E2" opacity="0.93"/><circle cx="105.0" cy="19.5" r="0.9" fill="#F7F1E2" opacity="0.70"/><circle cx="195.1" cy="85.2" r="0.9" fill="#F7F1E2" opacity="0.62"/><circle cx="120.9" cy="264.8" r="1.4" fill="#F7F1E2" opacity="0.44"/><circle cx="100.9" cy="283.0" r="0.7" fill="#F7F1E2" opacity="0.44"/><circle cx="176.7" cy="195.3" r="1.4" fill="#F7F1E2" opacity="0.45"/><circle cx="360.9" cy="231.2" r="0.9" fill="#F7F1E2" opacity="0.81"/><circle cx="201.3" cy="108.6" r="0.5" fill="#F7F1E2" opacity="0.79"/><circle cx="224.0" cy="21.9" r="0.9" fill="#F7F1E2" opacity="0.88"/><circle cx="276.8" cy="296.8" r="1.4" fill="#F7F1E2" opacity="0.54"/><circle cx="92.7" cy="179.2" r="0.5" fill="#F7F1E2" opacity="0.58"/><circle cx="130.2" cy="149.0" r="0.5" fill="#F7F1E2" opacity="0.44"/><circle cx="364.8" cy="281.4" r="1.4" fill="#F7F1E2" opacity="0.61"/><circle cx="385.1" cy="222.7" r="1.4" fill="#F7F1E2" opacity="0.52"/><circle cx="62.5" cy="44.3" r="0.5" fill="#F7F1E2" opacity="0.58"/><circle cx="5.5" cy="209.2" r="0.7" fill="#F7F1E2" opacity="0.49"/><circle cx="217.5" cy="23.2" r="0.5" fill="#F7F1E2" opacity="0.62"/><circle cx="200.6" cy="191.5" r="0.9" fill="#F7F1E2" opacity="0.62"/><circle cx="112.4" cy="243.8" r="0.7" fill="#F7F1E2" opacity="0.77"/><circle cx="268.1" cy="88.1" r="6.3" fill="#FFFFFF" opacity=".28" filter="url(#l4s)"/><path d="M268.05833685373676,81.09007377464863 Q268.89833685373674,87.25007377464863 275.05833685373676,88.09007377464863 Q268.89833685373674,88.93007377464863 268.05833685373676,95.09007377464863 Q267.2183368537368,88.93007377464863 261.05833685373676,88.09007377464863 Q267.2183368537368,87.25007377464863 268.05833685373676,81.09007377464863Z" fill="#FFFFFF" opacity="0.9"/><circle cx="372.0" cy="155.2" r="6.3" fill="#FFFFFF" opacity=".28" filter="url(#l4s)"/><path d="M372.0261939990403,148.1891950905295 Q372.86619399904026,154.3491950905295 379.0261939990403,155.1891950905295 Q372.86619399904026,156.0291950905295 372.0261939990403,162.1891950905295 Q371.1861939990403,156.0291950905295 365.0261939990403,155.1891950905295 Q371.1861939990403,154.3491950905295 372.0261939990403,148.1891950905295Z" fill="#FFFFFF" opacity="0.9"/><circle cx="25.9" cy="194.2" r="4.5" fill="#FFFFFF" opacity=".28" filter="url(#l4s)"/><path d="M25.870583149102053,189.23254095056785 Q26.470583149102055,193.63254095056786 30.870583149102053,194.23254095056785 Q26.470583149102055,194.83254095056785 25.870583149102053,199.23254095056785 Q25.270583149102052,194.83254095056785 20.870583149102053,194.23254095056785 Q25.270583149102052,193.63254095056786 25.870583149102053,189.23254095056785Z" fill="#FFFFFF" opacity="0.9"/><circle cx="90.1" cy="53.1" r="5.4" fill="#FFFFFF" opacity=".28" filter="url(#l4s)"/><path d="M90.1367590263214,47.14260924503599 Q90.8567590263214,52.42260924503599 96.1367590263214,53.14260924503599 Q90.8567590263214,53.86260924503599 90.1367590263214,59.14260924503599 Q89.4167590263214,53.86260924503599 84.1367590263214,53.14260924503599 Q89.4167590263214,52.42260924503599 90.1367590263214,47.14260924503599Z" fill="#FFFFFF" opacity="0.9"/><circle cx="222.5" cy="208.1" r="5.4" fill="#FFFFFF" opacity=".28" filter="url(#l4s)"/><path d="M222.46114851272898,202.13777856970137 Q223.18114851272898,207.41777856970137 228.46114851272898,208.13777856970137 Q223.18114851272898,208.85777856970137 222.46114851272898,214.13777856970137 Q221.74114851272898,208.85777856970137 216.46114851272898,208.13777856970137 Q221.74114851272898,207.41777856970137 222.46114851272898,202.13777856970137Z" fill="#FFFFFF" opacity="0.9"/><circle cx="176" cy="150" r="124" fill="rgba(60,14,10,.35)"/><path d="M176,150 L176.0,26.0 A124,124 0 0 1 238.0,42.6Z" fill="rgba(255,232,196,.22)" stroke="#FFE9C4" stroke-width="1.2"/><circle cx="176" cy="150" r="124" fill="none" stroke="#F1E8D2" stroke-width="1" opacity=".85"/><line x1="176.0" y1="52.0" x2="176.0" y2="26.0" stroke="#F1E8D2" stroke-width="0.9" opacity="0.75"/><line x1="225.0" y1="65.1" x2="238.0" y2="42.6" stroke="#F1E8D2" stroke-width="0.9" opacity="0.75"/><line x1="260.9" y1="101.0" x2="283.4" y2="88.0" stroke="#F1E8D2" stroke-width="0.9" opacity="0.75"/><line x1="274.0" y1="150.0" x2="300.0" y2="150.0" stroke="#F1E8D2" stroke-width="0.9" opacity="0.75"/><line x1="260.9" y1="199.0" x2="283.4" y2="212.0" stroke="#F1E8D2" stroke-width="0.9" opacity="0.75"/><line x1="225.0" y1="234.9" x2="238.0" y2="257.4" stroke="#F1E8D2" stroke-width="0.9" opacity="0.75"/><line x1="176.0" y1="248.0" x2="176.0" y2="274.0" stroke="#F1E8D2" stroke-width="0.9" opacity="0.75"/><line x1="127.0" y1="234.9" x2="114.0" y2="257.4" stroke="#F1E8D2" stroke-width="0.9" opacity="0.75"/><line x1="91.1" y1="199.0" x2="68.6" y2="212.0" stroke="#F1E8D2" stroke-width="0.9" opacity="0.75"/><line x1="78.0" y1="150.0" x2="52.0" y2="150.0" stroke="#F1E8D2" stroke-width="0.9" opacity="0.75"/><line x1="91.1" y1="101.0" x2="68.6" y2="88.0" stroke="#F1E8D2" stroke-width="0.9" opacity="0.75"/><line x1="127.0" y1="65.1" x2="114.0" y2="42.6" stroke="#F1E8D2" stroke-width="0.9" opacity="0.75"/><path d="M270.4,80.0 L308,80" fill="none" stroke="#FFE9C4" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" /><text x="314.0" y="84.0" font-size="12" fill="#FFE9C4" text-anchor="start" opacity="1" stroke="rgba(10,14,40,.75)" stroke-width="3" paint-order="stroke" stroke-linejoin="round" style="font-family:'Instrument Serif',serif;font-style:italic" >rashi · 12</text><circle cx="176" cy="150" r="98" fill="none" stroke="#F1E8D2" stroke-width="1" opacity=".85"/><line x1="176.0" y1="78.0" x2="176.0" y2="52.0" stroke="#F1E8D2" stroke-width="0.9" opacity="0.75"/><line x1="192.6" y1="79.9" x2="198.6" y2="54.6" stroke="#F1E8D2" stroke-width="0.9" opacity="0.75"/><line x1="208.3" y1="85.7" x2="220.0" y2="62.4" stroke="#F1E8D2" stroke-width="0.9" opacity="0.75"/><line x1="222.3" y1="94.8" x2="239.0" y2="74.9" stroke="#F1E8D2" stroke-width="0.9" opacity="0.75"/><line x1="233.8" y1="107.0" x2="254.6" y2="91.5" stroke="#F1E8D2" stroke-width="0.9" opacity="0.75"/><line x1="242.1" y1="121.5" x2="266.0" y2="111.2" stroke="#F1E8D2" stroke-width="0.9" opacity="0.75"/><line x1="246.9" y1="137.5" x2="272.5" y2="133.0" stroke="#F1E8D2" stroke-width="0.9" opacity="0.75"/><line x1="247.9" y1="154.2" x2="273.8" y2="155.7" stroke="#F1E8D2" stroke-width="0.9" opacity="0.75"/><line x1="245.0" y1="170.6" x2="269.9" y2="178.1" stroke="#F1E8D2" stroke-width="0.9" opacity="0.75"/><line x1="238.4" y1="186.0" x2="260.9" y2="199.0" stroke="#F1E8D2" stroke-width="0.9" opacity="0.75"/><line x1="228.4" y1="199.4" x2="247.3" y2="217.3" stroke="#F1E8D2" stroke-width="0.9" opacity="0.75"/><line x1="215.6" y1="210.2" x2="229.9" y2="231.9" stroke="#F1E8D2" stroke-width="0.9" opacity="0.75"/><line x1="200.6" y1="217.7" x2="209.5" y2="242.1" stroke="#F1E8D2" stroke-width="0.9" opacity="0.75"/><line x1="184.4" y1="221.5" x2="187.4" y2="247.3" stroke="#F1E8D2" stroke-width="0.9" opacity="0.75"/><line x1="167.6" y1="221.5" x2="164.6" y2="247.3" stroke="#F1E8D2" stroke-width="0.9" opacity="0.75"/><line x1="151.4" y1="217.7" x2="142.5" y2="242.1" stroke="#F1E8D2" stroke-width="0.9" opacity="0.75"/><line x1="136.4" y1="210.2" x2="122.1" y2="231.9" stroke="#F1E8D2" stroke-width="0.9" opacity="0.75"/><line x1="123.6" y1="199.4" x2="104.7" y2="217.3" stroke="#F1E8D2" stroke-width="0.9" opacity="0.75"/><line x1="113.6" y1="186.0" x2="91.1" y2="199.0" stroke="#F1E8D2" stroke-width="0.9" opacity="0.75"/><line x1="107.0" y1="170.6" x2="82.1" y2="178.1" stroke="#F1E8D2" stroke-width="0.9" opacity="0.75"/><line x1="104.1" y1="154.2" x2="78.2" y2="155.7" stroke="#F1E8D2" stroke-width="0.9" opacity="0.75"/><line x1="105.1" y1="137.5" x2="79.5" y2="133.0" stroke="#F1E8D2" stroke-width="0.9" opacity="0.75"/><line x1="109.9" y1="121.5" x2="86.0" y2="111.2" stroke="#F1E8D2" stroke-width="0.9" opacity="0.75"/><line x1="118.2" y1="107.0" x2="97.4" y2="91.5" stroke="#F1E8D2" stroke-width="0.9" opacity="0.75"/><line x1="129.7" y1="94.8" x2="113.0" y2="74.9" stroke="#F1E8D2" stroke-width="0.9" opacity="0.75"/><line x1="143.7" y1="85.7" x2="132.0" y2="62.4" stroke="#F1E8D2" stroke-width="0.9" opacity="0.75"/><line x1="159.4" y1="79.9" x2="153.4" y2="54.6" stroke="#F1E8D2" stroke-width="0.9" opacity="0.75"/><path d="M261.9,122.0 L308,122" fill="none" stroke="#FFE9C4" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" /><text x="314.0" y="126.0" font-size="12" fill="#FFE9C4" text-anchor="start" opacity="1" stroke="rgba(10,14,40,.75)" stroke-width="3" paint-order="stroke" stroke-linejoin="round" style="font-family:'Instrument Serif',serif;font-style:italic" >nakshatra · 27</text><circle cx="176" cy="150" r="72" fill="none" stroke="#F1E8D2" stroke-width="1" opacity=".85"/><line x1="176.0" y1="90.0" x2="176.0" y2="78.0" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="179.5" y1="90.1" x2="180.2" y2="78.1" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="183.0" y1="90.4" x2="184.4" y2="78.5" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="186.4" y1="90.9" x2="188.5" y2="79.1" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="189.8" y1="91.6" x2="192.6" y2="79.9" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="193.2" y1="92.5" x2="196.6" y2="81.0" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="196.5" y1="93.6" x2="200.6" y2="82.3" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="199.8" y1="94.9" x2="204.5" y2="83.9" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="202.9" y1="96.4" x2="208.3" y2="85.7" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="206.0" y1="98.0" x2="212.0" y2="87.6" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="209.0" y1="99.9" x2="215.6" y2="89.8" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="211.8" y1="101.9" x2="219.0" y2="92.2" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="214.6" y1="104.0" x2="222.3" y2="94.8" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="217.2" y1="106.4" x2="225.4" y2="97.6" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="219.6" y1="108.8" x2="228.4" y2="100.6" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="222.0" y1="111.4" x2="231.2" y2="103.7" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="224.1" y1="114.2" x2="233.8" y2="107.0" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="226.1" y1="117.0" x2="236.2" y2="110.4" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="228.0" y1="120.0" x2="238.4" y2="114.0" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="229.6" y1="123.1" x2="240.3" y2="117.7" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="231.1" y1="126.2" x2="242.1" y2="121.5" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="232.4" y1="129.5" x2="243.7" y2="125.4" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="233.5" y1="132.8" x2="245.0" y2="129.4" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="234.4" y1="136.2" x2="246.1" y2="133.4" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="235.1" y1="139.6" x2="246.9" y2="137.5" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="235.6" y1="143.0" x2="247.5" y2="141.6" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="235.9" y1="146.5" x2="247.9" y2="145.8" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="236.0" y1="150.0" x2="248.0" y2="150.0" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="235.9" y1="153.5" x2="247.9" y2="154.2" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="235.6" y1="157.0" x2="247.5" y2="158.4" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="235.1" y1="160.4" x2="246.9" y2="162.5" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="234.4" y1="163.8" x2="246.1" y2="166.6" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="233.5" y1="167.2" x2="245.0" y2="170.6" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="232.4" y1="170.5" x2="243.7" y2="174.6" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="231.1" y1="173.8" x2="242.1" y2="178.5" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="229.6" y1="176.9" x2="240.3" y2="182.3" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="228.0" y1="180.0" x2="238.4" y2="186.0" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="226.1" y1="183.0" x2="236.2" y2="189.6" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="224.1" y1="185.8" x2="233.8" y2="193.0" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="222.0" y1="188.6" x2="231.2" y2="196.3" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="219.6" y1="191.2" x2="228.4" y2="199.4" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="217.2" y1="193.6" x2="225.4" y2="202.4" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="214.6" y1="196.0" x2="222.3" y2="205.2" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="211.8" y1="198.1" x2="219.0" y2="207.8" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="209.0" y1="200.1" x2="215.6" y2="210.2" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="206.0" y1="202.0" x2="212.0" y2="212.4" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="202.9" y1="203.6" x2="208.3" y2="214.3" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="199.8" y1="205.1" x2="204.5" y2="216.1" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="196.5" y1="206.4" x2="200.6" y2="217.7" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="193.2" y1="207.5" x2="196.6" y2="219.0" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="189.8" y1="208.4" x2="192.6" y2="220.1" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="186.4" y1="209.1" x2="188.5" y2="220.9" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="183.0" y1="209.6" x2="184.4" y2="221.5" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="179.5" y1="209.9" x2="180.2" y2="221.9" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="176.0" y1="210.0" x2="176.0" y2="222.0" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="172.5" y1="209.9" x2="171.8" y2="221.9" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="169.0" y1="209.6" x2="167.6" y2="221.5" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="165.6" y1="209.1" x2="163.5" y2="220.9" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="162.2" y1="208.4" x2="159.4" y2="220.1" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="158.8" y1="207.5" x2="155.4" y2="219.0" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="155.5" y1="206.4" x2="151.4" y2="217.7" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="152.2" y1="205.1" x2="147.5" y2="216.1" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="149.1" y1="203.6" x2="143.7" y2="214.3" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="146.0" y1="202.0" x2="140.0" y2="212.4" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="143.0" y1="200.1" x2="136.4" y2="210.2" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="140.2" y1="198.1" x2="133.0" y2="207.8" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="137.4" y1="196.0" x2="129.7" y2="205.2" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="134.8" y1="193.6" x2="126.6" y2="202.4" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="132.4" y1="191.2" x2="123.6" y2="199.4" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="130.0" y1="188.6" x2="120.8" y2="196.3" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="127.9" y1="185.8" x2="118.2" y2="193.0" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="125.9" y1="183.0" x2="115.8" y2="189.6" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="124.0" y1="180.0" x2="113.6" y2="186.0" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="122.4" y1="176.9" x2="111.7" y2="182.3" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="120.9" y1="173.8" x2="109.9" y2="178.5" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="119.6" y1="170.5" x2="108.3" y2="174.6" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="118.5" y1="167.2" x2="107.0" y2="170.6" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="117.6" y1="163.8" x2="105.9" y2="166.6" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="116.9" y1="160.4" x2="105.1" y2="162.5" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="116.4" y1="157.0" x2="104.5" y2="158.4" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="116.1" y1="153.5" x2="104.1" y2="154.2" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="116.0" y1="150.0" x2="104.0" y2="150.0" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="116.1" y1="146.5" x2="104.1" y2="145.8" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="116.4" y1="143.0" x2="104.5" y2="141.6" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="116.9" y1="139.6" x2="105.1" y2="137.5" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="117.6" y1="136.2" x2="105.9" y2="133.4" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="118.5" y1="132.8" x2="107.0" y2="129.4" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="119.6" y1="129.5" x2="108.3" y2="125.4" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="120.9" y1="126.2" x2="109.9" y2="121.5" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="122.4" y1="123.1" x2="111.7" y2="117.7" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="124.0" y1="120.0" x2="113.6" y2="114.0" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="125.9" y1="117.0" x2="115.8" y2="110.4" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="127.9" y1="114.2" x2="118.2" y2="107.0" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="130.0" y1="111.4" x2="120.8" y2="103.7" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="132.4" y1="108.8" x2="123.6" y2="100.6" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="134.8" y1="106.4" x2="126.6" y2="97.6" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="137.4" y1="104.0" x2="129.7" y2="94.8" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="140.2" y1="101.9" x2="133.0" y2="92.2" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="143.0" y1="99.9" x2="136.4" y2="89.8" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="146.0" y1="98.0" x2="140.0" y2="87.6" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="149.1" y1="96.4" x2="143.7" y2="85.7" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="152.2" y1="94.9" x2="147.5" y2="83.9" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="155.5" y1="93.6" x2="151.4" y2="82.3" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="158.8" y1="92.5" x2="155.4" y2="81.0" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="162.2" y1="91.6" x2="159.4" y2="79.9" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="165.6" y1="90.9" x2="163.5" y2="79.1" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="169.0" y1="90.4" x2="167.6" y2="78.5" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><line x1="172.5" y1="90.1" x2="171.8" y2="78.1" stroke="#F1E8D2" stroke-width="0.55" opacity="0.6"/><path d="M238.6,164.0 L308,164" fill="none" stroke="#FFE9C4" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" /><text x="314.0" y="168.0" font-size="12" fill="#FFE9C4" text-anchor="start" opacity="1" stroke="rgba(10,14,40,.75)" stroke-width="3" paint-order="stroke" stroke-linejoin="round" style="font-family:'Instrument Serif',serif;font-style:italic" >navamsha · 108</text><circle cx="176" cy="150" r="46" fill="none" stroke="#F1E8D2" stroke-width=".8" opacity=".5"/><circle cx="211.0" cy="44.7" r="6.8" fill="#FFF3DE" opacity=".35" filter="url(#l4s)"/><circle cx="211.0" cy="44.7" r="2.6" fill="#FFF3DE"/><circle cx="133.1" cy="223.4" r="6.8" fill="#FFF3DE" opacity=".35" filter="url(#l4s)"/><circle cx="133.1" cy="223.4" r="2.6" fill="#FFF3DE"/><circle cx="134.3" cy="75.9" r="6.8" fill="#FFF3DE" opacity=".35" filter="url(#l4s)"/><circle cx="134.3" cy="75.9" r="2.6" fill="#FFF3DE"/><circle cx="197.7" cy="205.9" r="6.8" fill="#FFF3DE" opacity=".35" filter="url(#l4s)"/><circle cx="197.7" cy="205.9" r="2.6" fill="#FFF3DE"/><circle cx="116.8" cy="140.5" r="6.8" fill="#FFF3DE" opacity=".35" filter="url(#l4s)"/><circle cx="116.8" cy="140.5" r="2.6" fill="#FFF3DE"/><circle cx="95.4" cy="73.7" r="6.8" fill="#FFF3DE" opacity=".35" filter="url(#l4s)"/><circle cx="95.4" cy="73.7" r="2.6" fill="#FFF3DE"/><circle cx="267.6" cy="212.7" r="6.8" fill="#FFF3DE" opacity=".35" filter="url(#l4s)"/><circle cx="267.6" cy="212.7" r="2.6" fill="#FFF3DE"/><circle cx="190.4" cy="66.2" r="6.8" fill="#FFF3DE" opacity=".35" filter="url(#l4s)"/><circle cx="190.4" cy="66.2" r="2.6" fill="#FFF3DE"/><circle cx="193.0" cy="92.5" r="6.8" fill="#FFF3DE" opacity=".35" filter="url(#l4s)"/><circle cx="193.0" cy="92.5" r="2.6" fill="#FFF3DE"/><circle cx="176.0" cy="150.0" r="20.8" fill="#FFD99A" opacity=".35" filter="url(#l4s)"/><circle cx="176.0" cy="150.0" r="8" fill="#FFE2A8"/><path d="M372,242 Q372.96,249.04 380,250 Q372.96,250.96 372,258 Q371.04,250.96 364,250 Q371.04,249.04 372,242Z" fill="#F7F1E2" opacity="0.95"/><path d="M34,33 Q34.84,39.16 41,40 Q34.84,40.84 34,47 Q33.16,40.84 27,40 Q33.16,39.16 34,33Z" fill="#F7F1E2" opacity="0.95"/><text x="200.0" y="288.0" font-size="13.5" fill="#E9CF95" text-anchor="middle" opacity="1" stroke="rgba(10,14,40,.75)" stroke-width="3" paint-order="stroke" stroke-linejoin="round" style="font-family:'Instrument Serif',serif;font-style:italic" >rashi · nakshatra · navamsha: the zodiac divided ever finer</text></svg></div>
+          <div class="c-num"><span class="deva" lang="sa">४</span><em>Level 4, Specialisation</em></div>
+          <h3>Guru of Astrology</h3>
+          <p>Includes advanced modules such as transits (Gochar and Kakshya), divisional charts, Ashtakavarga, medical astrology and Jaimini astrology.</p>
+          <div class="c-pr"><b>₹25,000</b><span>11 lessons</span></div>
+          <div class="c-act"><a class="btn" href="#path">Enrol</a><a class="lk" href="#path">Course details</a></div>
+        </article>
+      </div>
+      <div class="c-thr dk" id="complete-path">
+        <div><h3>Complete Path</h3><p class="mut">All four levels, 15% off</p><b class="big">₹52,700</b><a class="btn" href="#path">Enrol in Complete Path</a></div>
+        <div><h4>Where to start</h4><p class="mut">For personal and family study, begin with Level 1. To prepare for professional practice, take the Complete Path.</p></div>
+        <div><p class="mut">Not sure where to start? We will help you choose the right level.</p><a class="lk" href="https://wa.me/918320345627">Help me choose on WhatsApp</a><p class="mut" style="margin-top:16px">For organisations: enrol your team at a discount of 20% (up to 20 employees) or 30% (over 20 employees).</p><a class="lk" href="#path">For Organisations</a></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-	<section class="c-sec c-dark dk" id="tradition">
-		<div class="wrap">
-			<div class="c-center">
-				<span class="deva" lang="sa">ज्ञान</span>
-				<h2><?php esc_html_e( 'A Living Tradition', 'oac-theme' ); ?></h2>
-				<p class="c-intro"><?php esc_html_e( 'The knowledge of Jyotisha has many parts. These are the subjects you will encounter across the complete course.', 'oac-theme' ); ?></p>
-			</div>
-			<div class="c-ins"><span><?php esc_html_e( 'Foundations', 'oac-theme' ); ?></span><span class="deva" lang="sa">मूल</span></div>
-			<ul class="c-niches">
-				<?php
-				$niches = array(
-					array( 'Foundations', 'राशि · ग्रह · भाव', 'Rashi, Graha and Bhava: the signs, planets and houses, the language in which every chart is written.', 'niche-1.webp' ),
-					array( 'The 27 Nakshatras', 'नक्षत्र', 'The lunar mansions of 13°20′ each, every one with its ruling planet and deity.', 'niche-2.webp' ),
-					array( 'Khagola Shastra', 'खगोल', 'Astronomy for astrologers: the real sky behind the chart and how its positions are calculated.', 'niche-3.webp' ),
-					array( 'Vargas', 'वर्ग', 'Divisional charts: each sign divided into finer parts, one chart for each area of life.', 'niche-4.webp' ),
-					array( 'Panchanga and Muhurta', 'पञ्चाङ्ग', 'The five limbs of the day, and the choice of the right moment for an important beginning.', 'niche-5.webp' ),
-					array( 'Vimshottari Dasha', 'दशा', 'The 120-year cycle of planetary periods that times the events of a life.', 'niche-6.webp' ),
-					array( 'Gochar', 'गोचर', 'The transits of the planets over the birth chart, read with Kakshya and Ashtakavarga.', 'niche-7.webp' ),
-					array( 'Jaimini and Chara Dasha', 'जैमिनि', 'A second classical system, with its own significators and periods counted by sign.', 'niche-8.webp' ),
-					array( 'Marriage Matching', 'मेलापक', 'Two charts compared by the classical method of matching for marriage.', 'niche-9.webp' ),
-					array( 'Prashna', 'प्रश्न', 'Horary astrology: an answer read from the chart of the moment a question is asked.', 'niche-10.webp' ),
-					array( 'Tajika', 'ताजिक', 'The annual chart: the year ahead, read from the Sun’s return to its natal place.', 'niche-11.webp' ),
-					array( 'Medini', 'मेदिनी', 'Mundane astrology: the charts of nations and the events of the world.', 'niche-12.webp' ),
-				);
-				foreach ( $niches as $niche ) :
-				?>
-					<li class="c-niche">
-						<div class="c-arch"><div class="slot"><img class="c-fig" src="<?php echo esc_url( get_theme_file_uri( '/assets/images/' . $niche[3] ) ); ?>" alt="" loading="lazy"></div></div>
-						<div class="c-sill"></div>
-						<h4><?php echo esc_html( $niche[0] ); ?></h4>
-						<span class="deva" lang="sa"><?php echo esc_html( $niche[1] ); ?></span>
-						<p><?php echo esc_html( $niche[2] ); ?></p>
-					</li>
-				<?php endforeach; ?>
-			</ul>
-		</div>
-	</section>
+<!-- ===== 4 · TRADITION ===== -->
+<section class="c-sec c-dark dk" id="tradition">
+  <div class="wrap">
+    <div class="c-center">
+      <span class="deva" lang="sa">ज्योतिष</span>
+      <h2>The Living Tradition of <i>Jyotisha</i></h2>
+      <p class="c-intro">Explore the interconnected disciplines of Vedic astrology, from the foundations of the birth chart to the study of time, planetary cycles and world events.</p>
+      <a class="lk" href="#path">Start with Level 1</a>
+    </div>
+    <div class="c-ins"><span>The chart</span><span class="deva" lang="sa">कुण्डली</span></div>
+    <ul class="c-niches">
+      <li class="c-niche cd1"><div class="c-arch"><div class="slot" data-picture-slot><img class="c-fig" src="<?php echo esc_url( get_theme_file_uri( '/assets/images/niche-1.webp' ) ); ?>" alt="A jewelled ram before a rising sun" loading="lazy" decoding="async"></div></div><div class="c-sill"></div><h4>Foundations</h4><span class="deva" lang="sa">राशि · ग्रह · भाव</span><p>Rashi, Graha and Bhava: the signs, planets and houses, the language in which every chart is written.</p><p class="c-sym">The ram is Mesha, Aries, the first sign: the zodiac begins here, and here the Sun is exalted.</p></li>
+      <li class="c-niche cd2"><div class="c-arch"><div class="slot" data-picture-slot><img class="c-fig" src="<?php echo esc_url( get_theme_file_uri( '/assets/images/niche-2.webp' ) ); ?>" alt="A crowned lion before the full moon" loading="lazy" decoding="async"></div></div><div class="c-sill"></div><h4>The 27 Nakshatras</h4><span class="deva" lang="sa">नक्षत्र</span><p>The lunar mansions of 13°20′ each, every one with its ruling planet and deity.</p><p class="c-sym">The Moon passes through all twenty-seven mansions; the lion is the animal of Dhanishtha and Purva Bhadrapada.</p></li>
+      <li class="c-niche cd3"><div class="c-arch"><div class="slot" data-picture-slot><img class="c-fig" src="<?php echo esc_url( get_theme_file_uri( '/assets/images/niche-3.webp' ) ); ?>" alt="A celestial river dolphin covered in stars, curled before the full moon, with the Pole Star at its tail" loading="lazy" decoding="async"></div></div><div class="c-sill"></div><h4>Khagola Shastra</h4><span class="deva" lang="sa">खगोल</span><p>Astronomy for astrologers: the real sky behind the chart and how its positions are calculated.</p><p class="c-sym">The Puranas picture the whole starry sky as Shishumara, with Dhruva, the Pole Star, at its tail.</p></li>
+      <li class="c-niche cd4"><div class="c-arch"><div class="slot" data-picture-slot><img class="c-fig" src="<?php echo esc_url( get_theme_file_uri( '/assets/images/niche-4.webp' ) ); ?>" alt="A peacock with its tail fanned before the full moon" loading="lazy" decoding="async"></div></div><div class="c-sill"></div><h4>Vargas</h4><span class="deva" lang="sa">वर्ग</span><p>Divisional charts: each sign divided into finer parts, one chart for each area of life.</p><p class="c-sym">Each sign is divided into many parts, as one peacock’s tail opens into many eyes.</p></li>
+    </ul>
+    <div class="c-ins"><span>Time</span><span class="deva" lang="sa">काल</span></div>
+    <ul class="c-niches">
+      <li class="c-niche cd5"><div class="c-arch"><div class="slot" data-picture-slot><img class="c-fig" src="<?php echo esc_url( get_theme_file_uri( '/assets/images/niche-5.webp' ) ); ?>" alt="A sacred cow before the setting sun" loading="lazy" decoding="async"></div></div><div class="c-sill"></div><h4>Panchanga and Muhurta</h4><span class="deva" lang="sa">पञ्चाङ्ग</span><p>The five limbs of the day, and the choice of the right moment for an important beginning.</p><p class="c-sym">A cow at sunset is Godhuli, the hour of cow-dust, a classic muhurta for weddings.</p></li>
+      <li class="c-niche cd6"><div class="c-arch"><div class="slot" data-picture-slot><img class="c-fig" src="<?php echo esc_url( get_theme_file_uri( '/assets/images/niche-6.webp' ) ); ?>" alt="A tortoise with nine gems set in its shell, before the full moon" loading="lazy" decoding="async"></div></div><div class="c-sill"></div><h4>Vimshottari Dasha</h4><span class="deva" lang="sa">दशा</span><p>The 120-year cycle of planetary periods that times the events of a life.</p><p class="c-sym">The tortoise stands for a long life of 120 years; its nine gems are the nine planets that rule the periods.</p></li>
+      <li class="c-niche cd7"><div class="c-arch"><div class="slot" data-picture-slot><img class="c-fig" src="<?php echo esc_url( get_theme_file_uri( '/assets/images/niche-7.webp' ) ); ?>" alt="A blackbuck antelope leaping across a crescent moon" loading="lazy" decoding="async"></div></div><div class="c-sill"></div><h4>Gochar</h4><span class="deva" lang="sa">गोचर</span><p>The transits of the planets over the birth chart, read with Kakshya and Ashtakavarga.</p><p class="c-sym">Transits are counted from the natal Moon, and an antelope draws the Moon’s chariot.</p></li>
+      <li class="c-niche cd8"><div class="c-arch"><div class="slot" data-picture-slot><img class="c-fig" src="<?php echo esc_url( get_theme_file_uri( '/assets/images/niche-8.webp' ) ); ?>" alt="A white swan on a lotus before the full moon" loading="lazy" decoding="async"></div></div><div class="c-sill"></div><h4>Jaimini and Chara Dasha</h4><span class="deva" lang="sa">जैमिनि</span><p>A second classical system, with its own significators and periods counted by sign.</p><p class="c-sym">The hamsa is the soul, and Jaimini’s system turns on the Atmakaraka, the planet of the soul.</p></li>
+    </ul>
+    <div class="c-ins"><span>Life and the world</span><span class="deva" lang="sa">लोक</span></div>
+    <ul class="c-niches">
+      <li class="c-niche cd9"><div class="c-arch"><div class="slot" data-picture-slot><img class="c-fig" src="<?php echo esc_url( get_theme_file_uri( '/assets/images/niche-9.webp' ) ); ?>" alt="Two parrots facing each other on a flowering branch, before the full moon" loading="lazy" decoding="async"></div></div><div class="c-sill"></div><h4>Marriage Matching</h4><span class="deva" lang="sa">मेलापक</span><p>Two charts compared by the classical method of matching for marriage.</p><p class="c-sym">The parrot carries Kama, the god of love.</p></li>
+      <li class="c-niche cd10"><div class="c-arch"><div class="slot" data-picture-slot><img class="c-fig" src="<?php echo esc_url( get_theme_file_uri( '/assets/images/niche-10.webp' ) ); ?>" alt="A crowned five-headed cobra before the full moon" loading="lazy" decoding="async"></div></div><div class="c-sill"></div><h4>Prashna</h4><span class="deva" lang="sa">प्रश्न</span><p>Horary astrology: an answer read from the chart of the moment a question is asked.</p><p class="c-sym">The Naga guards what is hidden; Prashna brings hidden things to light.</p></li>
+      <li class="c-niche cd11"><div class="c-arch"><div class="slot" data-picture-slot><img class="c-fig" src="<?php echo esc_url( get_theme_file_uri( '/assets/images/niche-11.webp' ) ); ?>" alt="A white horse with hennaed legs before the sun" loading="lazy" decoding="async"></div></div><div class="c-sill"></div><h4>Tajika</h4><span class="deva" lang="sa">ताजिक</span><p>The annual chart: the year ahead, read from the Sun’s return to its natal place.</p><p class="c-sym">Tajika came to India from Persian astrology; its yearly chart is cast for the Sun’s return.</p></li>
+      <li class="c-niche cd12"><div class="c-arch"><div class="slot" data-picture-slot><img class="c-fig" src="<?php echo esc_url( get_theme_file_uri( '/assets/images/niche-12.webp' ) ); ?>" alt="A royal elephant holding a lotus, before the full moon" loading="lazy" decoding="async"></div></div><div class="c-sill"></div><h4>Medini</h4><span class="deva" lang="sa">मेदिनी</span><p>Mundane astrology: the charts of nations and the events of the world.</p><p class="c-sym">The royal elephant stands for the state, and Medini reads the fate of nations.</p></li>
+    </ul>
+  </div>
+</section>
 
-	<section class="c-sec c-light" id="learn">
-		<div class="wrap">
-			<div class="c-center"><h2><?php esc_html_e( 'What You Will Learn', 'oac-theme' ); ?></h2><p class="c-intro"><?php esc_html_e( 'Six abilities, each built on the one before.', 'oac-theme' ); ?></p></div>
-			<ol class="c-tabs">
-				<li class="c-tab"><small><?php esc_html_e( 'Level 1', 'oac-theme' ); ?></small><p><?php esc_html_e( 'Read a birth chart through its signs, planets, houses and the 27 nakshatras.', 'oac-theme' ); ?></p></li>
-				<li class="c-tab"><small><?php esc_html_e( 'Level 2', 'oac-theme' ); ?></small><p><?php esc_html_e( 'Judge the twelve houses of a horoscope and match two charts for marriage.', 'oac-theme' ); ?></p></li>
-				<li class="c-tab"><small><?php esc_html_e( 'Level 3', 'oac-theme' ); ?></small><p><?php esc_html_e( 'Cast a horoscope and calculate the positions of the planets yourself.', 'oac-theme' ); ?></p></li>
-				<li class="c-tab"><small><?php esc_html_e( 'Level 3', 'oac-theme' ); ?></small><p><?php esc_html_e( 'Read the Panchanga and choose a Muhurta for an important beginning.', 'oac-theme' ); ?></p></li>
-				<li class="c-tab"><small><?php esc_html_e( 'Level 3', 'oac-theme' ); ?></small><p><?php esc_html_e( 'Time the events of a life with Vimshottari Dasha.', 'oac-theme' ); ?></p></li>
-				<li class="c-tab"><small><?php esc_html_e( 'Level 4', 'oac-theme' ); ?></small><p><?php esc_html_e( 'Refine a reading with transits, divisional charts, Ashtakavarga and the Jaimini system.', 'oac-theme' ); ?></p></li>
-			</ol>
-		</div>
-	</section>
+<!-- ===== 5 · WHAT YOU WILL LEARN ===== -->
+<section class="c-sec c-light" id="learn">
+  <div class="wrap">
+    <div class="c-center">
+      <h2>What You Will Learn</h2>
+      <p class="c-intro">Six abilities, each built on the one before.</p>
+    </div>
+    <ol class="c-tabs">
+      <li class="c-tab"><small>Level 1</small><p>Read a birth chart through its signs, planets, houses and the 27 nakshatras.</p></li>
+      <li class="c-tab"><small>Level 2</small><p>Judge the twelve houses of a horoscope and match two charts for marriage.</p></li>
+      <li class="c-tab"><small>Level 3</small><p>Cast a horoscope and calculate the positions of the planets yourself.</p></li>
+      <li class="c-tab"><small>Level 3</small><p>Read the Panchanga and choose a Muhurta for an important beginning.</p></li>
+      <li class="c-tab"><small>Level 3</small><p>Time the events of a life with Vimshottari Dasha.</p></li>
+      <li class="c-tab"><small>Level 4</small><p>Refine a reading with transits, divisional charts, Ashtakavarga and the Jaimini system.</p></li>
+    </ol>
+  </div>
+</section>
 
-	<section class="c-sec c-dark dk" id="teacher">
-		<div class="wrap c-tch">
-			<div>
-				<h2><?php esc_html_e( 'Your Teacher:', 'oac-theme' ); ?><br><?php esc_html_e( 'Dr. Ravi Rao', 'oac-theme' ); ?></h2>
-				<p class="c-intro"><?php esc_html_e( 'Dr. Ravi Rao is a renowned Indian expert in Vedic Astrology and Vaastu Shastra with over 35 years of teaching and practice. He is the founder of the Online Astrology Classes educational programme, combining classical Jyotisha traditions with modern teaching methods.', 'oac-theme' ); ?></p>
-				<a class="lk" href="<?php echo esc_url( home_url( '/about/' ) ); ?>"><?php esc_html_e( 'About Dr. Ravi Rao', 'oac-theme' ); ?></a>
-			</div>
-			<div class="c-lit">
-				<img src="<?php echo esc_url( get_theme_file_uri( '/assets/images/ravi-rao-portrait.jpg' ) ); ?>" alt="<?php esc_attr_e( 'Dr. Ravi Rao', 'oac-theme' ); ?>" loading="lazy">
-				<div class="c-sill"></div>
-			</div>
-			<div class="c-side">
-				<h3><?php esc_html_e( 'Books by Dr. Ravi Rao', 'oac-theme' ); ?></h3>
-				<ul class="c-books">
-					<li><div class="slot">cover</div><div><b><?php esc_html_e( 'A Nation’s Prophecy', 'oac-theme' ); ?></b><small><?php esc_html_e( 'English, Gujarati', 'oac-theme' ); ?></small></div></li>
-					<li><div class="slot">cover</div><div><b><?php esc_html_e( 'Sports Astrology', 'oac-theme' ); ?></b><small><?php esc_html_e( 'English, Gujarati', 'oac-theme' ); ?></small></div></li>
-					<li><div class="slot">cover</div><div><b><?php esc_html_e( 'Vaastu Shastra for Everyone', 'oac-theme' ); ?></b><small><?php esc_html_e( 'English', 'oac-theme' ); ?></small></div></li>
-				</ul>
-			</div>
-		</div>
-		<div class="wrap c-vids">
-			<div class="c-vhead">
-				<div><h3><?php esc_html_e( 'Short videos with Dr. Ravi Rao', 'oac-theme' ); ?></h3><p><?php esc_html_e( 'A few minutes on one idea of Jyotisha at a time.', 'oac-theme' ); ?></p></div>
-				<div class="c-vnav">
-					<button type="button" class="c-vprev" aria-label="<?php esc_attr_e( 'Previous videos', 'oac-theme' ); ?>" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
-					<button type="button" class="c-vnext" aria-label="<?php esc_attr_e( 'Next videos', 'oac-theme' ); ?>"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
-				</div>
-			</div>
-			<ul class="c-vtrack" aria-label="<?php esc_attr_e( 'Short videos', 'oac-theme' ); ?>">
-				<li><button class="c-vcard" type="button" aria-label="<?php esc_attr_e( 'Play: An Invitation to Jyotisha', 'oac-theme' ); ?>"><img src="<?php echo esc_url( get_theme_file_uri( '/assets/images/ravi-rao-lecture.jpg' ) ); ?>" alt=""><i class="c-vplay" aria-hidden="true"><b></b></i></button><p><?php esc_html_e( 'An Invitation to Jyotisha', 'oac-theme' ); ?></p></li>
-				<?php
-				$video_titles = array(
-					'Your Sign May Not Be What You Think',
-					'The 27 Nakshatras: the Zodiac of the Moon',
-					'Dasha: the Timeline of a Life',
-					'Muhurta: the Power of the Right Moment',
-					'Prashna: an Answer from the Moment of the Question',
-					'The Charts of Nations',
-					'Fate or Free Will?',
-					'How to Learn Jyotisha',
-				);
-				foreach ( $video_titles as $video_index => $video_title ) :
-				?>
-					<li><button class="c-vcard" type="button" aria-label="<?php echo esc_attr( sprintf( 'Play: %s', $video_title ) ); ?>"><span class="slot">video <?php echo esc_html( $video_index + 2 ); ?></span><i class="c-vplay" aria-hidden="true"><b></b></i></button><p><?php echo esc_html( $video_title ); ?></p></li>
-				<?php endforeach; ?>
-			</ul>
-		</div>
-		<script>
-		(function(){
-			var track=document.querySelector('.c-vtrack'); if(!track) return;
-			var prev=document.querySelector('.c-vprev'), next=document.querySelector('.c-vnext');
-			function step(){var item=track.querySelector('li'); return item ? item.getBoundingClientRect().width+24 : 300;}
-			function update(){prev.disabled=track.scrollLeft<4; next.disabled=track.scrollLeft+track.clientWidth>=track.scrollWidth-4;}
-			prev.addEventListener('click',function(){track.scrollBy({left:-step(),behavior:'smooth'});});
-			next.addEventListener('click',function(){track.scrollBy({left:step(),behavior:'smooth'});});
-			track.addEventListener('scroll',update,{passive:true}); window.addEventListener('resize',update); update();
-		})();
-		</script>
-	</section>
+<!-- ===== 6 · TEACHER (the only place for Dr. Ravi Rao, books included) ===== -->
+<section class="c-sec c-dark dk" id="teacher">
+  <div class="wrap c-tch">
+    <div>
+      <h2>Your Teacher:<br>Dr. Ravi Rao</h2>
+      <p class="c-intro">Dr. Ravi Rao is a renowned Indian expert in Vedic Astrology and Vaastu Shastra with over 35 years of teaching and practice. He is the founder of the Online Astrology Classes educational programme, combining classical Jyotisha traditions with modern teaching methods.</p>
+      <a class="lk" href="#teacher">About Dr. Ravi Rao</a>
+    </div>
+    <div class="c-lit"><img src="<?php echo esc_url( get_theme_file_uri( '/assets/images/ravi-rao-portrait.jpg' ) ); ?>" alt="Dr. Ravi Rao"><div class="c-sill"></div></div>
+    <div class="c-side">
+      <h3>Books by Dr. Ravi Rao</h3>
+      <ul class="c-books">
+        <li><div class="slot" data-picture-slot="contain">cover</div><div><b>A Nation’s Prophecy</b><small>English, Gujarati</small></div></li>
+        <li><div class="slot" data-picture-slot="contain">cover</div><div><b>Sports Astrology</b><small>English, Gujarati</small></div></li>
+        <li><div class="slot" data-picture-slot="contain">cover</div><div><b>Vaastu Shastra for Everyone</b><small>English</small></div></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap c-vids">
+    <div class="c-vhead">
+      <div><h3>Short videos with Dr. Ravi Rao</h3><p>A few minutes on one idea of Jyotisha at a time.</p></div>
+      <div class="c-vnav"><button type="button" class="c-vprev" aria-label="Previous videos" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><button type="button" class="c-vnext" aria-label="Next videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button></div>
+    </div>
+    <ul class="c-vtrack" aria-label="Short videos">
+      <li><button class="c-vcard" type="button" aria-label="Play: An Invitation to Jyotisha"><img src="<?php echo esc_url( get_theme_file_uri( '/assets/images/ravi-rao-lecture.jpg' ) ); ?>" alt=""><i class="c-vplay" aria-hidden="true"><b></b></i></button><p>An Invitation to Jyotisha</p></li>
+      <li><button class="c-vcard" type="button" aria-label="Play: Your Sign May Not Be What You Think"><span class="slot" data-picture-slot>video 2</span><i class="c-vplay" aria-hidden="true"><b></b></i></button><p>Your Sign May Not Be What You Think</p></li>
+      <li><button class="c-vcard" type="button" aria-label="Play: The 27 Nakshatras: the Zodiac of the Moon"><span class="slot" data-picture-slot>video 3</span><i class="c-vplay" aria-hidden="true"><b></b></i></button><p>The 27 Nakshatras: the Zodiac of the Moon</p></li>
+      <li><button class="c-vcard" type="button" aria-label="Play: Dasha: the Timeline of a Life"><span class="slot" data-picture-slot>video 4</span><i class="c-vplay" aria-hidden="true"><b></b></i></button><p>Dasha: the Timeline of a Life</p></li>
+      <li><button class="c-vcard" type="button" aria-label="Play: Muhurta: the Power of the Right Moment"><span class="slot" data-picture-slot>video 5</span><i class="c-vplay" aria-hidden="true"><b></b></i></button><p>Muhurta: the Power of the Right Moment</p></li>
+      <li><button class="c-vcard" type="button" aria-label="Play: Prashna: an Answer from the Moment of the Question"><span class="slot" data-picture-slot>video 6</span><i class="c-vplay" aria-hidden="true"><b></b></i></button><p>Prashna: an Answer from the Moment of the Question</p></li>
+      <li><button class="c-vcard" type="button" aria-label="Play: The Charts of Nations"><span class="slot" data-picture-slot>video 7</span><i class="c-vplay" aria-hidden="true"><b></b></i></button><p>The Charts of Nations</p></li>
+      <li><button class="c-vcard" type="button" aria-label="Play: Fate or Free Will?"><span class="slot" data-picture-slot>video 8</span><i class="c-vplay" aria-hidden="true"><b></b></i></button><p>Fate or Free Will?</p></li>
+      <li><button class="c-vcard" type="button" aria-label="Play: How to Learn Jyotisha"><span class="slot" data-picture-slot>video 9</span><i class="c-vplay" aria-hidden="true"><b></b></i></button><p>How to Learn Jyotisha</p></li>
+    </ul>
+  </div>
+  <script>
+  (function(){
+    var t=document.querySelector('.c-vtrack'); if(!t) return;
+    var prev=document.querySelector('.c-vprev'), next=document.querySelector('.c-vnext');
+    function step(){var li=t.querySelector('li'); return li ? li.getBoundingClientRect().width+parseFloat(getComputedStyle(t).columnGap||24) : 300;}
+    function upd(){prev.disabled=t.scrollLeft<4; next.disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-4;}
+    prev.addEventListener('click',function(){t.scrollBy({left:-step(),behavior:'smooth'});});
+    next.addEventListener('click',function(){t.scrollBy({left:step(),behavior:'smooth'});});
+    t.addEventListener('scroll',upd,{passive:true}); window.addEventListener('resize',upd); upd();
+  })();
+  </script>
+</section>
 
-	<section class="c-sec c-light" id="how">
-		<div class="wrap">
-			<div class="c-center"><h2><?php esc_html_e( 'How the Online Courses Work', 'oac-theme' ); ?></h2></div>
-			<figure class="c-demo">
-				<div class="c-win"><img src="<?php echo esc_url( get_theme_file_uri( '/assets/images/ravi-rao-lecture.jpg' ) ); ?>" alt="<?php esc_attr_e( 'Dr. Ravi Rao demo lesson', 'oac-theme' ); ?>" loading="lazy"><button class="c-play" type="button" aria-label="<?php esc_attr_e( 'Play the demo lesson', 'oac-theme' ); ?>"><b></b></button></div>
-				<div class="c-sill"></div>
-				<figcaption class="c-wcap"><?php esc_html_e( 'Demo lesson: a part of a lesson from the course', 'oac-theme' ); ?></figcaption>
-			</figure>
-			<ol class="c-4">
-				<li><span class="deva">१</span><span><?php esc_html_e( 'Choose a course', 'oac-theme' ); ?></span></li>
-				<li><span class="deva">२</span><span><?php esc_html_e( 'Pay online', 'oac-theme' ); ?></span></li>
-				<li><span class="deva">३</span><span><?php esc_html_e( 'Log in', 'oac-theme' ); ?></span></li>
-				<li><span class="deva">४</span><span><?php esc_html_e( 'Start learning', 'oac-theme' ); ?></span></li>
-			</ol>
-			<p class="c-intro c-note"><?php esc_html_e( 'All lessons are recorded videos, so you can study at your own pace on a computer, tablet or phone. Each course gives you 6 months of access.', 'oac-theme' ); ?></p>
-			<ul class="c-chips"><li><?php esc_html_e( 'Multilingual', 'oac-theme' ); ?></li><li><?php esc_html_e( 'Secure online payment', 'oac-theme' ); ?></li></ul>
-		</div>
-	</section>
+<!-- ===== 7 · HOW IT WORKS + DEMO LESSON ===== -->
+<section class="c-sec c-light" id="how">
+  <div class="wrap">
+    <div class="c-center"><h2>How the Online Courses Work</h2></div>
+    <figure style="margin:0">
+      <div class="c-win"><div class="slot" data-picture-slot>Demo lesson video</div><button class="c-play" type="button" aria-label="Play the demo lesson"><b></b></button></div>
+      <div class="c-sill"></div>
+      <figcaption class="c-wcap">Demo lesson: a part of a lesson from the course</figcaption>
+    </figure>
+    <ol class="c-4">
+      <li><span class="deva">१</span><span>Choose a course</span></li><li><span class="deva">२</span><span>Pay online</span></li><li><span class="deva">३</span><span>Log in</span></li><li><span class="deva">४</span><span>Start learning</span></li>
+    </ol>
+    <p class="c-intro c-note">All lessons are recorded videos, so you can study at your own pace on a computer, tablet or phone. Each course gives you 6 months of access.</p>
+    <ul class="c-chips"><li>Multilingual</li><li>Secure online payment</li></ul>
+  </div>
+</section>
 
-	<section class="c-sec c-dark dk" id="certificate">
-		<div class="wrap c-crt">
-			<div>
-				<h2><?php esc_html_e( 'Certificates and Diploma', 'oac-theme' ); ?></h2>
-				<p class="c-intro"><?php esc_html_e( 'Each course ends with a digital certificate upon completion. A diploma from Jyotish-Yoga Sastra University is available on individual request. Contact us and we will explain the requirements.', 'oac-theme' ); ?></p>
-				<a class="lk" href="#certificate"><?php esc_html_e( 'Ask about the diploma', 'oac-theme' ); ?></a>
-			</div>
-			<div class="c-frame">
-				<div class="c-cert">
-					<small>Online Astrology Classes</small><h4><?php esc_html_e( 'Certificate of Completion', 'oac-theme' ); ?></h4><b><?php esc_html_e( 'Student Name', 'oac-theme' ); ?></b><span><?php esc_html_e( 'Level 1, Predictive Astrologer, 13 video lessons', 'oac-theme' ); ?></span>
-					<svg class="c-medal" viewBox="0 0 100 100" aria-hidden="true">
-						<defs><radialGradient id="cFoil" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#F3DFA8"></stop><stop offset=".5" stop-color="#C9A45E"></stop><stop offset="1" stop-color="#7A5A26"></stop></radialGradient></defs>
-						<circle cx="50" cy="50" r="47" fill="url(#cFoil)"></circle><circle cx="50" cy="50" r="40" fill="none" stroke="#6E4F1E" stroke-width="1"></circle>
-						<path d="M50 18c4 8 4 14 0 20-4-6-4-12 0-20zM50 82c-4-8-4-14 0-20 4 6 4 12 0 20zM18 50c8-4 14-4 20 0-6 4-12 4-20 0zM82 50c-8 4-14 4-20 0 6-4 12-4 20 0z" fill="#6E4F1E"></path><circle cx="50" cy="50" r="7" fill="#B83F2A"></circle>
-					</svg>
-				</div>
-			</div>
-		</div>
-	</section>
+<!-- ===== 8 · CERTIFICATE ===== -->
+<section class="c-sec c-dark dk" id="certificate">
+  <div class="wrap c-crt">
+    <div>
+      <h2>Certificates and Diploma</h2>
+      <p class="c-intro">Each course ends with a digital certificate upon completion. A diploma from Jyotish-Yoga Sastra University is available on individual request. Contact us and we will explain the requirements.</p>
+      <a class="lk" href="#certificate">Ask about the diploma</a>
+    </div>
+    <div class="c-frame">
+      <div class="c-cert">
+        <small>Online Astrology Classes</small><h4>Certificate of Completion</h4><b>Student Name</b><span>Level 1, Predictive Astrologer, 13 video lessons</span>
+        <svg class="c-medal" viewBox="0 0 100 100" aria-hidden="true">
+          <defs><radialGradient id="cFoil" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#F3DFA8"></stop><stop offset=".5" stop-color="#C9A45E"></stop><stop offset="1" stop-color="#7A5A26"></stop></radialGradient></defs>
+          <circle cx="50" cy="50" r="47" fill="url(#cFoil)"></circle>
+          <circle cx="50" cy="50" r="40" fill="none" stroke="#6E4F1E" stroke-width="1"></circle>
+          <path d="M50 18c4 8 4 14 0 20-4-6-4-12 0-20zM50 82c-4-8-4-14 0-20 4 6 4 12 0 20zM18 50c8-4 14-4 20 0-6 4-12 4-20 0zM82 50c-8 4-14 4-20 0 6-4 12-4 20 0z" fill="#6E4F1E"></path>
+          <circle cx="50" cy="50" r="7" fill="#B83F2A"></circle>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
 
-	<section class="c-sec ms dk" id="mission">
-		<div class="ms-stars tw" aria-hidden="true"></div>
-		<svg class="ms-sky" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-			<g fill="none" stroke="#F5EDE2" stroke-linecap="round">
-				<g class="ms-pole ms-r1"><circle cx="1180" cy="60" r="140" stroke-width="2" stroke-dasharray="1 16" opacity=".5"></circle><circle cx="1180" cy="60" r="290" stroke-width="2" stroke-dasharray="1 20" opacity=".4"></circle><circle cx="1180" cy="60" r="480" stroke-width="2" stroke-dasharray="1 24" opacity=".32"></circle></g>
-				<g class="ms-pole ms-r2"><circle cx="1180" cy="60" r="210" stroke-width="1.4" stroke-dasharray="190 3000" opacity=".5"></circle><circle cx="1180" cy="60" r="385" stroke-width="1.4" stroke-dasharray="260 3000" opacity=".4"></circle><circle cx="1180" cy="60" r="590" stroke-width="1.4" stroke-dasharray="320 4000" opacity=".3"></circle></g>
-				<g class="ms-pole ms-r3"><circle cx="1180" cy="60" r="700" stroke-width="2" stroke-dasharray="1 28" opacity=".25"></circle><circle cx="1180" cy="60" r="820" stroke-width="1.2" stroke-dasharray="240 5000" opacity=".25"></circle></g>
-			</g>
-			<path d="M1180,46 l2,12 12,2 -12,2 -2,12 -2,-12 -12,-2 12,-2z" fill="#fff"></path>
-			<text x="1198" y="38" font-size="9" letter-spacing="2.4" fill="#C9CFE6">DHRUVA · THE POLE STAR</text>
-		</svg>
-		<div class="ms-shoot" aria-hidden="true"></div>
-		<div class="wrap ms-in">
-			<div class="ms-fit">
-				<div class="ms-fig">
-					<div class="ms-line"></div>
-					<div class="ms-win">
-						<img class="drift" src="<?php echo esc_url( get_theme_file_uri( '/assets/images/mission-sky.jpg' ) ); ?>" alt="" loading="lazy">
-						<div class="ms-tint"></div><div class="ms-shade"></div>
-						<svg viewBox="0 0 520 460" width="520" height="460" aria-label="<?php esc_attr_e( 'Constellation of students connected to Dr. Ravi Rao', 'oac-theme' ); ?>">
-							<polygon points="96,112 262,64 430,118 452,280 330,386 68,278" fill="none" stroke="#F5EDE2" stroke-width=".8" stroke-dasharray="2 5" opacity=".5"></polygon>
-							<g class="ms-flow" stroke="#F5EDE2" stroke-width="1.1" fill="none" opacity=".75">
-								<path d="M260,215 L96,112"></path><path d="M260,215 L262,64"></path><path d="M260,215 L430,118"></path>
-								<path d="M260,215 L68,278"></path><path d="M260,215 L452,280"></path><path d="M260,215 L330,386"></path>
-							</g>
-							<circle class="ms-pulse" cx="260" cy="215" r="12" fill="none" stroke="#E0614A" stroke-width="1.4"></circle>
-							<circle class="ms-pulse" cx="260" cy="215" r="12" fill="none" stroke="#E0614A" stroke-width="1.4" style="animation-delay:1.8s"></circle>
-							<circle cx="260" cy="215" r="18" fill="#E0614A" opacity=".25"></circle>
-							<circle cx="260" cy="215" r="7" fill="#fff"></circle>
-							<g fill="#F5EDE2"><circle class="tw" cx="96" cy="112" r="4"></circle><circle class="tw" cx="262" cy="64" r="4" style="animation-delay:1s"></circle><circle class="tw" cx="430" cy="118" r="4" style="animation-delay:2s"></circle><circle class="tw" cx="68" cy="278" r="4" style="animation-delay:3s"></circle><circle class="tw" cx="452" cy="280" r="4" style="animation-delay:4s"></circle><circle class="tw" cx="330" cy="386" r="4" style="animation-delay:5s"></circle></g>
-							<g font-size="9.5" letter-spacing="1.8" fill="#F5EDE2">
-								<text x="108" y="108">MUMBAI</text><text x="262" y="48" text-anchor="middle">LONDON</text><text x="418" y="102" text-anchor="end">MOSCOW</text>
-								<text x="82" y="300">AHMEDABAD</text><text x="440" y="304" text-anchor="end">MADRID</text><text x="342" y="390">PARIS</text><text x="260" y="248" text-anchor="middle" fill="#fff">DR. RAVI RAO</text>
-							</g>
-						</svg>
-						<div class="ms-badge"><span class="tw"></span><?php esc_html_e( 'ONLINE CLASSES', 'oac-theme' ); ?></div>
-						<div class="ms-cap"><b><?php esc_html_e( 'A class, as the sky sees it', 'oac-theme' ); ?></b><small><?php esc_html_e( 'FIG. 3 · ONE SKY, MANY LANGUAGES', 'oac-theme' ); ?></small></div>
-					</div>
-					<div class="ms-sill"></div>
-				</div>
-			</div>
-			<div class="ms-txt">
-				<div class="ms-eye"><span class="deva" lang="sa">ध्येय</span><em><?php esc_html_e( 'Our mission', 'oac-theme' ); ?></em></div>
-				<h2><?php esc_html_e( 'The stars have always spoken. Our mission is to teach the world to ', 'oac-theme' ); ?><em><?php esc_html_e( 'listen.', 'oac-theme' ); ?></em></h2>
-				<p><?php esc_html_e( 'Authentic, scientific and practical teachings that blend ancient wisdom with modern insights. Drawing on Dr. Ravi Rao’s 35 years of teaching and practice, we teach astrology not only to be understood, but to be lived.', 'oac-theme' ); ?></p>
-				<ul class="ms-langs"><li><?php esc_html_e( 'English', 'oac-theme' ); ?></li><li class="soon"><?php esc_html_e( 'Russian', 'oac-theme' ); ?></li><li class="soon"><?php esc_html_e( 'Hindi', 'oac-theme' ); ?></li><li class="soon"><?php esc_html_e( 'Gujarati', 'oac-theme' ); ?></li><li class="note"><?php esc_html_e( 'coming soon', 'oac-theme' ); ?></li></ul>
-				<a class="lk" href="<?php echo esc_url( home_url( '/about/' ) ); ?>"><?php esc_html_e( 'Learn more about us', 'oac-theme' ); ?></a>
-			</div>
-		</div>
-	</section>
+<!-- ===== MISSION, as the closing summary before the form ===== -->
+<section class="c-sec ms dk" id="mission">
+  <div class="ms-stars tw" aria-hidden="true"></div>
+  <svg class="ms-sky" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="#F5EDE2" stroke-linecap="round">
+      <g class="ms-pole ms-r1"><circle cx="1180" cy="60" r="140" stroke-width="2" stroke-dasharray="1 16" opacity=".5"></circle><circle cx="1180" cy="60" r="290" stroke-width="2" stroke-dasharray="1 20" opacity=".4"></circle><circle cx="1180" cy="60" r="480" stroke-width="2" stroke-dasharray="1 24" opacity=".32"></circle></g>
+      <g class="ms-pole ms-r2"><circle cx="1180" cy="60" r="210" stroke-width="1.4" stroke-dasharray="190 3000" opacity=".5"></circle><circle cx="1180" cy="60" r="385" stroke-width="1.4" stroke-dasharray="260 3000" opacity=".4"></circle><circle cx="1180" cy="60" r="590" stroke-width="1.4" stroke-dasharray="320 4000" opacity=".3"></circle></g>
+      <g class="ms-pole ms-r3"><circle cx="1180" cy="60" r="700" stroke-width="2" stroke-dasharray="1 28" opacity=".25"></circle><circle cx="1180" cy="60" r="820" stroke-width="1.2" stroke-dasharray="240 5000" opacity=".25"></circle></g>
+    </g>
+    <path d="M1180,46 l2,12 12,2 -12,2 -2,12 -2,-12 -12,-2 12,-2z" fill="#fff"></path>
+    <text x="1198" y="38" font-size="9" letter-spacing="2.4" fill="#C9CFE6" style="font-family:'Hanken Grotesk',sans-serif">DHRUVA · THE POLE STAR</text>
+  </svg>
+  <div class="ms-shoot" aria-hidden="true"></div>
 
-	<section class="c-sec c-light fsc" id="contact">
-		<div class="wrap fm-wrap">
-			<div class="fm-left">
-				<h2><?php esc_html_e( 'Begin Your Education in ', 'oac-theme' ); ?><i><?php esc_html_e( 'Jyotisha', 'oac-theme' ); ?></i></h2>
-				<p class="fm-lead"><?php esc_html_e( 'Start with the foundations of Vedic astrology and progress towards advanced knowledge and professional practice through our structured learning programmes.', 'oac-theme' ); ?></p>
-				<a class="btn" href="#path"><?php esc_html_e( 'Explore Courses', 'oac-theme' ); ?></a>
-				<ul class="fm-contacts">
-					<li><i class="fa-regular fa-envelope" aria-hidden="true"></i><span><small>Email</small><a href="mailto:support@onlineastrologyclasses.com">support@onlineastrologyclasses.com</a></span></li>
-					<li><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span><small>WhatsApp</small><a href="https://wa.me/918320345627">+91 83203 45627</a></span></li>
-					<li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span><small>Office</small>B-302, Balleshwar Square, S.G. Highway, Ahmedabad 380015</span></li>
-				</ul>
-			</div>
-			<div class="fm-card">
-				<h3><?php esc_html_e( 'Ask a question', 'oac-theme' ); ?></h3>
-				<p class="fm-sub"><?php esc_html_e( 'Tell us a little about yourself and we will help you choose the right level.', 'oac-theme' ); ?></p>
-				<form class="fm" novalidate aria-label="<?php esc_attr_e( 'Ask a question', 'oac-theme' ); ?>">
-					<div class="fm-grid">
-						<div class="fm-f"><label for="f-name"><?php esc_html_e( 'Name', 'oac-theme' ); ?></label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><span class="fm-err" id="e-name"><?php esc_html_e( 'Enter your name', 'oac-theme' ); ?></span></div>
-						<div class="fm-f"><label for="f-email"><?php esc_html_e( 'Email', 'oac-theme' ); ?></label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><span class="fm-err" id="e-email"><?php esc_html_e( 'Enter an email address like name@example.com', 'oac-theme' ); ?></span></div>
-						<div class="fm-f"><label for="f-wa"><?php esc_html_e( 'WhatsApp', 'oac-theme' ); ?> <small>optional</small></label><input id="f-wa" name="whatsapp" type="tel" autocomplete="tel" placeholder="+91 98765 43210"></div>
-						<div class="fm-f"><label for="f-country"><?php esc_html_e( 'Country', 'oac-theme' ); ?> <small>optional</small></label><input id="f-country" name="country" autocomplete="country-name"></div>
-						<fieldset class="fm-f full"><legend><?php esc_html_e( 'Your experience with Jyotisha', 'oac-theme' ); ?></legend>
-							<div class="fm-chips">
-								<label><input type="radio" name="experience" value="none" checked><span><?php esc_html_e( 'None yet', 'oac-theme' ); ?></span></label>
-								<label><input type="radio" name="experience" value="basics"><span><?php esc_html_e( 'I know the basics', 'oac-theme' ); ?></span></label>
-								<label><input type="radio" name="experience" value="self-study"><span><?php esc_html_e( 'I study on my own', 'oac-theme' ); ?></span></label>
-								<label><input type="radio" name="experience" value="practise"><span><?php esc_html_e( 'I already practise', 'oac-theme' ); ?></span></label>
-							</div>
-						</fieldset>
-						<fieldset class="fm-f full"><legend><?php esc_html_e( 'Your goal', 'oac-theme' ); ?></legend>
-							<div class="fm-chips">
-								<label><input type="radio" name="goal" value="personal" checked><span><?php esc_html_e( 'For myself and my family', 'oac-theme' ); ?></span></label>
-								<label><input type="radio" name="goal" value="professional"><span><?php esc_html_e( 'Professional practice', 'oac-theme' ); ?></span></label>
-								<label><input type="radio" name="goal" value="unsure"><span><?php esc_html_e( 'Not sure yet', 'oac-theme' ); ?></span></label>
-							</div>
-						</fieldset>
-						<div class="fm-f full"><label for="f-course"><?php esc_html_e( 'Course', 'oac-theme' ); ?></label><select id="f-course" name="course"><option value=""><?php esc_html_e( 'Not sure yet', 'oac-theme' ); ?></option><option>Level 1: Predictive Astrologer</option><option>Level 2: Professional Astrologer</option><option>Level 3: Master of Astrology</option><option>Level 4: Guru of Astrology</option><option>Complete Path</option><option>For organisations</option></select></div>
-						<div class="fm-f full"><label for="f-q"><?php esc_html_e( 'Your question', 'oac-theme' ); ?> <small>optional</small></label><textarea id="f-q" name="question" rows="4"></textarea></div>
-					</div>
-					<label class="fm-ok"><input type="checkbox" name="consent" required aria-describedby="e-ok"><span><?php esc_html_e( 'I agree to the', 'oac-theme' ); ?> <a href="#contact"><?php esc_html_e( 'Privacy Policy', 'oac-theme' ); ?></a>.</span></label>
-					<span class="fm-err" id="e-ok"><?php esc_html_e( 'Please agree to the Privacy Policy to send the form', 'oac-theme' ); ?></span>
-					<button class="btn fm-send" type="submit"><?php esc_html_e( 'Send', 'oac-theme' ); ?></button>
-					<p class="fm-note"><?php esc_html_e( 'We will reply by email, or on WhatsApp if you leave your number.', 'oac-theme' ); ?></p>
-				</form>
-				<div class="fm-done" role="status" aria-live="polite" hidden><h3><?php esc_html_e( 'Thank you', 'oac-theme' ); ?></h3><p><?php esc_html_e( 'Your question has been sent. We will reply by email, or on WhatsApp if you left your number.', 'oac-theme' ); ?></p></div>
-			</div>
-		</div>
-		<script>
-		(function(){
-			var form=document.querySelector('.fsc .fm'); if(!form) return;
-			form.addEventListener('submit',function(event){
-				event.preventDefault();
-				form.classList.add('tried');
-				if(!form.checkValidity()){
-					var invalid=form.querySelector(':invalid');
-					if(invalid) invalid.focus();
-					return;
-				}
-				form.hidden=true;
-				var done=form.parentElement.querySelector('.fm-done');
-				if(done) done.hidden=false;
-			});
-		})();
-		</script>
-	</section>
+  <div class="wrap ms-in">
+    <div class="ms-fit">
+      <div class="ms-fig">
+        <div class="ms-line"></div>
+        <div class="ms-win">
+          <img class="drift" src="<?php echo esc_url( get_theme_file_uri( '/assets/images/mission-sky.jpg' ) ); ?>" alt="">
+          <div class="ms-tint"></div>
+          <div class="ms-shade"></div>
+          <svg viewBox="0 0 520 460" width="520" height="460" role="img" aria-label="Constellation of students in six cities connected to the teacher's star">
+            <polygon points="96,112 262,64 430,118 452,280 330,386 68,278" fill="none" stroke="#F5EDE2" stroke-width=".8" stroke-dasharray="2 5" opacity=".5"></polygon>
+            <g class="ms-flow" stroke="#F5EDE2" stroke-width="1.1" fill="none" opacity=".75"><path d="M260,215 L96,112"></path><path d="M260,215 L262,64"></path><path d="M260,215 L430,118"></path><path d="M260,215 L68,278"></path><path d="M260,215 L452,280"></path><path d="M260,215 L330,386"></path></g>
+            <circle class="ms-pulse" cx="260" cy="215" r="12" fill="none" stroke="#E0614A" stroke-width="1.4"></circle>
+            <circle class="ms-pulse" cx="260" cy="215" r="12" fill="none" stroke="#E0614A" stroke-width="1.4" style="animation-delay:1.8s"></circle>
+            <circle cx="260" cy="215" r="18" fill="#E0614A" opacity=".25"></circle><circle cx="260" cy="215" r="7" fill="#fff"></circle>
+            <g fill="#F5EDE2"><circle class="tw" cx="96" cy="112" r="4"></circle><circle class="tw" cx="262" cy="64" r="4" style="animation-delay:1s"></circle><circle class="tw" cx="430" cy="118" r="4" style="animation-delay:2s"></circle><circle class="tw" cx="68" cy="278" r="4" style="animation-delay:3s"></circle><circle class="tw" cx="452" cy="280" r="4" style="animation-delay:4s"></circle><circle class="tw" cx="330" cy="386" r="4" style="animation-delay:5s"></circle></g>
+            <g font-size="9.5" letter-spacing="1.8" fill="#F5EDE2" style="font-family:'Hanken Grotesk',sans-serif;font-weight:500">
+              <text x="108" y="108">MUMBAI</text><text x="262" y="48" text-anchor="middle">LONDON</text><text x="418" y="102" text-anchor="end">MOSCOW</text><text x="82" y="300">AHMEDABAD</text><text x="440" y="304" text-anchor="end">MADRID</text><text x="342" y="390">PARIS</text>
+              <text x="260" y="248" text-anchor="middle" fill="#fff">DR. RAVI RAO</text>
+            </g>
+          </svg>
+          <div class="ms-badge"><span class="tw"></span>ONLINE CLASSES</div>
+          <div class="ms-cap"><b>A class, as the sky sees it</b><small>FIG. 3 · ONE SKY, MANY LANGUAGES</small></div>
+        </div>
+        <div class="ms-sill"></div>
+      </div>
+    </div>
+
+    <div class="ms-txt">
+      <div class="ms-eye"><span class="deva" lang="sa">ध्येय</span><em>Our mission</em></div>
+      <h2>The stars have always spoken. Our mission is to teach the world to <em>listen.</em></h2>
+      <p>Authentic, scientific and practical teachings that blend ancient wisdom with modern insights. Drawing on Dr. Ravi Rao’s 35 years of teaching and practice, we teach astrology not only to be understood, but to be lived.</p>
+      <ul class="ms-langs"><li>English</li><li class="soon">Russian</li><li class="soon">Hindi</li><li class="soon">Gujarati</li><li class="note">coming soon</li></ul>
+      <a class="lk" href="#teacher">Learn more about us</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 9 · FORM ===== -->
+<section class="c-sec c-light fsc" id="contact">
+  <div class="wrap fm-wrap">
+    <div class="fm-left">
+      <h2>Begin Your Education in <i>Jyotisha</i></h2>
+      <p class="fm-lead">Start with the foundations of Vedic astrology and progress towards advanced knowledge and professional practice through our structured learning programmes.</p>
+      <a class="btn" href="#path">Explore Courses</a>
+      <ul class="fm-contacts">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg><span><small>Email</small><a href="mailto:support@onlineastrologyclasses.com">support@onlineastrologyclasses.com</a></span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-4-1.1z"></path><path d="M9 9.5c.3 2 2.2 4 4.5 4.6l1-1.2 1.8.8-.4 1.6c-3.5.2-7-3.2-7.2-6.6l1.6-.5.8 1.8z"></path></svg><span><small>WhatsApp</small><a href="https://wa.me/918320345627">+91 83203 45627</a></span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg><span><small>Office</small>B-302, Balleshwar Square, S.G. Highway, Ahmedabad 380015</span></li>
+      </ul>
+    </div>
+    <div class="fm-card">
+      <h3>Ask a question</h3>
+      <p class="fm-sub">Tell us a little about yourself and we will help you choose the right level.</p>
+      <form class="fm" novalidate aria-label="Ask a question">
+        <div class="fm-grid">
+          <div class="fm-f"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><span class="fm-err" id="e-name">Enter your name</span></div>
+          <div class="fm-f"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><span class="fm-err" id="e-email">Enter an email address like name@example.com</span></div>
+          <div class="fm-f"><label for="f-wa">WhatsApp <small>optional</small></label><input id="f-wa" name="whatsapp" type="tel" autocomplete="tel" placeholder="+91 98765 43210"></div>
+          <div class="fm-f"><label for="f-country">Country <small>optional</small></label><input id="f-country" name="country" autocomplete="country-name"></div>
+          <fieldset class="fm-f full"><legend>Your experience with Jyotisha</legend>
+            <div class="fm-chips">
+              <label><input type="radio" name="experience" value="none" checked><span>None yet</span></label>
+              <label><input type="radio" name="experience" value="basics"><span>I know the basics</span></label>
+              <label><input type="radio" name="experience" value="self-study"><span>I study on my own</span></label>
+              <label><input type="radio" name="experience" value="practise"><span>I already practise</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="fm-f full"><legend>Your goal</legend>
+            <div class="fm-chips">
+              <label><input type="radio" name="goal" value="personal" checked><span>For myself and my family</span></label>
+              <label><input type="radio" name="goal" value="professional"><span>Professional practice</span></label>
+              <label><input type="radio" name="goal" value="unsure"><span>Not sure yet</span></label>
+            </div>
+          </fieldset>
+          <div class="fm-f full"><label for="f-course">Course</label>
+            <select id="f-course" name="course"><option value="">Not sure yet</option><option>Level 1: Predictive Astrologer</option><option>Level 2: Professional Astrologer</option><option>Level 3: Master of Astrology</option><option>Level 4: Guru of Astrology</option><option>Complete Path</option><option>For organisations</option></select></div>
+          <div class="fm-f full"><label for="f-q">Your question <small>optional</small></label><textarea id="f-q" name="question" rows="4"></textarea></div>
+        </div>
+        <label class="fm-ok"><input type="checkbox" name="consent" required aria-describedby="e-ok"><span>I agree to the <a href="#contact">Privacy Policy</a>.</span></label>
+        <span class="fm-err" id="e-ok">Please agree to the Privacy Policy to send the form</span>
+        <button class="btn fm-send" type="submit">Send</button>
+        <p class="fm-note">We will reply by email, or on WhatsApp if you leave your number.</p>
+      </form>
+      <div class="fm-done" role="status" aria-live="polite" hidden>
+        <h3>Thank you</h3>
+        <p>Your question has been sent. We will reply by email, or on WhatsApp if you left your number.</p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
 </main>
 <?php
 get_footer();
