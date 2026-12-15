@@ -1897,14 +1897,9 @@ h2 {
     }
 }
 
-.site-header,
 .contact-bar,
 .site-footer {
     animation: oac-header-enter 0.55s var(--ease-standard) both;
-}
-
-.site-footer {
-    animation-name: oac-header-enter;
 }
 
 @media (max-width: 56.25rem) {
@@ -1968,7 +1963,6 @@ h2 {
     .brand img,
     .main-nav__list>.header-login-btn>a,
     .footer__grid .footer__contact .footer__contact-item,
-    .site-header,
     .contact-bar,
     .site-footer {
         transition: none;
