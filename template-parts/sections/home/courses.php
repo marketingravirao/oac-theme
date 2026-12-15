@@ -33,14 +33,14 @@ $levels = array(
 							<h3><?php echo esc_html( $course['title'] ); ?></h3>
 							<p><?php echo esc_html( $course['copy'] ); ?></p>
 							<div class="c-pr"><b><?php echo esc_html( $course['price'] ); ?></b><span><?php echo esc_html( $course['lessons'] ); ?></span></div>
-							<div class="c-act"><a class="btn-pill" href="<?php echo esc_url( home_url( '/our-courses/' ) ); ?>"><?php esc_html_e( 'Enrol', 'oac-theme' ); ?></a><a class="lk" href="<?php echo esc_url( home_url( '/our-courses/' ) ); ?>"><?php esc_html_e( 'Course details', 'oac-theme' ); ?></a></div>
+							<div class="c-act"><a class="btn" href="<?php echo esc_url( home_url( '/our-courses/' ) ); ?>"><?php esc_html_e( 'Enrol', 'oac-theme' ); ?></a><a class="lk" href="<?php echo esc_url( home_url( '/our-courses/' ) ); ?>"><?php esc_html_e( 'Course details', 'oac-theme' ); ?></a></div>
 						</article>
 					<?php endforeach; ?>
 				</div>
 				<div class="c-thr">
 					<div><h3>Complete Path</h3><p class="mut">All four levels, 15% off</p><b class="big">₹52,700</b></div>
 					<p class="mut">Study the full 52-lesson programme from foundations through advanced practice.</p>
-					<div><a class="btn-pill btn-pill--light" href="<?php echo esc_url( home_url( '/our-courses/' ) ); ?>">Enrol in Complete Path</a></div>
+					<div><a class="btn" href="<?php echo esc_url( home_url( '/our-courses/' ) ); ?>">Enrol in Complete Path</a></div>
 				</div>
 		</div>
 	</div>

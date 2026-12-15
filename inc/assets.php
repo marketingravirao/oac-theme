@@ -32,6 +32,7 @@ function oac_enqueue_assets() {
 		$home_css = '/assets/css/pages/home.css';
 		wp_enqueue_style( 'oac-home', get_theme_file_uri( $home_css ), array( 'oac-theme' ), oac_asset_version( $home_css ) );
 		wp_enqueue_style( 'oac-swiper', 'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css', array(), '11.1.15' );
+		wp_enqueue_style( 'oac-mockup-fonts', 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap', array(), null );
 	}
 	if ( $is_about ) {
 		$about_css = '/assets/css/pages/about.css';

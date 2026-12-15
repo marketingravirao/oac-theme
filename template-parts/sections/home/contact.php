@@ -3,7 +3,7 @@
 		<div class="fm-left">
 			<h2><?php esc_html_e( 'Begin Your Education in', 'oac-theme' ); ?> <i><?php esc_html_e( 'Jyotisha', 'oac-theme' ); ?></i></h2>
 			<p class="fm-lead"><?php esc_html_e( 'Start with the foundations of Vedic astrology and progress towards advanced knowledge and professional practice through our structured learning programmes.', 'oac-theme' ); ?></p>
-			<a class="btn-pill" href="#path"><?php esc_html_e( 'Explore Courses', 'oac-theme' ); ?></a>
+			<a class="btn" href="#path"><?php esc_html_e( 'Explore Courses', 'oac-theme' ); ?></a>
 			<ul class="fm-contacts">
 				<li><span><small>Email</small><a href="mailto:support@onlineastrologyclasses.com">support@onlineastrologyclasses.com</a></span></li>
 				<li><span><small>WhatsApp</small><a href="https://wa.me/918320345627">+91 83203 45627</a></span></li>
@@ -23,7 +23,7 @@
 					<div class="fm-f full"><label for="f-q">Your question <small>optional</small></label><textarea id="f-q" name="question" rows="4"></textarea></div>
 				</div>
 				<label class="fm-ok"><input type="checkbox" name="consent" required><span>I agree to the <a href="<?php echo esc_url( home_url( '/privacy-policy/' ) ); ?>">Privacy Policy</a>.</span></label>
-				<button class="btn-pill fm-send" type="submit"><?php esc_html_e( 'Send', 'oac-theme' ); ?></button>
+				<button class="btn fm-send" type="submit"><?php esc_html_e( 'Send', 'oac-theme' ); ?></button>
 			</form>
 		</div>
 	</div>

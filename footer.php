@@ -1,3 +1,17 @@
+<?php if ( is_front_page() ) : ?>
+<footer class="ft">
+	<div class="wrap">
+		<div class="ft-cols">
+			<div><img src="<?php echo esc_url( get_theme_file_uri( '/assets/images/oac-logo.png' ) ); ?>" alt="Online Astrology Classes" width="560" height="151"><p>Online Astrology Classes is an online school of Vedic astrology (Jyotisha) based in Ahmedabad, India.</p></div>
+			<div><h5>Explore</h5><ul><li><a href="#path">Courses</a></li><li><a href="#path">Curriculum</a></li><li><a href="#path">For Organisations</a></li><li><a href="#tradition">Journal</a></li><li><a href="#tradition">Knowledge Library</a></li><li><a href="#teacher">About</a></li><li><a href="#contact">Contact</a></li></ul></div>
+			<div><h5>Legal</h5><ul><li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/terms-and-conditions/">Terms and Conditions</a></li><li><a href="/refund-policy/">Refund Policy</a></li><li><a href="/cancellation-policy/">Cancellation Policy</a></li><li><a href="/cookie-policy/">Cookie Policy</a></li></ul></div>
+			<div><h5>Get in touch</h5><ul><li><a href="mailto:support@onlineastrologyclasses.com">support@onlineastrologyclasses.com</a></li><li><a href="https://wa.me/918320345627">WhatsApp +91 83203 45627</a></li><li>Instagram @online_astrology_classes</li><li>B-302, Balleshwar Square, S.G. Highway, Ahmedabad 380015</li></ul></div>
+		</div>
+		<div class="ft-bot"><span>© <?php echo esc_html( gmdate( 'Y' ) ); ?> Online Astrology Classes</span><span>EN · RU · HI · GU coming soon</span></div>
+	</div>
+</footer>
+</div>
+<?php else : ?>
 <footer class="site-footer" id="contact">
 	<div class="site-width footer__grid">
 		<div class="footer__brand">
@@ -53,6 +67,7 @@
 		<a href="#"><?php esc_html_e( 'Back to top ↑', 'oac-theme' ); ?></a>
 	</div>
 </footer>
+<?php endif; ?>
 <?php wp_footer(); ?>
 </body>
 </html>
