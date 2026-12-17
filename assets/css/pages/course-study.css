@@ -340,7 +340,7 @@
 @media (max-width:600px){.oac-study .c-theme.c-th-long{grid-template-columns:1fr;gap:22px}
 .oac-study .c-th-long>div:first-child{width:180px;margin:0 auto}
 }
-.oac-study .c-std{--c-col:1080px;--c-fig:220px}
+.oac-study .c-std{--c-col:unset;--c-fig:220px}
 .oac-study .c-std .c-themes{grid-template-columns:1fr;max-width:var(--c-col);margin-inline:auto;gap:0}
 .oac-study .c-std .c-theme{grid-template-columns:var(--c-fig) minmax(0,1fr);gap:clamp(32px,4.5vw,64px);padding:clamp(48px,5vw,64px) 0;border-top:1px solid rgba(215,180,108,.28)}
 .oac-study .c-std .c-theme:first-child{border-top:0;padding-top:0}
