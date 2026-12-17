@@ -1,0 +1,39 @@
+(() => {
+	const form = document.querySelector('#main .fm');
+	form?.addEventListener('invalid', () => form.classList.add('tried'), true);
+
+	const track = document.querySelector('#teacher .c-vtrack');
+	if (!track) return;
+	const previous = document.querySelector('#teacher .c-vprev');
+	const next = document.querySelector('#teacher .c-vnext');
+	const update = () => {
+		previous.disabled = track.scrollLeft < 4;
+		next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+	};
+	const move = (direction) => {
+		const step = track.children[1].offsetLeft - track.children[0].offsetLeft;
+		const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		track.scrollBy({ left: direction * step, behavior: reduced ? 'instant' : 'smooth' });
+	};
+	previous.addEventListener('click', () => move(-1));
+	next.addEventListener('click', () => move(1));
+	track.addEventListener('scroll', update, { passive: true });
+	window.addEventListener('resize', update);
+	update();
+
+	const dialog = document.getElementById('home-video');
+	const player = dialog.querySelector('video');
+	track.addEventListener('click', (event) => {
+		const card = event.target.closest('[data-video]');
+		if (!card?.dataset.video) return;
+		player.src = card.dataset.video;
+		dialog.showModal();
+		player.play().catch(() => {}); // Native controls remain available if autoplay is blocked.
+	});
+	dialog.querySelector('button').addEventListener('click', () => dialog.close());
+	dialog.addEventListener('close', () => {
+		player.pause();
+		player.removeAttribute('src');
+		player.load();
+	});
+})();

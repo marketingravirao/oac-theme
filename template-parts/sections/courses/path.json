@@ -15,7 +15,8 @@
     "title": "Professional Astrologer",
     "description": "Astronomy and the history of Vedic astrology, the houses and their judgement, marriage matching and longevity.",
     "price": "₹12,500",
-    "lessons": "11 lessons"
+    "lessons": "11 lessons",
+    "home_description": "Astronomy and the history of Vedic astrology, the houses and their judgement, and marriage matching."
   },
   {
     "slug": "master-of-astrology",
@@ -33,6 +34,7 @@
     "title": "Guru of Astrology",
     "description": "Transits (Gochar and Kakshya), divisional charts, Ashtakavarga, medical astrology and Jaimini astrology.",
     "price": "₹25,000",
-    "lessons": "11 lessons"
+    "lessons": "11 lessons",
+    "home_description": "Includes advanced modules such as transits (Gochar and Kakshya), divisional charts, Ashtakavarga, medical astrology and Jaimini astrology."
   }
 ]

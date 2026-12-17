@@ -355,7 +355,35 @@ add_action( 'template_redirect', 'oac_redirect_legacy_numerology_course' );
 
 /** Resolve the reference content for imported courses and their canonical URLs. */
 function oac_study_slug( $id ) {
-	$known = array( 'predictive-astrologer', 'professional-astrologer', 'master-of-astrology' );
+	$known = array( 'predictive-astrologer', 'professional-astrologer', 'master-of-astrology', 'guru-of-astrology' );
 	$slug  = get_post_meta( $id, '_oac_imported_product', true ) ?: get_post_field( 'post_name', $id );
 	return in_array( $slug, $known, true ) ? $slug : '';
+}
+
+function oac_course_illustration( $name ) {
+	// Inline the theme artwork so the course styles apply to its paths.
+	static $instance = 0;
+	$svg = file_get_contents( get_theme_file_path( '/assets/images/course/' . sanitize_key( $name ) . '.svg' ) );
+	// Each inline diagram needs its own gradient and mask identifiers.
+	$prefix = 'course-art-' . ++$instance . '-';
+	echo str_replace( array( 'id="', 'url(#', 'href="#' ), array( 'id="' . $prefix, 'url(#' . $prefix, 'href="#' . $prefix ), $svg );
+}
+
+function oac_study_price( $id, $fallback ) {
+	$product = $id ? oac_course_data( $id ) : array();
+	if ( empty( $product['available'] ) ) {
+		return $fallback;
+	}
+	$minor = $product['amount_minor'];
+	return '₹' . number_format( $minor / 100, $minor % 100 ? 2 : 0 );
+}
+
+function oac_learning_path() {
+	return json_decode( file_get_contents( get_theme_file_path( '/template-parts/sections/courses/path.json' ) ), true );
+}
+
+function oac_study_label( $course, $label ) {
+	if ( isset( $course['translations'][ $label ] ) ) {
+		echo '<span class="deva-en">' . esc_html( $course['translations'][ $label ] ) . '</span>';
+	}
 }

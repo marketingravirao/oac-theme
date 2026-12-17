@@ -1,5 +1,7 @@
 <?php
 get_header();
+$path = oac_learning_path();
+$total_lessons = array_sum( array_map( 'intval', array_column( $path, 'lessons' ) ) );
 ?>
 <main id="main">
 <section class="hero" aria-labelledby="h1">
@@ -8,7 +10,7 @@ get_header();
       <div class="eyebrow"><i></i><span class="deva" lang="sa">ज्योतिष</span><span>ONLINE VEDIC ASTROLOGY EDUCATION</span></div>
       <h1 id="h1">Study Vedic Astrology (<em>Jyotisha</em>): From Foundations to Professional Practice</h1>
       <p class="hero-sub">Structured online courses with Dr. Ravi Rao. Study Jyotisha for personal and family use, or prepare for practice as an astrologer.</p>
-      <ul class="marks"><li>4 Levels</li><li>52 Video Lessons</li><li>Multilingual</li></ul>
+      <ul class="marks"><li>4 Levels</li><li><?php echo (int) $total_lessons; ?> Video Lessons</li><li>Multilingual</li></ul>
       <div class="hero-cta">
         <a class="pill" href="#path">Explore Courses<span aria-hidden="true">→</span></a>
         <a class="hero-2nd" href="#tradition">Explore the Tradition ↓</a>
@@ -71,8 +73,7 @@ get_header();
 
 <!-- ===== 2 · PATH (right after the hero) ===== -->
 <?php
-$home_courses = oac_home_course_posts();
-get_template_part( 'template-parts/sections/home/courses', null, array( 'courses' => $home_courses ) );
+get_template_part( 'template-parts/sections/home/courses', null, compact( 'path' ) );
 ?>
 
 <!-- ===== 4 · TRADITION ===== -->
@@ -82,7 +83,7 @@ get_template_part( 'template-parts/sections/home/courses', null, array( 'courses
       <span class="deva" lang="sa">ज्योतिष</span>
       <h2>The Living Tradition of <i>Jyotisha</i></h2>
       <p class="c-intro">Explore the interconnected disciplines of Vedic astrology, from the foundations of the birth chart to the study of time, planetary cycles and world events.</p>
-      <a class="lk" href="#path">Explore courses</a>
+      <a class="lk" href="<?php echo esc_url( home_url( '/courses/predictive-astrologer/' ) ); ?>">Start with Level 1</a>
     </div>
     <div class="c-ins"><span>The chart</span><span class="deva" lang="sa">कुण्डली</span></div>
     <ul class="c-niches">
@@ -132,9 +133,9 @@ get_template_part( 'template-parts/sections/home/courses', null, array( 'courses
     <div>
       <h2>Your Teacher:<br>Dr. Ravi Rao</h2>
       <p class="c-intro">Dr. Ravi Rao is a renowned Indian expert in Vedic Astrology and Vaastu Shastra with over 35 years of teaching and practice. He is the founder of the Online Astrology Classes educational programme, combining classical Jyotisha traditions with modern teaching methods.</p>
-      <a class="lk" href="#teacher">About Dr. Ravi Rao</a>
+      <a class="lk" href="<?php echo esc_url( home_url( '/about/' ) ); ?>">About Dr. Ravi Rao</a>
     </div>
-    <div class="c-lit"><img src="<?php echo esc_url( get_theme_file_uri( '/assets/images/ravi-rao-portrait.jpg' ) ); ?>" alt="Dr. Ravi Rao"><div class="c-sill"></div></div>
+    <div class="c-lit"><img loading="lazy" src="<?php echo esc_url( get_theme_file_uri( '/assets/images/ravi-rao-portrait.jpg' ) ); ?>" alt="Dr. Ravi Rao"><div class="c-sill"></div></div>
     <div class="c-side">
       <h3>Books by Dr. Ravi Rao</h3>
       <ul class="c-books">
@@ -149,29 +150,46 @@ get_template_part( 'template-parts/sections/home/courses', null, array( 'courses
       <div><h3>Short videos with Dr. Ravi Rao</h3><p>A few minutes on one idea of Jyotisha at a time.</p></div>
       <div class="c-vnav"><button type="button" class="c-vprev" aria-label="Previous videos" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><button type="button" class="c-vnext" aria-label="Next videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button></div>
     </div>
+    <?php
+    $video_titles = array(
+      'An Invitation to Jyotisha',
+      'Your Sign May Not Be What You Think',
+      'The 27 Nakshatras: the Zodiac of the Moon',
+      'Dasha: the Timeline of a Life',
+      'Muhurta: the Power of the Right Moment',
+      'Prashna: an Answer from the Moment of the Question',
+      'The Charts of Nations',
+      'Fate or Free Will?',
+      'How to Learn Jyotisha',
+    );
+    ?>
     <ul class="c-vtrack" aria-label="Short videos">
-      <li><button class="c-vcard" type="button" aria-label="Play: An Invitation to Jyotisha"><img src="<?php echo esc_url( get_theme_file_uri( '/assets/images/ravi-rao-lecture.jpg' ) ); ?>" alt=""><i class="c-vplay" aria-hidden="true"><b></b></i></button><p>An Invitation to Jyotisha</p></li>
-      <li><button class="c-vcard" type="button" aria-label="Play: Your Sign May Not Be What You Think"><span class="slot" data-picture-slot>video 2</span><i class="c-vplay" aria-hidden="true"><b></b></i></button><p>Your Sign May Not Be What You Think</p></li>
-      <li><button class="c-vcard" type="button" aria-label="Play: The 27 Nakshatras: the Zodiac of the Moon"><span class="slot" data-picture-slot>video 3</span><i class="c-vplay" aria-hidden="true"><b></b></i></button><p>The 27 Nakshatras: the Zodiac of the Moon</p></li>
-      <li><button class="c-vcard" type="button" aria-label="Play: Dasha: the Timeline of a Life"><span class="slot" data-picture-slot>video 4</span><i class="c-vplay" aria-hidden="true"><b></b></i></button><p>Dasha: the Timeline of a Life</p></li>
-      <li><button class="c-vcard" type="button" aria-label="Play: Muhurta: the Power of the Right Moment"><span class="slot" data-picture-slot>video 5</span><i class="c-vplay" aria-hidden="true"><b></b></i></button><p>Muhurta: the Power of the Right Moment</p></li>
-      <li><button class="c-vcard" type="button" aria-label="Play: Prashna: an Answer from the Moment of the Question"><span class="slot" data-picture-slot>video 6</span><i class="c-vplay" aria-hidden="true"><b></b></i></button><p>Prashna: an Answer from the Moment of the Question</p></li>
-      <li><button class="c-vcard" type="button" aria-label="Play: The Charts of Nations"><span class="slot" data-picture-slot>video 7</span><i class="c-vplay" aria-hidden="true"><b></b></i></button><p>The Charts of Nations</p></li>
-      <li><button class="c-vcard" type="button" aria-label="Play: Fate or Free Will?"><span class="slot" data-picture-slot>video 8</span><i class="c-vplay" aria-hidden="true"><b></b></i></button><p>Fate or Free Will?</p></li>
-      <li><button class="c-vcard" type="button" aria-label="Play: How to Learn Jyotisha"><span class="slot" data-picture-slot>video 9</span><i class="c-vplay" aria-hidden="true"><b></b></i></button><p>How to Learn Jyotisha</p></li>
+      <?php foreach ( $video_titles as $index => $title ) :
+        $video_url = get_post_meta( get_queried_object_id(), 'oac_video_' . ( $index + 1 ), true );
+        $poster = get_post_meta( get_queried_object_id(), 'oac_poster_' . ( $index + 1 ), true );
+        if ( ! $poster && 0 === $index ) {
+          $poster = get_theme_file_uri( '/assets/images/ravi-rao-lecture.jpg' );
+        }
+        ?>
+        <li>
+          <button class="c-vcard" type="button" aria-label="<?php echo esc_attr( ( $video_url ? 'Play: ' : 'Coming soon: ' ) . $title ); ?>" data-video="<?php echo esc_url( $video_url ); ?>" <?php disabled( ! $video_url ); ?>>
+            <?php if ( $poster ) : ?>
+              <img loading="lazy" src="<?php echo esc_url( $poster ); ?>" alt="">
+            <?php else : ?>
+              <span class="slot" data-picture-slot>video <?php echo $index + 1; ?></span>
+            <?php endif; ?>
+            <i class="c-vplay" aria-hidden="true"><b></b></i>
+          </button>
+          <p><?php echo esc_html( $title ); ?></p>
+        </li>
+      <?php endforeach; ?>
     </ul>
+    <dialog id="home-video" aria-label="Video player">
+      <button type="button" aria-label="Close video">?</button>
+      <video controls playsinline preload="none"></video>
+    </dialog>
   </div>
-  <script>
-  (function(){
-    var t=document.querySelector('.c-vtrack'); if(!t) return;
-    var prev=document.querySelector('.c-vprev'), next=document.querySelector('.c-vnext');
-    function step(){var li=t.querySelector('li'); return li ? li.getBoundingClientRect().width+parseFloat(getComputedStyle(t).columnGap||24) : 300;}
-    function upd(){prev.disabled=t.scrollLeft<4; next.disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-4;}
-    prev.addEventListener('click',function(){t.scrollBy({left:-step(),behavior:'smooth'});});
-    next.addEventListener('click',function(){t.scrollBy({left:step(),behavior:'smooth'});});
-    t.addEventListener('scroll',upd,{passive:true}); window.addEventListener('resize',upd); upd();
-  })();
-  </script>
+
 </section>
 
 <!-- ===== 7 · HOW IT WORKS + DEMO LESSON ===== -->
@@ -186,7 +204,7 @@ get_template_part( 'template-parts/sections/home/courses', null, array( 'courses
     <ol class="c-4">
       <li><span class="deva">१</span><span>Choose a course</span></li><li><span class="deva">२</span><span>Pay online</span></li><li><span class="deva">३</span><span>Log in</span></li><li><span class="deva">४</span><span>Start learning</span></li>
     </ol>
-    <p class="c-intro c-note">All lessons are recorded videos, so you can study at your own pace on a computer, tablet or phone.</p>
+    <p class="c-intro c-note">All lessons are recorded videos, so you can study at your own pace on a computer, tablet or phone. Each course gives you 6 months of access.</p>
     <ul class="c-chips"><li>Multilingual</li><li>Secure online payment</li></ul>
   </div>
 </section>
@@ -197,11 +215,11 @@ get_template_part( 'template-parts/sections/home/courses', null, array( 'courses
     <div>
       <h2>Certificates and Diploma</h2>
       <p class="c-intro">Each course ends with a digital certificate upon completion. A diploma from Jyotish-Yoga Sastra University is available on individual request. Contact us and we will explain the requirements.</p>
-      <a class="lk" href="#certificate">Ask about the diploma</a>
+      <a class="lk" href="#contact">Ask about the diploma</a>
     </div>
     <div class="c-frame">
       <div class="c-cert">
-        <small>Online Astrology Classes</small><h4>Certificate of Completion</h4><b>Student Name</b><span>Course name</span>
+        <small>Online Astrology Classes</small><h4>Certificate of Completion</h4><b>Student Name</b><span>Level 1, Predictive Astrologer, 13 video lessons</span>
         <svg class="c-medal" viewBox="0 0 100 100" aria-hidden="true">
           <defs><radialGradient id="cFoil" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#F3DFA8"></stop><stop offset=".5" stop-color="#C9A45E"></stop><stop offset="1" stop-color="#7A5A26"></stop></radialGradient></defs>
           <circle cx="50" cy="50" r="47" fill="url(#cFoil)"></circle>
@@ -233,7 +251,7 @@ get_template_part( 'template-parts/sections/home/courses', null, array( 'courses
       <div class="ms-fig">
         <div class="ms-line"></div>
         <div class="ms-win">
-          <img class="drift" src="<?php echo esc_url( get_theme_file_uri( '/assets/images/mission-sky.jpg' ) ); ?>" alt="">
+          <img loading="lazy" class="drift" src="<?php echo esc_url( get_theme_file_uri( '/assets/images/mission-sky.jpg' ) ); ?>" alt="">
           <div class="ms-tint"></div>
           <div class="ms-shade"></div>
           <svg viewBox="0 0 520 460" width="520" height="460" role="img" aria-label="Constellation of students in six cities connected to the teacher's star">
@@ -260,7 +278,7 @@ get_template_part( 'template-parts/sections/home/courses', null, array( 'courses
       <h2>The stars have always spoken. Our mission is to teach the world to <em>listen.</em></h2>
       <p>Authentic, scientific and practical teachings that blend ancient wisdom with modern insights. Drawing on Dr. Ravi Rao’s 35 years of teaching and practice, we teach astrology not only to be understood, but to be lived.</p>
       <ul class="ms-langs"><li>English</li><li class="soon">Russian</li><li class="soon">Hindi</li><li class="soon">Gujarati</li><li class="note">coming soon</li></ul>
-      <a class="lk" href="#teacher">Learn more about us</a>
+      <a class="lk" href="<?php echo esc_url( home_url( '/about/' ) ); ?>">Learn more about us</a>
     </div>
   </div>
 </section>
@@ -281,7 +299,7 @@ get_template_part( 'template-parts/sections/home/courses', null, array( 'courses
     <div class="fm-card">
       <h3>Ask a question</h3>
       <p class="fm-sub">Tell us a little about yourself and we will help you choose the right level.</p>
-      <form class="fm" novalidate aria-label="Ask a question">
+      <form class="fm" action="mailto:support@onlineastrologyclasses.com" method="post" enctype="text/plain" aria-label="Ask a question">
         <div class="fm-grid">
           <div class="fm-f"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><span class="fm-err" id="e-name">Enter your name</span></div>
           <div class="fm-f"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><span class="fm-err" id="e-email">Enter an email address like name@example.com</span></div>
@@ -303,18 +321,16 @@ get_template_part( 'template-parts/sections/home/courses', null, array( 'courses
             </div>
           </fieldset>
           <div class="fm-f full"><label for="f-course">Course</label>
-            <select id="f-course" name="course"><option value="">Not sure yet</option><?php foreach ( $home_courses as $course ) : ?><option><?php echo esc_html( get_the_title( $course ) ); ?></option><?php endforeach; ?><option>For organisations</option></select></div>
+            <select id="f-course" name="course"><option value="">Not sure yet</option><?php foreach ( $path as $index => $card ) : ?>
+              <option><?php echo esc_html( sprintf( 'Level %d: %s', $index + 1, $card['title'] ) ); ?></option>
+            <?php endforeach; ?><option>Complete Path</option><option>For organisations</option></select></div>
           <div class="fm-f full"><label for="f-q">Your question <small>optional</small></label><textarea id="f-q" name="question" rows="4"></textarea></div>
         </div>
-        <label class="fm-ok"><input type="checkbox" name="consent" required aria-describedby="e-ok"><span>I agree to the <a href="#contact">Privacy Policy</a>.</span></label>
+        <label class="fm-ok"><input type="checkbox" name="consent" required aria-describedby="e-ok"><span>I agree to the <a href="<?php echo esc_url( get_privacy_policy_url() ?: home_url( '/legal/privacy/' ) ); ?>">Privacy Policy</a>.</span></label>
         <span class="fm-err" id="e-ok">Please agree to the Privacy Policy to send the form</span>
         <button class="btn fm-send" type="submit">Send</button>
-        <p class="fm-note">We will reply by email, or on WhatsApp if you leave your number.</p>
+        <p class="fm-note">Send opens your email app. Send the draft there to reach our team.</p>
       </form>
-      <div class="fm-done" role="status" aria-live="polite" hidden>
-        <h3>Thank you</h3>
-        <p>Your question has been sent. We will reply by email, or on WhatsApp if you left your number.</p>
-      </div>
     </div>
   </div>
 

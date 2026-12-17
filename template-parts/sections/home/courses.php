@@ -1,46 +1,49 @@
 <?php
-$courses = $args['courses'] ?? oac_home_course_posts();
+defined( 'ABSPATH' ) || exit;
+
+$slug = $args['slug'] ?? '';
+$course = $args['course'] ?? array();
+$is_home_path = '' === $slug;
+$path = $args['path'] ?? oac_learning_path();
 ?>
 <section class="c-sec c-light" id="path">
-	<div class="wrap">
-		<div class="c-gate">
-			<div class="c-center">
-				<span class="deva" lang="sa">मार्ग</span>
-				<h2><?php esc_html_e( 'Your Educational Path', 'oac-theme' ); ?></h2>
-				<p class="c-intro"><?php echo esc_html( $courses ? __( 'Explore the courses and choose where to begin.', 'oac-theme' ) : __( 'New courses are being prepared. Please check back soon.', 'oac-theme' ) ); ?></p>
-			</div>
-			<div class="c-folios">
-				<?php foreach ( $courses as $index => $course ) :
-					$id = $course->ID;
-					$data = oac_course_data( $id );
-					$cover = oac_course_cover_url( $id );
-					$level = oac_course_field( 'course_badge', $id ) ?: oac_course_field( 'course_level', $id );
-					$summary = oac_course_field( 'course_tagline', $id ) ?: ( $data['description'] ?? '' );
-					$lessons = oac_course_field( 'course_lesson_count', $id );
-					$number = strtr( (string) ( $index + 1 ), array( '०','१','२','३','४','५','६','७','८','९' ) );
-					?>
-					<article class="c-folio c-s<?php echo ( $index % 4 ) + 1; ?>">
-						<div class="slot c-mini" aria-hidden="true">
-							<?php if ( $cover ) : ?>
-								<img class="c-sky" style="object-fit:cover" loading="lazy" alt="" src="<?php echo esc_url( $cover ); ?>">
-							<?php else : ?>
-								<svg class="c-sky" viewBox="0 0 400 300"><path d="M100 50h200v200H100zm0 0l200 200M300 50L100 250M200 50l100 100-100 100-100-100z" fill="none" stroke="#d7b46c"/></svg>
-							<?php endif; ?>
-						</div>
-						<div class="c-num"><span class="deva" lang="sa"><?php echo esc_html( $number ); ?></span><em><?php echo esc_html( ucfirst( str_replace( '-', ' ', (string) $level ) ) ); ?></em></div>
-						<h3><?php echo esc_html( get_the_title( $id ) ); ?></h3>
-						<p><?php echo esc_html( wp_trim_words( $summary ?: get_the_excerpt( $id ), 32 ) ); ?></p>
-						<div class="c-pr"><?php echo oac_course_cost( $id ); ?><span><?php echo esc_html( $lessons ); ?></span></div>
-						<div class="c-act">
-							<?php echo oac_course_action( $id ); ?>
-							<a class="lk" href="<?php echo esc_url( get_permalink( $id ) ); ?>"><?php esc_html_e( 'Course details', 'oac-theme' ); ?></a>
-						</div>
-					</article>
-				<?php endforeach; ?>
-			</div>
-			<?php if ( $courses ) : ?>
-				<p class="c-center"><a class="lk" href="<?php echo esc_url( get_post_type_archive_link( 'course' ) ); ?>"><?php esc_html_e( 'View all courses', 'oac-theme' ); ?></a></p>
-			<?php endif; ?>
-		</div>
-	</div>
+  <div class="<?php echo $is_home_path ? 'wrap' : 'site-width'; ?>">
+    <div class="c-gate">
+      <div class="c-center">
+        <span class="deva" lang="sa">मार्ग</span><?php oac_study_label( $course, 'मार्ग' ); ?>
+        <h2><?php echo $is_home_path ? 'Your Educational Path' : 'Your Learning Path'; ?></h2>
+        <p class="c-intro"><?php echo $is_home_path ? 'Four levels, one path. Each course gives you 6 months of access to its lessons.' : 'Each of the four courses builds on the one before, from the alphabet of the chart to specialisation.'; ?></p>
+      </div>
+      <div class="c-folios">
+        <?php
+        foreach ( $path as $index => $card ) :
+          $current = $slug === $card['slug'];
+          $related = $current ? null : get_page_by_path( $card['slug'], OBJECT, 'course' );
+          $url = $related ? get_permalink( $related ) : home_url( '/courses/' . $card['slug'] . '/' );
+          $amount = $current ? $course['price'] : oac_study_price( $related ? $related->ID : 0, $card['price'] );
+          ?>
+          <article class="c-folio c-s<?php echo $index + 1; ?>"<?php if ( $current ) echo ' aria-current="page"'; ?>>
+            <div class="slot c-mini"><?php oac_course_illustration( $is_home_path && 2 === $index ? 'home-moon' : 'level-' . ( $index + 1 ) ); ?></div>
+            <div class="c-num"><span class="deva" lang="sa"><?php echo esc_html( $card['numeral'] ); ?></span><em><?php echo esc_html( $card['level'] ); ?></em></div>
+            <h3><?php echo esc_html( $card['title'] ); ?></h3>
+            <p><?php echo esc_html( $is_home_path && isset( $card['home_description'] ) ? $card['home_description'] : $card['description'] ); ?></p>
+            <div class="c-pr"><b><?php echo esc_html( $amount ); ?></b><span><?php echo esc_html( $card['lessons'] ); ?></span></div>
+            <div class="c-act">
+              <a class="btn" href="<?php echo esc_url( $current ? '#enrol' : $url . '#enrol' ); ?>">Enrol</a>
+              <?php if ( $current ) : ?>
+                <span class="c-this">This course</span>
+              <?php else : ?>
+                <a class="lk" href="<?php echo esc_url( $url ); ?>">Course details</a>
+              <?php endif; ?>
+            </div>
+          </article>
+        <?php endforeach; ?>
+      </div>
+      <div class="c-thr dk" id="complete-path">
+        <div><h3>Complete Path</h3><p class="mut">All four levels, 15% off</p><b class="big">₹52,700</b><a class="btn" href="#contact">Enrol in Complete Path</a></div>
+        <div><h4>Where to start</h4><p class="mut">For personal and family study, begin with Level 1. To prepare for professional practice, take the Complete Path.</p></div>
+        <div><p class="mut">Not sure where to start? We will help you choose the right level.</p><a class="lk" href="https://wa.me/918320345627">Help me choose on WhatsApp</a><p class="mut" style="margin-top:16px">For organisations: enrol your team at a discount of 20% (up to 20 employees) or 30% (over 20 employees).</p><a class="lk" href="<?php echo esc_url( home_url( '/for-organisations/' ) ); ?>">For Organisations</a></div>
+      </div>
+    </div>
+  </div>
 </section>
