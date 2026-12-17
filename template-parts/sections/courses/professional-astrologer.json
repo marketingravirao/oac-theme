@@ -1,0 +1,176 @@
+{
+  "level": 2,
+  "gold": false,
+  "vine": "vine",
+  "library_vine": "vine",
+  "position": "42% 40%",
+  "introduction": [
+    "Varahamihira opens his Brihat Samhita by describing Jyotisha as a science that rests on three branches. Tantra follows the motion of the planets by calculation, hora reads the chart of a person, and samhita reads the sky for the world at large: weather and harvests, omens, and the fortunes of countries. The order is telling: a reading is only as sound as the sky behind it. Before a house can be interpreted, the places of the planets, the signs and the rising degree must be true to the sky, and Khagola Shastra, the science of the celestial sphere, shows you where they come from.",
+    "Knowing the elements does not yet make an astrologer. A first course teaches what each graha, rashi and bhava signifies, but a chart never shows them one at a time. A house is assessed through its sign, its lord, the planets in it and those that aspect it, and these often point in different directions. The Brihat Parashara Hora Shastra gives a chapter to the judgement of houses in general and then a chapter to each house. The skill the tradition asks for is weighing, and it is the same skill that lets you see a life whole: why one area of it flows easily while another asks for effort, and where a person’s real strengths lie.",
+    "Some of the questions that matter most in a life concern other people. Marriage is counted among the samskaras, the rites that mark the course of a life, and Jyotisha compares the charts of two people by its own classical method, which can also help partners understand each other better. The texts give chapters to longevity and to Balarishta, the dangers of early childhood, and the course teaches them as the tradition does: as indications to be weighed within the whole chart.",
+    "Professional Astrologer is where knowledge becomes understanding. You learn to see the sky behind a chart, to weigh the houses against one another, and to reach an interpretation that serves the person it concerns, whether that person is you, someone in your family or, one day, a client."
+  ],
+  "opener": "",
+  "themes": [
+    {
+      "image": "niche-3.webp",
+      "alt": "A celestial river dolphin covered in stars, curled before the full moon, with the Pole Star at its tail, figure for the Sky and Its History",
+      "symbol": "The Puranas picture the whole starry sky as Shishumara, with Dhruva, the Pole Star, at its tail.",
+      "title": "The Sky and Its History",
+      "sanskrit": "खगोल",
+      "body": "<p>Every Vedic horoscope is a picture of the real sky: the zodiac, the nakshatras and the planets as they stood at one moment, seen from one place on Earth. You will learn how that picture is made, from the celestial sphere and the ecliptic to the sidereal zodiac and the ayanamsha, and you will see where Jyotisha comes from, from the Vedic literature to Parashara, Aryabhata and Varahamihira, whose works are still studied today.</p><p>Once you understand this, your chart stops being a diagram produced by software and becomes something you can find in the sky. You will see why a few minutes or a different town of birth can change your chart or your child’s, why a planet can stand in one sign in a Western chart and in the sign before it in a Vedic one, and what actually happens in the sky at an eclipse.</p><p>For a future astrologer this knowledge is the basis of independence. You will be able to check the birth data and the chart a program gives you, explain to a client why their chart looks as it does, and read the classical texts, which take this astronomy for granted.</p>",
+      "houses": "",
+      "lessons": [
+        "Astronomy: Khagola Shastra<p>The Earth and its coordinates, the celestial sphere, the celestial equator and the ecliptic, the zodiac belt with its signs and nakshatras, the equinoxes and the seasons, and the difference between the tropical (sayana) and sidereal (nirayana) zodiacs, measured by the ayanamsha.</p>",
+        "The History and Chronology of Vedic Astrology<p>The roots of Jyotisha in the Vedic literature, its relation to Babylonian and Greek astrology, and its great authors, among them Parashara, Jaimini, Aryabhata and Varahamihira; with the doctrine of karma behind the chart and the four aims of life as they are read in the houses.</p>",
+        "The Solar System<p>The Sun, the Moon and the planets as astronomy describes them, how eclipses happen, and how each body is linked to its meaning in Jyotisha.</p>"
+      ],
+      "link": "/knowledge-library/disciplines/khagola-shastra/",
+      "article": "Khagola Shastra"
+    },
+    {
+      "image": "niche-bhava.webp",
+      "alt": "A North Indian birth chart with Leo rising, drawn on a gold plaque, figure for The Houses and Their Judgement",
+      "symbol": "A real chart, Leo rising: the Moon exalted with Jupiter in the tenth house, Mars and Saturn exalted in houses of growth.",
+      "title": "The Houses and Their Judgement",
+      "sanskrit": "भाव",
+      "body": "<p>The twelve houses cover almost every field of a human life: the self and the family, education, wealth, work, marriage, children and the spiritual path. Over four lessons you will learn what each house signifies and which planets act as its karakas, how the houses fall into groups, how benefic and malefic planets work in them, and how combinations of houses describe education, profession, marriage and children, worked through on example charts.</p><p>Studying the houses and the links between them can help you understand your own path more clearly: where your abilities and opportunities lie, why certain situations keep returning, and which areas of life ask for more attention. By recognising your strengths and the challenges that recur, you can make more conscious choices about study, work and family, and take practical steps to improve your life. You can bring the same insight to the charts of the people close to you, and understand their temperament, gifts and circumstances better.</p><p>For a future or practising astrologer, interpreting the houses is at the centre of the profession. People rarely ask about a planet; they ask about their work, their marriage, their children. You will learn to bring several houses, their lords and their connections together, compare the evidence and arrive at an interpretation that is precise and well grounded. Every later technique, from the dashas to the divisional charts, is read through the houses.</p>",
+      "houses": "<small>The twelve houses</small><ol><li><b>Tanu</b>the self</li><li><b>Dhana</b>wealth</li><li><b>Bhratru</b>siblings, courage</li><li><b>Matru</b>mother, comforts</li><li><b>Putra</b>children, intellect</li><li><b>Shatru</b>enemies, debts</li><li><b>Kalatra</b>spouse, partnership</li><li><b>Ayush</b>longevity, the hidden</li><li><b>Bhagya</b>fortune, dharma</li><li><b>Karma</b>career, standing</li><li><b>Labha</b>gains, friends</li><li><b>Vyaya</b>expenditure, liberation</li></ol>",
+      "lessons": [
+        "The Houses (Bhavas)<p>The origin of the bhavas and the twelve houses one by one: their names, the fields of life each describes, and the sign and planet that rule it in the chart of Kalapurusha.</p>",
+        "Judgement of the Houses, Part 1<p>The significations of each house and the planets that signify them (karakas); the groups of houses, kendras, trikonas, trik and trishadaya; and natural and functional benefics and malefics.</p>",
+        "Judgement of the Houses, Part 2<p>How benefic and malefic planets work in different groups of houses, the “separative” planets, and how combinations of houses describe education and profession, including changes of work.</p>",
+        "Judgement of the Houses, Part 3<p>Marriage, children and other events read from combinations of houses, with the navamsha alongside the birth chart, worked through on example charts.</p>"
+      ],
+      "link": "/knowledge-library/disciplines/foundations/",
+      "article": "Foundations: Rashi, Graha and Bhava"
+    },
+    {
+      "image": "niche-9.webp",
+      "alt": "Two parrots facing each other on a flowering branch, before the full moon, figure for Marriage Matching",
+      "symbol": "The parrot carries Kama, the god of love.",
+      "title": "Marriage Matching",
+      "sanskrit": "मेलापक",
+      "body": "<p>Why do some couples find a common language easily, while others who love each other still struggle to understand one another? Jyotisha has its own classical method for the question of compatibility, Melapaka. You will learn to read each chart for what it shows about marriage, to assess Mangal Dosha with its exceptions, and to compare two charts by Ashtakoota: its eight kootas, from Varna to Nadi, and the 36 points they share between them.</p><p>By understanding your compatibility, you can come to appreciate your partner’s nature more deeply, see where recurring disagreements come from and find ways to strengthen mutual understanding. These insights can help you communicate better, build a stronger relationship and create a more harmonious family life. Studied this way, compatibility is a means of understanding rather than a score to pass, and it is as valuable to a couple married for twenty years as to a family considering a match.</p><p>For the professional, questions of love, marriage and family are among those people bring most often. Knowing what each koota measures, how doshas between two charts are balanced, and why a score must always be read alongside both charts lets you give a full analysis of compatibility that goes well beyond counting points.</p>",
+      "houses": "",
+      "lessons": [
+        "Marriage Matching, Part 1<p>Where matching comes from, the houses that describe marriage in each chart, and Mangal Dosha with its exceptions.</p>",
+        "Marriage Matching, Part 2<p>Nakshatra matching by the Ashtakoota method: its eight kootas, from Varna to Nadi, what each one compares, and how doshas between two charts are balanced.</p>"
+      ],
+      "link": "",
+      "article": "Marriage Matching"
+    },
+    {
+      "image": "niche-deepa.webp",
+      "alt": "An oil lamp with a steady flame on a lotus, figure for Longevity",
+      "symbol": "The chapters on longevity weigh the factors that support a life and those that threaten it, beginning with the first years of childhood.",
+      "title": "Longevity",
+      "sanskrit": "आयुर्दाय",
+      "body": "<p>Ayurdaya, the doctrine of the span of life, and Balarishta, the dangers of early childhood, hold a special place in classical Jyotisha. They show how the tradition thinks about vitality and vulnerability. You will learn the classical idea of ayurdaya and its divisions, birth at gandanta, two methods of calculation, Pindayu and Amshayu, the protective factors in a child’s chart and the doctrine of maraka planets, as the Brihat Parashara Hora Shastra and the Brihat Jataka describe them.</p><p>Through the study of Ayurdaya and Balarishta you will gain a deeper understanding of how classical Jyotisha sees vitality, vulnerability and the planetary combinations that protect a life at every stage, from early childhood onwards. These teachings broaden your understanding of the horoscope as a whole and show an important dimension of the traditional approach to human destiny.</p><p>For aspiring and practising astrologers, these principles are an essential part of a complete education in Jyotisha. You will learn to assess complex planetary combinations and to interpret them with depth, precision and the professional responsibility the tradition asks of an astrologer.</p>",
+      "houses": "",
+      "lessons": [
+        "Longevity, Part 1<p>The classical idea of ayurdaya and its divisions, birth at gandanta, two methods of calculation, Pindayu and Amshayu, and the ethics of the subject: when longevity should not be assessed at all, and how to speak about it with humility.</p>",
+        "Longevity, Part 2: Balarishta, the Dangers of Early Childhood<p>The dangers of early childhood as the Brihat Parashara Hora Shastra and the Brihat Jataka describe them, the factors that protect a child’s chart, and the doctrine of maraka planets.</p>"
+      ],
+      "link": "",
+      "article": "Longevity"
+    }
+  ],
+  "skills": [
+    [
+      "Sky",
+      "Check a birth chart with understanding: see how it follows from the date, time and place of birth, and explain why sidereal and tropical positions differ."
+    ],
+    [
+      "Houses",
+      "Find the houses that answer a given question, with their karakas and their groups, from the self to liberation."
+    ],
+    [
+      "Assessment",
+      "Assess a house through its sign, its lord, its occupants and its aspects, and tell functional benefics from malefics for each ascendant."
+    ],
+    [
+      "Synthesis",
+      "Answer questions about education, profession, marriage and children by combining several houses, with the navamsha alongside the birth chart."
+    ],
+    [
+      "Marriage",
+      "Analyse the compatibility of two charts: assess Mangal Dosha and its exceptions, work out the Ashtakoota score and interpret it in the light of both charts."
+    ],
+    [
+      "Longevity",
+      "Apply the classical principles of ayurdaya and Balarishta, recognise the protective factors in a chart, and discuss the subject with balance."
+    ]
+  ],
+  "faq": [
+    [
+      "Do I need to take Predictive Astrologer first?",
+      "The four courses build on one another, and we recommend beginning with Predictive Astrologer. If you already know what it teaches, the nakshatras, signs, planets and houses, and are confident in that knowledge, you may start here."
+    ],
+    [
+      "Can I study this course for myself and my family?",
+      "Yes. The course is written for personal and family study as much as for professional training: it helps you understand your own chart and your family’s, your relationships and the choices in front of you more clearly. The same method is the basis of professional practice, if you later decide to consult."
+    ],
+    [
+      "How much does the course cost?",
+      "The course costs ₹12,500. Students in India pay 18% GST on top of this price. All four courses together, the Complete Path, cost ₹52,700, which is 15% less than buying them one by one."
+    ],
+    [
+      "How long can I watch the lessons?",
+      "The course has 11 recorded video lessons. You can watch them at your own pace, whenever you like and as often as you like, during your 6 months of access."
+    ],
+    [
+      "In which language are the lessons?",
+      "The lessons are in English. Hindi, Telugu and Gujarati versions are coming soon."
+    ],
+    [
+      "Is the Knowledge Library included?",
+      "Yes. Every Library article opens with a free preview. Enrolling opens the full articles that belong to this course for the same 6 months as the lessons; students of the Complete Path can read every article, and a few articles are open in full to everyone."
+    ],
+    [
+      "Will I receive a certificate?",
+      "Yes. When you finish the lessons you take a multiple-choice test, and when you pass it you receive a digital certificate."
+    ],
+    [
+      "Is there a discount for organisations?",
+      "Yes. Organisations receive 20% off for up to 20 employees, and 30% off for more than 20. <a class=\"lk\" href=\"/for-organisations/\">For Organisations</a>"
+    ],
+    [
+      "What should I study after this course?",
+      "Master of Astrology, Level 3. It adds the Panchanga and Muhurta, horoscope casting, the Vimshottari Dasha and Shadbala, mundane astrology and the Tajika system of annual charts."
+    ]
+  ],
+  "title": "Professional Astrologer",
+  "numeral": "२",
+  "level_title": "Level 2, Interpretation",
+  "subtitle": "Vedic Chart Interpretation Course",
+  "summary": "The second of four courses in Vedic astrology, and the one in which you learn to read a birth chart as a whole: the astronomy behind it, the twelve houses and their interpretation, and the classical methods of marriage matching and longevity.",
+  "video_count": "11 Video Lessons",
+  "price": "₹12,500",
+  "caption": "The ecliptic and the stars behind the chart",
+  "figure": "FIG. 2 · LEVEL 2 OF 4",
+  "level_label": "Level 2 of 4",
+  "heading_start": "From Celestial",
+  "heading_emphasis": "Order",
+  "heading_end": "to Human Destiny",
+  "audience_one": "For students continuing from Predictive Astrologer",
+  "goal_one": "To move from knowing the grahas, rashis and bhavas to reading them together, and to see your own chart as one connected picture.",
+  "audience_two": "For deeper personal and family study",
+  "goal_two": "To understand your own life and your family’s more clearly: your abilities, your relationships, and the areas that ask for patience or effort.",
+  "audience_three": "For aspiring and practising astrologers",
+  "goal_three": "To build the analytical skill a consultation demands: weighing the indications of a chart and giving people answers that are grounded and careful.",
+  "sources": "Sources: Varahamihira, Brihat Samhita 1.9; Brihat Parashara Hora Shastra, chapters 9, 11–23 and 43.",
+  "overview": "Professional Astrologer takes you beyond the separate elements of a horoscope and teaches you to understand a birth chart as one connected picture of a human life. Each part of the course, from the sky behind the chart to the houses, compatibility and longevity, deepens your understanding of life circumstances, relationships and individual potential. Whether you study Jyotisha for yourself and your family or are preparing for professional practice, the course develops the analytical skills that a full and meaningful interpretation of a horoscope requires.",
+  "why_title": "Why this course comes second",
+  "why": "Predictive Astrologer taught the elements one by one. Here you learn to read them together. The later courses, from the Vimshottari Dasha to the divisional charts, assume that you can assess a house, so that skill comes first.",
+  "outcome": "When you finish, you will be able to decide which indications in a chart are strong, how they qualify one another and what they say together. In your own life this means seeing your chart, and your family’s, as more than a list of placements. In practice it is the ground on which the later courses, and real consultations, are built.",
+  "see_lessons": "See the 11 lessons",
+  "count": "11",
+  "lesson_intro": "Eleven lessons in four themes. Each theme tells you what you will study and what it can give you, in your own life and in practice; then come the lessons themselves.",
+  "skills_intro": "The analytical skills you will be able to use, in your own chart and your family’s, and in practice.",
+  "enrol_label": "Enrol in Professional Astrologer",
+  "included": "11 recorded video lessons, with example charts",
+  "languages": "Lessons in English; Hindi, Telugu and Gujarati coming soon",
+  "lesson_count": "11 lessons",
+  "contact_intro": "Write to us about Professional Astrologer or about the path as a whole. We will help you decide where to begin."
+}

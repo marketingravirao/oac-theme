@@ -1,0 +1,38 @@
+[
+  {
+    "slug": "predictive-astrologer",
+    "numeral": "१",
+    "level": "Level 1, Foundations",
+    "title": "Predictive Astrologer",
+    "description": "The 27 nakshatras, the signs, planets, ascendants and houses, with horary astrology and birth numbers.",
+    "price": "₹9,500",
+    "lessons": "13 lessons"
+  },
+  {
+    "slug": "professional-astrologer",
+    "numeral": "२",
+    "level": "Level 2, Interpretation",
+    "title": "Professional Astrologer",
+    "description": "Astronomy and the history of Vedic astrology, the houses and their judgement, marriage matching and longevity.",
+    "price": "₹12,500",
+    "lessons": "11 lessons"
+  },
+  {
+    "slug": "master-of-astrology",
+    "numeral": "३",
+    "level": "Level 3, Calculation and Timing",
+    "title": "Master of Astrology",
+    "description": "Panchanga and Muhurta, horoscope casting, Vimshottari Dasha, Shadbala, mundane astrology and the Tajika system.",
+    "price": "₹15,000",
+    "lessons": "16 lessons"
+  },
+  {
+    "slug": "guru-of-astrology",
+    "numeral": "४",
+    "level": "Level 4, Specialisation",
+    "title": "Guru of Astrology",
+    "description": "Transits (Gochar and Kakshya), divisional charts, Ashtakavarga, medical astrology and Jaimini astrology.",
+    "price": "₹25,000",
+    "lessons": "11 lessons"
+  }
+]

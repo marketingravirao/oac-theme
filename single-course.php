@@ -4,6 +4,16 @@ get_header();
 while ( have_posts() ) :
 	the_post();
 	$course_id  = get_the_ID();
+	$slug       = oac_study_slug( $course_id );
+	if ( $slug ) {
+		$content_file = get_theme_file_path( '/template-parts/sections/courses/' . $slug . '.json' );
+		$course       = json_decode( file_get_contents( $content_file ), true );
+		if ( $course ) {
+			get_template_part( 'template-parts/sections/courses/study', null, compact( 'slug', 'course' ) );
+			continue;
+		}
+	}
+
 	$product = oac_course_data( $course_id );
 	$tagline = oac_course_field( 'course_tagline', $course_id ) ?: ( $product['description'] ?? '' );
 	$badge      = oac_course_field( 'course_badge', $course_id );

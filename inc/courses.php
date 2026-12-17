@@ -352,3 +352,10 @@ function oac_redirect_legacy_numerology_course() {
 	exit;
 }
 add_action( 'template_redirect', 'oac_redirect_legacy_numerology_course' );
+
+/** Resolve the reference content for imported courses and their canonical URLs. */
+function oac_study_slug( $id ) {
+	$known = array( 'predictive-astrologer', 'professional-astrologer', 'master-of-astrology' );
+	$slug  = get_post_meta( $id, '_oac_imported_product', true ) ?: get_post_field( 'post_name', $id );
+	return in_array( $slug, $known, true ) ? $slug : '';
+}

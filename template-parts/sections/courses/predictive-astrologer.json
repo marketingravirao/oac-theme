@@ -1,0 +1,178 @@
+{
+  "level": 1,
+  "gold": true,
+  "vine": "short-vine",
+  "library_vine": "library-vine",
+  "position": "8% 12%",
+  "introduction": [
+    "Jyotisha is the science of time. One of the six Vedangas, the limbs of the Veda, it was originally concerned with determining the proper time for Vedic rites, and the Paniniya Shiksha calls it the eye of the Veda. Its name comes from <i>jyotis</i>, light: it reads time in the movement of the lights of the sky.",
+    "In this tradition time is never empty. Jyotisha pictures it as a person, Kala Purusha: the Brihat Parashara Hora Shastra names Vishnu as time personified, with the twelve signs from Aries as his limbs, from the head down to the feet. Every moment has its own quality, and a birth chart records the quality of the moment a life begins.",
+    "That moment carries karma. Varahamihira compares Jyotisha to a lamp in the dark: it brings to light the good and bad deeds gathered in earlier lives. Many teachers read the chart as a picture of <i>prarabdha</i>, the part of that past action which has begun to bear fruit in this life: gifts and difficulties, and the periods in which each comes forward. It does not cancel human effort. The Yajnavalkya Smriti teaches that success rests on destiny and effort together, that destiny is the effort of an earlier life made visible, and that a chariot does not move on one wheel. Jyotisha shows the ground; how we walk on it remains our own.",
+    "This is why prediction matters. To know the quality of a coming period is to know when to begin and when to wait, what to prepare for and where an opening lies. Today, when so many choices are made in haste, this may be its most practical gift: it sets a single decision against the longer rhythm of a life. Studied in this spirit, Jyotisha leads beyond forecasting to the questions of Sanatana Dharma: the order of the world, and each person’s dharma within it.",
+    "Predictive Astrologer is where this study begins. It teaches the language of Jyotisha, the grahas, rashis, nakshatras and bhavas, and how they speak to one another in a chart, so that you can begin to read your own life, and the lives of those close to you, in its light."
+  ],
+  "opener": "<span><small>Lesson 1</small>Introduction to Astrology</span><p>What Jyotisha is and its place among the Vedangas, its main branches, and the qualities the tradition asks of an astrologer, among them truthfulness and right conduct.</p>",
+  "themes": [
+    {
+      "image": "niche-2.webp",
+      "alt": "A crowned lion before the full moon, figure for the 27 Nakshatras",
+      "symbol": "The Moon passes through all twenty-seven mansions; the lion is the animal of Dhanishtha and Purva Bhadrapada.",
+      "title": "The 27 Nakshatras",
+      "sanskrit": "नक्षत्र",
+      "body": "<p>Long before the twelve signs, Indian astronomers followed the Moon through 27 star groups, roughly one for each day of its monthly journey: the nakshatras, already named in the Vedas. Over three lessons you will meet them one by one, from Ashwini to Revati: where each lies in the sky, its ruling planet, its deity and symbol, and the character it gives to people born under it, with its gifts and its shadows.</p><p>Studying the nakshatras helps you understand your own nature more deeply: your natural abilities, inner aspirations, strengths and tendencies. The same knowledge helps you understand the people close to you, take a child’s individual nature into account in their upbringing, and build better understanding within the family. In Indian families the birth nakshatra, the one in which the Moon stood at birth, has long guided even the choice of a child’s name.</p><p>For a future astrologer the nakshatras open the way to a deeper and more individual reading of a person: they show why two people born under the same sign can be so different. They are also the basis of later predictive methods. The Vimshottari Dasha is counted from the birth nakshatra, marriage matching compares the nakshatras of two people, and muhurta is chosen by them.</p>",
+      "houses": "",
+      "lessons": [
+        "The Nakshatras, Part 1: Ashwini to Ashlesha<p>The first nine nakshatras, from Ashwini to Ashlesha: their degrees, ruling planets, deities and symbols, and the character of people born under each.</p>",
+        "The Nakshatras, Part 2: Magha to Jyeshtha<p>The second nine, from Magha to Jyeshtha, in the same way.</p>",
+        "The Nakshatras, Part 3: Mula to Revati<p>The last nine, from Mula to Revati, completing the circle of the 27.</p>"
+      ],
+      "link": "/knowledge-library/disciplines/the-27-nakshatras/",
+      "article": "The 27 Nakshatras"
+    },
+    {
+      "image": "niche-1.webp",
+      "alt": "A jewelled ram before a rising sun, figure for Signs, Planets and Houses",
+      "symbol": "The ram is Mesha, Aries, the first sign: the zodiac begins here, and here the Sun is exalted.",
+      "title": "Signs, Planets and Houses",
+      "sanskrit": "राशि · ग्रह · भाव",
+      "body": "<p>Signs, planets and houses are the alphabet of every chart, and this is where you learn to read it. You will discover the physical and mental traits each sign describes, how the signs group by element, what each planet represents, and how each sign behaves as the ascendant, with its lord, its nakshatras and the houses that follow from it.</p><p>As you study them, you begin to see how Jyotisha understands a person’s character, abilities, aspirations and behaviour, and the different areas of life. You can look at your own chart with new understanding, make better sense of your natural inclinations, your interests in work and the way you relate to others, and recognise the individuality of the people around you, your family included.</p><p>For a future astrologer this is the ground of every later method of interpretation and prediction. Here you learn the language of the chart and take the first step from single indicators towards an understanding of a whole life, which Professional Astrologer then develops into the full interpretation of the houses.</p>",
+      "houses": "",
+      "lessons": [
+        "The Signs (Rashi), Part 1: Physical Traits<p>The twelve signs through Kala Purusha, and the physical features each sign gives when it rises.</p>",
+        "The Signs (Rashi), Part 2: Mental Traits<p>The mental characteristics of the twelve signs: temperament, habits of mind and the work each is suited to.</p>",
+        "The Character of the Signs and What Each Planet Represents<p>The signs grouped by element, the signs that are active by day and by night, and what each planet represents.</p>",
+        "Ascendants, Their Lords and the Houses<p>Each sign as the ascendant: its lord, the nakshatras that fall in it, its qualities, and the difference between the Vedic rashi and the Western Sun sign.</p>"
+      ],
+      "link": "/knowledge-library/disciplines/foundations/",
+      "article": "Foundations: Rashi, Graha and Bhava"
+    },
+    {
+      "image": "",
+      "alt": "A number square of one to nine, each number with its ruling planet",
+      "symbol": "Each number from one to nine has its ruling planet: one is the Sun, two the Moon, nine Mars.",
+      "title": "Birth Numbers",
+      "sanskrit": "अङ्क",
+      "body": "<p>Your date of birth holds more than a birthday. In this system each number from one to nine has its ruling planet, from the Sun for one to Mars for nine. You will learn to find the numbers of a birth date, what each reveals about character, abilities and temperament, and how the numbers of different people get along.</p><p>This gives you an additional way of understanding a person’s individual nature, one that needs nothing more than a date of birth. In everyday life it helps you understand the members of your family better, see why people communicate and act so differently, and meet those differences with more patience.</p><p>For a future astrologer, birth numbers widen the range of analytical tools: a further method of interpretation, built on the correspondence between numbers and planets, that can be set beside the evidence of the chart.</p>",
+      "houses": "",
+      "lessons": [
+        "Birth Numbers and Sciences, Part 1<p>Finding the numbers of a birth date, the planets behind them, and the numbers one to five in detail.</p>",
+        "Birth Numbers and Sciences, Part 2<p>The numbers six to nine, and how the numbers of a birth date work together.</p>"
+      ],
+      "link": "",
+      "article": "Birth Numbers"
+    },
+    {
+      "image": "niche-10.webp",
+      "alt": "A crowned five-headed cobra before the full moon, figure for Horary Astrology",
+      "symbol": "The Naga guards what is hidden; Prashna brings hidden things to light.",
+      "title": "Horary Astrology",
+      "sanskrit": "प्रश्न",
+      "body": "<p>Life constantly brings questions that are hard to answer. Is this the right moment to start something new? How is a plan likely to unfold? Which of two choices is wiser? Prashna, horary astrology, answers such a question from the chart of the moment it is asked, without the birth details of the person who asks. In two lessons you will learn its principles: the conduct of the astrologer and of the person asking, how the tradition tells whether a question is sincerely put, the aspects and houses used in a horary chart and the significations of the ascendant.</p><p>And then there is lesson 13, a unique opportunity to learn a method we call Magical Astrology: a very short technique that answers a question from nothing more than the time it is asked, with no chart to cast. You can begin to use both methods for questions in your own life and your family’s, and they are especially useful when a birth time is unknown, as it so often is.</p><p>For a future astrologer this is a particularly valuable discipline, because people often come not for a general reading of their chart but with one concrete question about a situation in their life. Prashna gives you a disciplined way to answer it, together with the conduct the tradition expects of the astrologer.</p>",
+      "houses": "",
+      "lessons": [
+        "Horary Astrology (Prashna), Part 1<p>The principles of Prashna: when it is used, the conduct expected of the astrologer and of the person who asks, and how the ascendant shows whether a question is sincerely put.</p>",
+        "Horary Astrology (Prashna), Part 2<p>The aspects used in horary charts, the benefic and malefic lords, the dispositor, and the significations of the ascendant and the houses in Prashna.</p>",
+        "Magical Astrology: the Watch Predictive Technique<p>A method we call Magical Astrology, and one of the most striking things you will learn in this course: a very short technique that answers a question from the time it is asked, with no chart and no birth details. The hour on the clock gives the sign of the Lagna, the minute gives the sign of the Moon, and the relationship between the two shows how the matter is likely to turn out: success, limited success, delay or real difficulty. Worked through on examples, it lets you give an answer on the spot, the moment a question is asked.</p>"
+      ],
+      "link": "",
+      "article": "Prashna"
+    }
+  ],
+  "skills": [
+    [
+      "Nakshatras",
+      "Use the nakshatras to interpret a person’s individual nature, abilities and tendencies."
+    ],
+    [
+      "Signs",
+      "Understand character, temperament and natural inclinations through the twelve signs."
+    ],
+    [
+      "Planets",
+      "Understand the part each graha plays in an astrological interpretation."
+    ],
+    [
+      "First reading",
+      "Apply the first principles of reading a birth chart: the ascendant, its lord and the twelve houses."
+    ],
+    [
+      "Prediction",
+      "Use the basic methods of predictive astrology: apply Prashna and the Watch Predictive Technique to concrete questions."
+    ],
+    [
+      "Birth numbers",
+      "Use the planetary correspondences of birth numbers as an additional tool of analysis."
+    ]
+  ],
+  "faq": [
+    [
+      "Where should I start if I am new to astrology?",
+      "Here. Predictive Astrologer is the first of the four courses and needs no prior knowledge. It begins with the basics: the nakshatras, the signs, the planets and the houses."
+    ],
+    [
+      "Can I study this course for myself and my family?",
+      "Yes. The course is written for personal and family study as much as for professional training: from the first lessons you begin to understand your own chart and the people close to you. It is also the foundation of the three courses that lead to professional practice."
+    ],
+    [
+      "How much does the course cost?",
+      "The course costs ₹9,500. Students in India pay 18% GST on top of this price. All four courses together, the Complete Path, cost ₹52,700, which is 15% less than buying them one by one."
+    ],
+    [
+      "How long can I watch the lessons?",
+      "The course has 13 recorded video lessons. You can watch them at your own pace, whenever you like and as often as you like, during your 6 months of access."
+    ],
+    [
+      "In which language are the lessons?",
+      "The lessons are available in English, Hindi, Gujarati and Telugu."
+    ],
+    [
+      "Is the Knowledge Library included?",
+      "Yes. Every Library article opens with a free preview. Enrolling opens the full articles that belong to this course for the same 6 months as the lessons; students of the Complete Path can read every article, and a few articles are open in full to everyone."
+    ],
+    [
+      "Will I receive a certificate?",
+      "Yes. When you finish the lessons you take a multiple-choice test, and when you pass it you receive a digital certificate."
+    ],
+    [
+      "Is there a discount for organisations?",
+      "Yes. Organisations receive 20% off for up to 20 employees, and 30% off for more than 20. <a class=\"lk\" href=\"/for-organisations/\">For Organisations</a>"
+    ],
+    [
+      "What should I study after this course?",
+      "Professional Astrologer, Level 2. It adds the astronomy behind the chart, the interpretation of the twelve houses, marriage matching and longevity."
+    ]
+  ],
+  "title": "Predictive Astrologer",
+  "numeral": "१",
+  "level_title": "Level 1, Foundations",
+  "subtitle": "Vedic Astrology Course for Beginners",
+  "summary": "The first of four courses in Vedic astrology, and the place to begin, with no prior knowledge needed. You will learn the language of Jyotisha, the nakshatras, signs, planets and houses, and you will not have to wait to use it: already in this first course you practise real predictive methods, from horary astrology (Prashna) to a quick technique that answers a question from the time it is asked.",
+  "video_count": "13 Video Lessons",
+  "price": "₹9,500",
+  "caption": "Janma Kundali, the birth chart",
+  "figure": "FIG. 1 · LEVEL 1 OF 4",
+  "level_label": "Level 1 of 4",
+  "heading_start": "The Knowledge of",
+  "heading_emphasis": "Time",
+  "heading_end": "and Human Destiny",
+  "audience_one": "For personal and family study",
+  "goal_one": "To read birth charts, understand the cycles of life and bring the principles of Jyotisha into everyday decisions.",
+  "audience_two": "For spiritual and philosophical study",
+  "goal_two": "To deepen your understanding of Sanatana Dharma, the law of karma, the nature of time and the meeting of destiny and human effort.",
+  "audience_three": "For aspiring professional astrologers",
+  "goal_three": "To gain the knowledge and analytical habits that predictive astrology demands, and the foundation for the three courses that follow.",
+  "sources": "Sources: Paniniya Shiksha 41; Brihat Parashara Hora Shastra 4.2–4; Varahamihira, Laghu Jataka 1.3; Yajnavalkya Smriti 1.349–351.",
+  "overview": "Every reading in Jyotisha, however advanced, is built from a few elements: the stars, the signs, the planets and the houses. Here you learn them in the order an astrologer uses them, and you start using them straight away. Before the course is over you will look at your own chart, and at the people you love, with new eyes, and you will already be answering real questions. Everything that follows, in the later courses and in any future practice, grows from this ground.",
+  "why_title": "Why a beginner starts here",
+  "why": "These elements are the alphabet in which every chart is written. The techniques taught in the later courses, such as Vimshottari Dasha, transits and the divisional charts, all read the same signs, planets and houses. Learn them well at the start, and each later course builds on firm ground.",
+  "outcome": "Prediction from the very first course. Horary astrology answers a question from the moment it is asked, and Magical Astrology, the technique of lesson 13, gives an answer from nothing more than the time on a clock. Birth numbers add another way of reading a person through the planets. For you, this is a first practical understanding of yourself and the people close to you; for a future astrologer, it is the first step towards consultation.",
+  "see_lessons": "See the 13 lessons",
+  "count": "13",
+  "lesson_intro": "Thirteen lessons: an introduction, then four themes that take you from the stars to your first predictions.",
+  "skills_intro": "What you will be able to do by the end of your first course: for yourself, for your family, and as the first step towards practice.",
+  "enrol_label": "Enrol in Predictive Astrologer",
+  "included": "13 recorded video lessons",
+  "languages": "Lessons in English, Hindi, Gujarati and Telugu",
+  "lesson_count": "13 lessons",
+  "contact_intro": "Write to us about Predictive Astrologer or about the path as a whole. We will help you decide where to begin."
+}
