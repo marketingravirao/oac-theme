@@ -1,121 +1,217 @@
 (() => {
+	const config = window.oacAuth;
+	document.querySelectorAll('.oac-study img,.c-mini img').forEach(image => {
+		if (image.complete && !image.naturalWidth) image.remove();
+		else image.addEventListener('error', () => image.remove(), {once:true});
+	});
 	const modal = document.querySelector('#oac-auth-modal');
-	const status = modal?.querySelector('.oac-auth-modal__status');
-	const sendForm = modal?.querySelector('[data-oac-auth-send]');
-	const verifyForm = modal?.querySelector('[data-oac-auth-verify]');
-	let email = '';
-
-	function setStatus(message, error = false) {
-		if (!status) return;
-		status.textContent = message;
-		status.className = 'oac-auth-modal__status' + (error ? ' is-error' : '');
+	const title = modal?.querySelector('#oac-auth-title');
+	const originalTitle = title?.textContent;
+	const send = modal?.querySelector('[data-oac-auth-send]');
+	const verify = modal?.querySelector('[data-oac-auth-verify]');
+	const resend = modal?.querySelector('[data-oac-resend]');
+	const status = modal?.querySelector('[role=status]');
+	const menu = document.querySelector('.oac-account-menu');
+	let email = '', until = 0, busy = false, timer;
+	const errorText = 'We could not connect. Please try again.';
+	function message(text, error = false) {
+		status.textContent = text;
+		status.classList.toggle('is-error', error);
 	}
-	function openModal() {
-		if (!modal) {
-			window.location.href = window.oacAuth.loginUrl;
-			return;
+	function countdown() {
+		const seconds = Math.ceil((until - Date.now()) / 1000);
+		resend.disabled = busy || seconds > 0;
+		resend.textContent = seconds > 0 ? 'Resend in ' + seconds + 's' : 'Resend code';
+		if (seconds <= 0) clearInterval(timer);
+	}
+	function setBusy(value) {
+		busy = value;
+		modal.setAttribute('aria-busy', String(value));
+		modal.querySelectorAll('.oac-auth-step button, input').forEach(el => el.disabled = value);
+		countdown();
+	}
+	function changeEmail() {
+		send.hidden = false;
+		verify.hidden = true;
+		verify.reset();
+		message('');
+		send.elements.email.focus();
+	}
+	document.addEventListener('click', event => {
+		if (menu && !menu.contains(event.target)) menu.open = false;
+		if (!event.target.closest('[data-oac-login-open], .header-login-btn a, .nav-login-item a')) return;
+		event.preventDefault();
+		if (config.authenticated) return location.assign(config.accountUrl);
+		if (!modal || modal.hidden) return location.assign(config.loginUrl);
+		if (modal.showModal && !modal.open) modal.showModal();
+		(send.hidden ? verify.elements.code : send.elements.email).focus();
+	});
+	document.addEventListener('keydown', event => {
+		if (menu?.open && event.key === 'Escape') {
+			menu.open = false;
+			menu.querySelector('summary').focus();
 		}
-		if (typeof modal.showModal === 'function') modal.showModal();
-		else modal.setAttribute('open', '');
-		sendForm?.querySelector('input')?.focus();
-	}
-	document.querySelectorAll('[data-oac-login-open], .header-login-btn a, .nav-login-item a').forEach((control) => {
-		control.addEventListener('click', (event) => {
-			event.preventDefault();
-			openModal();
-		});
 	});
 	async function request(op, fields = {}) {
-		const body = new URLSearchParams({ action: 'oac_account', op, ...fields });
-		const response = await fetch(window.oacAuth.ajaxUrl, {
-			method: 'POST',
-			mode: 'same-origin',
-			credentials: 'same-origin',
-			cache: 'no-store',
-			headers: {
-				'X-OAC-Auth': '1',
-				'X-OAC-Auth-Nonce': window.oacAuth.nonce,
-			},
-			body,
+		const response = await fetch(config.ajaxUrl, {
+			method: 'POST', mode: 'same-origin', credentials: 'same-origin', cache: 'no-store',
+			headers: { 'X-OAC-Auth': '1', 'X-OAC-Auth-Nonce': config.nonce },
+			body: new URLSearchParams({ action: 'oac_account', op, ...fields }),
 		});
-		let data = {};
-		try { data = await response.json(); } catch (_) {}
-		if (!response.ok) throw new Error(data.error || 'Sign-in could not be completed.');
+		const data = await response.json();
+		if (!response.ok || typeof data !== 'object' || !data) throw new Error(data?.error || 'Reload this page and try again.');
 		return data;
 	}
-	sendForm?.addEventListener('submit', async (event) => {
+	async function sendCode(event) {
 		event.preventDefault();
-		email = sendForm.elements.email.value.trim();
-		setStatus('Sending verification code…');
+		if (busy) return;
+		const address = send.elements.email.value.trim();
+		if (!send.hidden && address.toLowerCase() === email.toLowerCase() && until > Date.now()) {
+			title.textContent = 'Check your inbox';
+			send.hidden = true;
+			verify.hidden = false;
+			verify.elements.code.focus();
+			message('Use the code we just sent.');
+			return;
+		}
+		until = 0;
+		email = address;
+		setBusy(true);
+		message('Sending your code…');
 		try {
 			const data = await request('send', { email });
-			if (data.message === 'wait') throw new Error('Please wait before requesting another code.');
-			if (data.message === 'invalid') throw new Error('Enter a valid email address.');
-			if (data.message !== 'sent') throw new Error('The verification code could not be sent.');
-			sendForm.hidden = true;
-			verifyForm.hidden = false;
-			verifyForm.elements.code.focus();
-			setStatus('Check your email for a six-digit code.');
+			if (data.message === 'wait') throw Error('Please wait before requesting another code. You can still use your latest code.');
+			if (data.message !== 'sent') throw Error('We could not send a code. Check your email address or try again later.');
+			modal.querySelector('[data-oac-recipient]').textContent = email;
+			title.textContent = 'Check your inbox';
+			send.hidden = true;
+			verify.hidden = false;
+			verify.reset();
+			until = Date.now() + 60000;
+			clearInterval(timer);
+			timer = setInterval(countdown, 1000);
+			message('If the email is missing, check your spam folder.');
 		} catch (error) {
-			setStatus(error.message, true);
+			message(error instanceof TypeError ? errorText : error.message, true);
+		} finally {
+			setBusy(false);
+			if (!verify.hidden) verify.elements.code.focus();
 		}
-	});
-	verifyForm?.addEventListener('submit', async (event) => {
-		event.preventDefault();
-		setStatus('Verifying…');
-		try {
-			await request('verify', { email, code: verifyForm.elements.code.value.trim() });
-			const pendingPost = sessionStorage.getItem('oac_pending_course_post');
-			sessionStorage.removeItem('oac_pending_course_post');
-			if (pendingPost) {
-				window.location.assign(window.oacAuth.cartUrl + '?oac_post=' + encodeURIComponent(pendingPost));
-			} else {
-				window.location.reload();
-			}
-		} catch (error) {
-			setStatus(error.message, true);
-		}
-	});
-	document.querySelectorAll('[data-oac-logout]').forEach((control) => {
-		control.addEventListener('click', async () => {
-			try {
-				await request('logout');
-				window.location.assign(window.oacAuth.loginUrl);
-			} catch (error) {
-				setStatus(error.message, true);
-			}
-		});
-	});
-	document.querySelectorAll('[data-oac-course-post]').forEach((control) => {
-		control.addEventListener('click', (event) => {
-			if (window.oacAuth.authenticated) return;
-			event.preventDefault();
-			sessionStorage.setItem('oac_pending_course_post', control.dataset.oacCoursePost);
-			openModal();
-		});
-	});
-	if (window.oacAuth.authenticated) {
-		fetch(window.oacAuth.ajaxUrl, {
-			method: 'POST',
-			mode: 'same-origin',
-			credentials: 'same-origin',
-			cache: 'no-store',
-			headers: { 'X-OAC-Auth': '1', 'X-OAC-Auth-Nonce': window.oacAuth.nonce },
-			body: new URLSearchParams({ action: 'oac_account', op: 'state' }),
-		}).catch(() => null);
-		fetch(window.oacAuth.ajaxUrl, {
-			method: 'POST',
-			mode: 'same-origin',
-			credentials: 'same-origin',
-			cache: 'no-store',
-			headers: { 'X-OAC-Cart': '1' },
-			body: new URLSearchParams({ action: 'oac_cart', op: 'read' }),
-		}).then((response) => response.json()).then((data) => {
-			const count = data.items ? Object.keys(data.items).length : 0;
-			document.querySelectorAll('[data-oac-cart-count]').forEach((element) => {
-				element.textContent = String(count);
-				element.hidden = count === 0;
-			});
-		}).catch(() => {});
 	}
+	send?.addEventListener('submit', sendCode);
+	resend?.addEventListener('click', sendCode);
+	modal?.querySelector('[data-oac-change]').addEventListener('click', () => {
+		title.textContent = originalTitle;
+		changeEmail();
+	});
+	verify?.addEventListener('submit', async event => {
+		event.preventDefault();
+		if (busy) return;
+		setBusy(true);
+		message('Verifying your email…');
+		try {
+			const data = await request('verify', {email, code: verify.elements.code.value.trim()});
+			if (!data.authenticated) throw Error('Sign-in could not be confirmed. Please try again.');
+			if (location.pathname === new URL(config.loginUrl, location.href).pathname) location.replace(config.accountUrl);
+			else location.reload();
+		} catch (error) {
+			setBusy(false);
+			message(error instanceof TypeError ? errorText : error.message, true);
+			verify.elements.code.select();
+		}
+	});
+	document.querySelectorAll('[data-oac-logout]').forEach(control => control.addEventListener('click', async () => {
+		control.disabled = true;
+		try {
+			await request('logout');
+			location.replace(config.loginUrl);
+		} catch {
+			control.disabled = false;
+			control.textContent = 'Retry sign out';
+		}
+	}));
+	const profile = document.querySelector('[data-oac-profile]');
+	profile?.addEventListener('submit', async event => {
+		event.preventDefault();
+		const note = profile.querySelector('[role=status]');
+		const submit = profile.querySelector('button');
+		submit.disabled = true;
+		note.textContent = 'Saving…';
+		try {
+			const data = await request('profile', { name: profile.elements.namedItem('name').value });
+			document.querySelectorAll('[data-customer-name]').forEach(el => el.textContent = data.name);
+			note.textContent = 'Your name has been saved.';
+		} catch (error) {
+			note.textContent = error instanceof TypeError ? errorText : error.message;
+		} finally { submit.disabled = false; }
+	});
+	window.addEventListener('pageshow', event => { if (event.persisted) location.reload(); });
+	if (document.querySelector('.oac-cart')) return;
+
+	async function cart(op, key, snapshot) {
+		const headers = { 'X-OAC-Cart': '1' };
+		const body = new URLSearchParams({action:'oac_cart', op});
+		if (snapshot) {
+			headers['X-OAC-CSRF'] = snapshot.csrf;
+			body.set('revision', snapshot.revision);
+			body.set('key', key);
+		}
+		const response = await fetch(config.ajaxUrl, { method:'POST', mode:'same-origin', cache:'no-store', headers, body });
+		const data = await response.json();
+		if (!response.ok || !data.items || !data.courses) throw Error(errorText);
+		return data;
+	}
+	function updateCart(data) {
+		const keys = Object.keys(data.items);
+		document.querySelectorAll('[data-oac-cart-count]').forEach(el => {
+			el.textContent = keys.length;
+			el.hidden = !keys.length;
+		});
+		for (const key of keys) {
+			const id = data.courses[key]?.post;
+			if (!id) continue;
+			document.querySelectorAll('[data-course-cart="' + Number(id) + '"]').forEach(link => {
+				link.href = config.cartUrl;
+				link.textContent = 'View Cart';
+				link.dataset.selected = 'yes';
+			});
+		}
+	}
+	const initial = cart('summary').then(updateCart).catch(() => {});
+	let adding = false, dismiss;
+	const preview = document.querySelector('#oac-cart-preview');
+	preview?.querySelector('[data-cart-dismiss]')?.addEventListener('click', () => { preview.hidden = true; });
+	document.querySelectorAll('[data-course-cart]').forEach(link => link.addEventListener('click', async event => {
+		if (link.dataset.selected || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+		event.preventDefault();
+		if (adding) return;
+		adding = true;
+		link.setAttribute('aria-busy','true');
+		link.textContent = 'Adding…';
+		try {
+			await initial;
+			const state = await cart('read');
+			const key = Object.keys(state.courses).find(k => state.courses[k].post === Number(link.dataset.courseCart));
+			if (!key) throw Error();
+			const data = Object.hasOwn(state.items, key) ? state : await cart('add', key, state);
+			updateCart(data);
+			if (!preview) return;
+			preview.hidden = false;
+			preview.querySelector('[data-added]').textContent = data.courses[key].name + ' added';
+			clearTimeout(dismiss);
+			dismiss = setTimeout(() => {
+				if (!preview.matches(':focus-within, :hover')) preview.hidden = true;
+				else {
+					const hide = () => { if (!preview.matches(':focus-within, :hover')) preview.hidden = true; };
+					preview.addEventListener('mouseleave', hide, {once:true});
+					preview.addEventListener('focusout', () => requestAnimationFrame(hide), {once:true});
+				}
+			}, 5500);
+		} catch {
+			location.assign(link.href);
+		} finally {
+			adding = false;
+			link.removeAttribute('aria-busy');
+		}
+	}));
 })();

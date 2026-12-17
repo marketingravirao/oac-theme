@@ -19,7 +19,7 @@
 					<div class="fm-f"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
 					<div class="fm-f"><label for="f-wa">WhatsApp <small>optional</small></label><input id="f-wa" name="whatsapp" type="tel" autocomplete="tel"></div>
 					<div class="fm-f"><label for="f-country">Country <small>optional</small></label><input id="f-country" name="country" autocomplete="country-name"></div>
-					<div class="fm-f full"><label for="f-course">Course</label><select id="f-course" name="course"><option value="">Not sure yet</option><option>Level 1: Predictive Astrologer</option><option>Level 2: Professional Astrologer</option><option>Level 3: Master of Astrology</option><option>Level 4: Guru of Astrology</option><option>Complete Path</option></select></div>
+					<div class="fm-f full"><label for="f-course">Course</label><select id="f-course" name="course"><option value="">Not sure yet</option><?php foreach ( oac_home_course_posts() as $course ) : ?><option><?php echo esc_html( get_the_title( $course ) ); ?></option><?php endforeach; ?></select></div>
 					<div class="fm-f full"><label for="f-q">Your question <small>optional</small></label><textarea id="f-q" name="question" rows="4"></textarea></div>
 				</div>
 				<label class="fm-ok"><input type="checkbox" name="consent" required><span>I agree to the <a href="<?php echo esc_url( home_url( '/privacy-policy/' ) ); ?>">Privacy Policy</a>.</span></label>

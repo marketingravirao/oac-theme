@@ -1,59 +1,118 @@
 <?php
+use OAC\Commerce\Account;
+use OAC\Commerce\Catalogue;
+use OAC\Commerce\Config;
+use OAC\Commerce\GHL_API;
+
+defined( 'ABSPATH' ) || exit;
+$view = get_query_var( 'oac_account_view', 'account' );
+if ( ! is_string( $view ) ) $view = 'account';
+$ready = class_exists( Account::class ) && Config::staging();
+$user = wp_get_current_user();
+$signed = is_user_logged_in();
+$links = array(
+	'courses' => array( 'My courses', 'book-open' ),
+	'orders' => array( 'Orders', 'receipt' ), 'profile' => array( 'Profile', 'user' ),
+);
+if ( $signed && 'login' === $view ) {
+	wp_safe_redirect( home_url( '/my-account/' ) );
+	exit;
+}
+nocache_headers();
 get_header();
-$view = get_query_var( 'oac_account_view', 'login' );
 ?>
 <main class="oac-account-page">
-	<section class="section">
-		<div class="site-width">
-			<?php if ( 'login' === $view ) : ?>
-				<div class="oac-account-page__panel">
-					<p class="eyebrow eyebrow--coral"><?php esc_html_e( 'OAC account', 'oac-theme' ); ?></p>
-					<h1><?php esc_html_e( 'Welcome to Online Astrology Classes', 'oac-theme' ); ?></h1>
-					<p><?php esc_html_e( 'Sign in with your email for secure, passwordless access. Authentication protects course ownership and helps prevent duplicate purchases.', 'oac-theme' ); ?></p>
-					<?php oac_account_auth_markup(); ?>
-					<button class="button button--coral" type="button" data-oac-login-open><?php esc_html_e( 'Sign in with email', 'oac-theme' ); ?></button>
-				</div>
-			<?php elseif ( is_user_logged_in() ) : ?>
-				<div class="oac-account-page__panel">
-					<p class="eyebrow eyebrow--coral"><?php esc_html_e( 'My Account', 'oac-theme' ); ?></p>
-					<?php
-					$user = wp_get_current_user();
-					$name = trim( (string) get_user_meta( $user->ID, 'first_name', true ) );
-					if ( '' === $name ) {
-						$name = trim( (string) $user->display_name );
-					}
-					$welcome = 'new' === get_user_meta( $user->ID, 'oac_welcome_status', true ) ? __( 'Welcome', 'oac-theme' ) : __( 'Welcome back', 'oac-theme' );
-					?>
-					<h1><?php echo esc_html( $name ? sprintf( '%s, %s.', $welcome, $name ) : $welcome . '.' ); ?></h1>
-					<p><?php echo esc_html( sanitize_email( $user->user_email ) ); ?></p>
-					<nav class="oac-account-page__nav" aria-label="<?php esc_attr_e( 'Account', 'oac-theme' ); ?>">
-						<a href="<?php echo esc_url( home_url( '/my-account/' ) ); ?>"><?php esc_html_e( 'My Account', 'oac-theme' ); ?></a>
-						<a href="https://mycourses.onlineastrologyclasses.com" rel="noopener noreferrer"><?php esc_html_e( 'My Courses', 'oac-theme' ); ?></a>
-						<a href="<?php echo esc_url( home_url( '/my-orders/' ) ); ?>"><?php esc_html_e( 'My Orders', 'oac-theme' ); ?></a>
-						<a href="<?php echo esc_url( home_url( '/my-profile/' ) ); ?>"><?php esc_html_e( 'My Profile', 'oac-theme' ); ?></a>
-					</nav>
-					<?php if ( 'profile' === $view ) : ?>
-						<h2><?php esc_html_e( 'My Profile', 'oac-theme' ); ?></h2>
-						<p><?php esc_html_e( 'Email', 'oac-theme' ); ?>: <?php echo esc_html( sanitize_email( $user->user_email ) ); ?></p>
-					<?php elseif ( 'orders' === $view ) : ?>
-						<h2><?php esc_html_e( 'My Orders', 'oac-theme' ); ?></h2>
-						<p><?php esc_html_e( 'Order history is managed in GoHighLevel. Contact support if a recent payment is missing.', 'oac-theme' ); ?></p>
-					<?php elseif ( 'courses' === $view ) : ?>
-						<h2><?php esc_html_e( 'My Courses', 'oac-theme' ); ?></h2>
-						<a class="button button--coral" href="https://mycourses.onlineastrologyclasses.com" rel="noopener noreferrer"><?php esc_html_e( 'Continue Learning', 'oac-theme' ); ?></a>
-					<?php endif; ?>
-				</div>
-			<?php else : ?>
-				<div class="oac-account-page__panel">
-					<h1><?php esc_html_e( 'Sign in required', 'oac-theme' ); ?></h1>
-					<?php oac_account_auth_markup(); ?>
-					<button class="button button--coral" type="button" data-oac-login-open><?php esc_html_e( 'Sign in', 'oac-theme' ); ?></button>
-				</div>
-			<?php endif; ?>
-			<?php if ( 'cart' === $view ) : ?>
-				<?php echo do_shortcode( '[oac_cart]' ); ?>
-			<?php endif; ?>
+<div class="site-width">
+	<?php if ( ! $ready ) : ?>
+		<section class="oac-box"><h1>Customer services are unavailable</h1><a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Contact support</a></section>
+	<?php elseif ( 'cart' === $view ) : ?>
+		<div class="oac-cart-title">
+			<div><a class="oac-back" href="<?php echo esc_url( home_url( '/our-courses/' ) ); ?>">← Continue browsing</a><h1>Your cart</h1></div>
 		</div>
-	</section>
+		<?php if ( ! $signed ) oac_account_auth_markup( 'cart' ); ?>
+		<?php echo do_shortcode( '[oac_cart]' ); ?>
+	<?php elseif ( ! $signed ) : ?>
+		<div class="oac-box oac-login">
+			<?php oac_account_auth_markup( 'login' ); ?>
+		</div>
+	<?php elseif ( ! Account::customer( $user ) ) : ?>
+		<section class="oac-box"><h1>Student account required</h1><p>Use a separate student email to access purchases and learning history.</p><button class="oac-plain" data-oac-logout>Sign out</button></section>
+	<?php else :
+		$refresh = 'courses' === $view;
+		$view = isset( $links[ $view ] ) ? $view : 'courses';
+		$name = $user->first_name ?: $user->display_name;
+		?>
+		<div class="oac-dashboard">
+			<aside>
+				<div class="oac-identity"><span class="oac-compass" aria-hidden="true">✧</span><strong data-customer-name><?php echo esc_html( $name ); ?></strong><small><?php echo esc_html( $user->user_email ); ?></small></div>
+				<nav aria-label="Student account">
+					<?php foreach ( $links as $key => $entry ) : ?>
+						<a href="<?php echo esc_url( home_url( '/my-' . $key . '/' ) ); ?>" <?php if ( $view === $key ) echo 'aria-current="page"'; ?>><i aria-hidden="true" class="fa-solid fa-<?php echo esc_attr( $entry[1] ); ?>"></i><?php echo esc_html( $entry[0] ); ?></a>
+					<?php endforeach; ?>
+					<button data-oac-logout><i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>Sign out</button>
+				</nav>
+			</aside>
+			<section class="oac-main">
+				<p class="eyebrow">My account</p>
+				<h1><?php echo esc_html( $links[ $view ][0] ); ?></h1>
+				<?php if ( 'courses' === $view ) :
+					$catalogue = Catalogue::storefront();
+					$states = Account::course_states( array_keys( $catalogue ), $refresh );
+					$owned = array_intersect_key( $catalogue, array_filter( $states, static fn( $state ) => 'owned' === $state ) );
+					?>
+					<?php if ( $owned ) : ?>
+						<div class="oac-learning">
+							<div><h2>Continue learning</h2><p>Find your lessons and progress in the classroom.</p></div>
+							<a class="button" href="https://mycourses.onlineastrologyclasses.com/">Open classroom ↗</a>
+						</div>
+					<?php endif; ?>
+					<?php foreach ( $owned as $course ) : ?>
+						<div class="oac-box oac-study">
+							<div><small>Enrolled</small><h3><?php echo esc_html( $course['name'] ); ?></h3></div>
+							<a href="<?php echo esc_url( get_permalink( $course['post'] ) ); ?>">Course details →</a>
+						</div>
+					<?php endforeach; ?>
+					<?php if ( ! $owned || in_array( 'review', $states, true ) ) : ?>
+						<div class="oac-box">
+							<p><?php echo in_array( 'review', $states, true ) || ! $catalogue ? 'Some enrolments couldn’t be verified. Check your classroom before ordering again.' : 'Your courses will appear here after enrolment.'; ?></p>
+							<div class="oac-code-actions"><a href="<?php echo esc_url( home_url( '/our-courses/' ) ); ?>">Browse courses →</a><?php if ( ! $owned ) : ?><a href="https://mycourses.onlineastrologyclasses.com/">Open classroom ↗</a><?php endif; ?></div>
+						</div>
+					<?php endif; ?>
+
+				<?php elseif ( 'orders' === $view ) :
+					$page = isset( $_GET['orders_page'] ) && is_string( $_GET['orders_page'] ) ? max( 1, absint( $_GET['orders_page'] ) ) : 1;
+					$history = GHL_API::orders( $user->user_email, $page );
+					?>
+					<div class="oac-box">
+						<?php if ( null === $history ) : ?>
+							<p>We couldn’t load your orders. If you’ve just paid, check your confirmation email before trying again.</p>
+							<a href="<?php echo esc_url( home_url( '/my-orders/' ) ); ?>">Try again</a>
+						<?php elseif ( ! $history['rows'] ) : ?>
+							<p>No orders found on this page for your email.</p>
+							<a href="<?php echo esc_url( home_url( '/our-courses/' ) ); ?>">Browse courses →</a>
+						<?php else : ?>
+							<?php foreach ( $history['rows'] as $order ) : ?>
+								<article class="oac-order"><div><small><?php echo esc_html( $order['date'] ); ?></small><h3>Order #<?php echo esc_html( $order['reference'] ); ?></h3></div><span><?php echo esc_html( $order['status'] ); ?></span><strong><?php echo esc_html( $order['total'] ); ?></strong></article>
+							<?php endforeach; ?>
+						<?php endif; ?>
+						<nav class="oac-shortcuts" aria-label="Order pages">
+							<?php if ( $page > 1 ) : ?><a href="<?php echo esc_url( add_query_arg( 'orders_page', $page - 1 ) ); ?>">← Previous</a><?php endif; ?>
+							<?php if ( ! empty( $history['more'] ) ) : ?><a href="<?php echo esc_url( add_query_arg( 'orders_page', $page + 1 ) ); ?>">Next →</a><?php endif; ?>
+						</nav>
+					</div>
+				<?php else : ?>
+					<form class="oac-box oac-auth-step" method="post" data-oac-profile>
+						<label>Display name<input name="name" type="text" required maxlength="60" autocomplete="name" value="<?php echo esc_attr( $name ); ?>"></label>
+						<label>Sign-in email<input type="email" readonly value="<?php echo esc_attr( $user->user_email ); ?>"></label>
+						<p>Contact support to change the email linked to your courses.</p>
+						<button class="button button--coral" type="submit">Save changes</button>
+						<p role="status"></p>
+					</form>
+				<?php endif; ?>
+				<p class="oac-help">Need help? <a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Contact support</a></p>
+			</section>
+		</div>
+	<?php endif; ?>
+</div>
 </main>
 <?php get_footer(); ?>

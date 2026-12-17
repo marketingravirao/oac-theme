@@ -36,6 +36,7 @@ function oac_enqueue_assets() {
 			'nonce' => wp_create_nonce( 'oac_account' ),
 			'origin' => home_url(),
 			'loginUrl' => home_url( '/login/' ),
+			'accountUrl' => home_url( '/my-account/' ),
 			'cartUrl' => home_url( '/cart/' ),
 			'authenticated' => is_user_logged_in(),
 		) );

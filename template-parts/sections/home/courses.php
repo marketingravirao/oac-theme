@@ -1,55 +1,46 @@
 <?php
-$levels = array(
-	array( 'number' => '१', 'level' => 'Level 1, Foundations', 'title' => 'Predictive Astrologer', 'copy' => 'The 27 nakshatras, the signs, planets, ascendants and houses, with horary astrology and birth numbers.', 'price' => '₹9,500', 'lessons' => '13 lessons', 'style' => 'c-s1' ),
-	array( 'number' => '२', 'level' => 'Level 2, Practice', 'title' => 'Professional Astrologer', 'copy' => 'Read the twelve houses in depth, match charts for marriage and judge life patterns in Kundli reading.', 'price' => '₹12,500', 'lessons' => '13 lessons', 'style' => 'c-s2' ),
-	array( 'number' => '३', 'level' => 'Level 3, Application', 'title' => 'Master of Astrology', 'copy' => 'Cast horoscopes, calculate planetary positions and study Panchanga, Muhurta and Vimshottari Dasha.', 'price' => '₹15,000', 'lessons' => '13 lessons', 'style' => 'c-s3' ),
-	array( 'number' => '४', 'level' => 'Level 4, Mastery', 'title' => 'Guru of Astrology', 'copy' => 'Refine readings through transits, divisional charts, Ashtakavarga and the Jaimini system.', 'price' => '₹25,000', 'lessons' => '13 lessons', 'style' => 'c-s4' ),
-);
+$courses = $args['courses'] ?? oac_home_course_posts();
 ?>
 <section class="c-sec c-light" id="path">
 	<div class="wrap">
 		<div class="c-gate">
-				<div class="c-center">
-					<span class="deva" lang="sa">मार्ग</span>
-					<h2><?php esc_html_e( 'Your Educational Path', 'oac-theme' ); ?></h2>
-					<p class="c-intro"><?php esc_html_e( 'Four levels, one path. Each course gives you 6 months of access to its lessons.', 'oac-theme' ); ?></p>
-				</div>
-				<div class="c-folios">
-					<?php foreach ( $levels as $course ) : ?>
-						<article class="c-folio <?php echo esc_attr( $course['style'] ); ?>">
-							<div class="c-mini" aria-hidden="true">
-								<div class="c-mini-chart">
-									<svg viewBox="0 0 400 300" role="img" aria-label="<?php echo esc_attr( $course['title'] ); ?>">
-										<rect x="124" y="50" width="152" height="152" fill="rgba(10,15,44,.55)" stroke="#d7b46c"/>
-										<path d="M124 50h152v152H124zm0 0l152 152M276 50L124 202M200 50l76 76-76 76-76-76z" fill="none" stroke="#d7b46c"/>
-										<path d="M200 50l38 38-38 38-38-38z" fill="#d2563e" opacity=".85"/>
-										<g fill="#e9cf95" font-family="Georgia" text-anchor="middle" font-size="16">
-											<text x="200" y="118">Su Me</text><text x="162" y="130">Mo</text><text x="200" y="173">Sa</text><text x="238" y="130">Ju</text>
-										</g>
-									</svg>
-								</div>
-							</div>
-							<div class="c-num"><span class="deva" lang="sa"><?php echo esc_html( $course['number'] ); ?></span><em><?php echo esc_html( $course['level'] ); ?></em></div>
-							<h3><?php echo esc_html( $course['title'] ); ?></h3>
-							<p><?php echo esc_html( $course['copy'] ); ?></p>
-							<div class="c-pr"><b><?php echo esc_html( $course['price'] ); ?></b><span><?php echo esc_html( $course['lessons'] ); ?></span></div>
-							<?php $course_post = get_page_by_title( $course['title'], OBJECT, 'course' ); ?>
-							<div class="c-act">
-								<?php if ( $course_post && function_exists( 'oac_course_action' ) ) : ?>
-									<?php echo oac_course_action( $course_post->ID, is_user_logged_in() ? __( 'Add to Cart', 'oac-theme' ) : __( 'Sign in to Add', 'oac-theme' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-								<?php else : ?>
-									<a class="btn" href="<?php echo esc_url( home_url( '/our-courses/' ) ); ?>"><?php esc_html_e( 'Enrol', 'oac-theme' ); ?></a>
-								<?php endif; ?>
-								<a class="lk" href="<?php echo esc_url( $course_post ? get_permalink( $course_post ) : home_url( '/our-courses/' ) ); ?>"><?php esc_html_e( 'Course details', 'oac-theme' ); ?></a>
-							</div>
-						</article>
-					<?php endforeach; ?>
-				</div>
-				<div class="c-thr">
-					<div><h3>Complete Path</h3><p class="mut">All four levels, 15% off</p><b class="big">₹52,700</b></div>
-					<p class="mut">Study the full 52-lesson programme from foundations through advanced practice.</p>
-					<div><a class="btn" href="<?php echo esc_url( home_url( '/our-courses/' ) ); ?>">Enrol in Complete Path</a></div>
-				</div>
+			<div class="c-center">
+				<span class="deva" lang="sa">मार्ग</span>
+				<h2><?php esc_html_e( 'Your Educational Path', 'oac-theme' ); ?></h2>
+				<p class="c-intro"><?php echo esc_html( $courses ? __( 'Explore the courses and choose where to begin.', 'oac-theme' ) : __( 'New courses are being prepared. Please check back soon.', 'oac-theme' ) ); ?></p>
+			</div>
+			<div class="c-folios">
+				<?php foreach ( $courses as $index => $course ) :
+					$id = $course->ID;
+					$data = oac_course_data( $id );
+					$cover = oac_course_cover_url( $id );
+					$level = oac_course_field( 'course_badge', $id ) ?: oac_course_field( 'course_level', $id );
+					$summary = oac_course_field( 'course_tagline', $id ) ?: ( $data['description'] ?? '' );
+					$lessons = oac_course_field( 'course_lesson_count', $id );
+					$number = strtr( (string) ( $index + 1 ), array( '०','१','२','३','४','५','६','७','८','९' ) );
+					?>
+					<article class="c-folio c-s<?php echo ( $index % 4 ) + 1; ?>">
+						<div class="slot c-mini" aria-hidden="true">
+							<?php if ( $cover ) : ?>
+								<img class="c-sky" style="object-fit:cover" loading="lazy" alt="" src="<?php echo esc_url( $cover ); ?>">
+							<?php else : ?>
+								<svg class="c-sky" viewBox="0 0 400 300"><path d="M100 50h200v200H100zm0 0l200 200M300 50L100 250M200 50l100 100-100 100-100-100z" fill="none" stroke="#d7b46c"/></svg>
+							<?php endif; ?>
+						</div>
+						<div class="c-num"><span class="deva" lang="sa"><?php echo esc_html( $number ); ?></span><em><?php echo esc_html( ucfirst( str_replace( '-', ' ', (string) $level ) ) ); ?></em></div>
+						<h3><?php echo esc_html( get_the_title( $id ) ); ?></h3>
+						<p><?php echo esc_html( wp_trim_words( $summary ?: get_the_excerpt( $id ), 32 ) ); ?></p>
+						<div class="c-pr"><?php echo oac_course_cost( $id ); ?><span><?php echo esc_html( $lessons ); ?></span></div>
+						<div class="c-act">
+							<?php echo oac_course_action( $id ); ?>
+							<a class="lk" href="<?php echo esc_url( get_permalink( $id ) ); ?>"><?php esc_html_e( 'Course details', 'oac-theme' ); ?></a>
+						</div>
+					</article>
+				<?php endforeach; ?>
+			</div>
+			<?php if ( $courses ) : ?>
+				<p class="c-center"><a class="lk" href="<?php echo esc_url( get_post_type_archive_link( 'course' ) ); ?>"><?php esc_html_e( 'View all courses', 'oac-theme' ); ?></a></p>
+			<?php endif; ?>
 		</div>
 	</div>
 </section>

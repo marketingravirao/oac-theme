@@ -129,28 +129,119 @@
 .oac-auth-modal__status.is-error {
 	color: var(--color-red, #b83f2a);
 }
-.oac-account-page__panel {
-	max-width: 48rem;
-	margin-inline: auto;
-	padding: clamp(1.25rem, 5vw, 2.5rem);
-	border: 1px solid var(--color-line, #dfe6f2);
-	background: #fff;
-	box-shadow: 0 1.5rem 4rem rgb(17 24 51 / 8%);
+
+.oac-header-actions [hidden], .oac-auth-modal [hidden] { display:none!important }
+.oac-auth-modal { margin:auto; max-height:90dvh; overflow:auto; text-align:left; font:400 1rem/1.55 var(--font-body,sans-serif); }
+.oac-auth-modal p, .oac-auth-modal h2 { margin:0; overflow-wrap:anywhere }
+.oac-auth-modal h2 { font:400 2.5rem/1.1 'Instrument Serif',serif }
+.oac-auth-modal .button, .oac-account-page .button { display:inline-flex; align-items:center; justify-content:center; padding:.9rem 1.5rem; border:0; border-radius:2rem; background:#ae3727; color:white; font:600 1rem/1.35 'Hanken Grotesk',sans-serif; cursor:pointer; text-decoration:none }
+.oac-auth-modal .button:hover, .oac-account-page .button:hover { background:#162044; color:#fff }
+.oac-auth-modal :disabled { opacity:.6; cursor:wait }
+.oac-auth-step input { box-sizing:border-box; background:white; color:#141c3d; font:inherit; min-width:0; }
+.oac-auth-step input[readonly] { background:#f6f4f0 }
+.oac-auth-step input[name=code] { font-size:1.5rem; letter-spacing:.25em; text-align:center }
+.oac-code-actions,.oac-shortcuts { display:flex; flex-wrap:wrap; gap:.85rem; justify-content:space-between; align-items:center }
+.oac-plain, .oac-code-actions button { border:none; padding:.5rem 0; background:transparent; font:inherit; color:#883323; text-decoration:underline; text-underline-offset:.25rem; cursor:pointer }
+.oac-account-menu summary { gap:.6rem }
+.oac-account-menu summary [data-customer-name] { max-width:9rem; white-space:nowrap; text-overflow:ellipsis; overflow:hidden }
+.oac-account-menu nav { border-radius:1rem; color:#111833 }
+.oac-account-menu nav :is(a,button):hover { background:#f7f2e9; border-radius:.5rem }
+.oac-account-page { background:#faf7f1; color:#111833; padding:clamp(2.25rem,6vw,6rem) 0; min-height:65vh; font:400 1.05rem/1.55 'Hanken Grotesk',sans-serif }
+.oac-account-page * { box-sizing:border-box; min-width:0 }
+.oac-account-page :is(h1,h2,h3,p) { margin:0; overflow-wrap:anywhere }
+.oac-account-page h1 { font:400 clamp(2.8rem,5vw,4.6rem)/1.06 'Instrument Serif',serif; letter-spacing:-.025em; margin-top:.45rem }
+.oac-account-page h2 { font:400 clamp(1.8rem,3vw,2.4rem)/1.1 'Instrument Serif',serif }
+.oac-account-page h3 { font:600 1.16rem/1.4 'Hanken Grotesk',sans-serif }
+.oac-account-page a:not(.button) { color:#893421; text-decoration:underline; text-underline-offset:.23em; font-weight:600 }
+.oac-account-page .eyebrow,.oac-auth-modal .eyebrow { text-transform:uppercase; font:700 .75rem/1.4 'Hanken Grotesk',sans-serif; letter-spacing:.14em; color:#8d422d }
+.oac-box,.oac-dashboard aside,.oac-shortcuts>a { border:1px solid #e1d8c8; background:#fff; border-radius:1rem; padding:clamp(1.1rem,2.5vw,2rem) }
+.oac-box { display:grid; gap:1rem; overflow-wrap:anywhere }
+.oac-login { max-width:36rem; margin:auto; padding:clamp(1.5rem,4vw,3.4rem); text-align:center; gap:1.6rem }
+.oac-dashboard { display:grid; grid-template-columns:minmax(13rem,17rem) minmax(0,1fr); gap:clamp(2rem,5vw,5rem); align-items:start }
+.oac-dashboard aside { padding:.8rem }
+.oac-identity { display:grid; padding:1rem .65rem 1.6rem; border-bottom:1px solid #e6dfd4; overflow-wrap:anywhere }
+.oac-identity>span { display:grid; place-items:center; width:3rem; height:3rem; border-radius:50%; color:#e9c683; background:#111833; margin-bottom:.7rem }
+.oac-identity small, .oac-help { color:#545972 }
+.oac-dashboard aside nav { display:grid; gap:.35rem; padding-top:1rem }
+.oac-dashboard aside nav :is(a,button) { display:flex; gap:.75rem; align-items:center; font:500 1rem/1.4 'Hanken Grotesk',sans-serif; background:none; border:none; padding:.85rem; border-radius:.6rem; cursor:pointer; color:#141c3d; text-decoration:none }
+.oac-dashboard aside nav i { width:1.25rem; text-align:center }
+.oac-dashboard aside nav :is([aria-current],a:hover,button:hover) { background:#f4ede1; color:#823a25 }
+.oac-main { display:grid; gap:1.35rem }
+.oac-main>.eyebrow { margin-bottom:-1.15rem }
+.oac-learning,.oac-study,.oac-order,.oac-cart-title { display:flex; align-items:center; gap:1.25rem; flex-wrap:wrap; justify-content:space-between }
+.oac-learning { border-radius:1rem; padding:clamp(1.4rem,3vw,2.6rem); background:radial-gradient(circle at 92% 105%,#33416c,transparent 55%),#111833; color:white; margin:.5rem 0 1rem }
+.oac-learning>div { flex:1 1 16rem }
+.oac-learning h2 { color:white; margin:.65rem 0 }
+.oac-learning .button { color:#111833; background:#efcf93 }
+.oac-learning .button:hover { color:#111833; background:#fff }
+.oac-study div { flex:auto }
+.oac-study small,.oac-order span { font-size:.9rem; color:#235c48 }
+.oac-order + .oac-order { border-top:1px solid #e6dfd4; padding-top:1rem }
+.oac-shortcuts>a { flex:1 1 12rem }
+.oac-shortcuts:empty,.oac-box p:empty { display:none }
+.oac-help { font-size:.95rem }
+.oac-account-page :focus-visible,.oac-auth-modal :focus-visible { outline:3px solid #a34629; outline-offset:3px }
+@media(max-width:850px) {
+ .oac-dashboard { grid-template-columns:100%; gap:2rem }
+ .oac-dashboard aside nav { display:flex; flex-wrap:wrap; padding:0 }
+ .oac-dashboard aside nav :is(a,button) { padding:.65rem; font-size:.9rem }
+ .oac-dashboard aside nav i,.oac-identity,.oac-account-menu summary [data-customer-name] { display:none }
+ .oac-header-actions { width:auto; margin:0; gap:.45rem }
+ .oac-account-menu summary { padding:.8rem }
+ .oac-account-menu nav { position:absolute; right:0; width:min(15rem,85vw) }
+ .oac-header-login { padding-inline:.8rem; white-space:nowrap }
 }
-.oac-account-page__nav {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.75rem;
-	margin-block: 1.5rem;
+
+@media(max-width:680px) {
+ .site-header__inner:has(.oac-header-actions) { display:flex; gap:.5rem; justify-content:space-between }
+ .site-header__inner:has(.oac-header-actions) .brand { width:min(34vw,9.4rem); margin-right:auto }
+ .site-header__inner:has(.oac-header-actions) .brand img { width:100%; height:auto }
+ .site-header__inner .menu-toggle { order:5; flex-shrink:0 }
+ .oac-header-actions { flex-shrink:0 }
+ .oac-header-actions .oac-header-login { font-size:.88rem; padding-inline:.65rem }
 }
-@media (max-width: 680px) {
-	.oac-header-actions {
-		width: 100%;
-		justify-content: flex-end;
-		margin: 0.75rem 0 0;
-	}
-	.oac-account-menu nav {
-		position: static;
-		width: 100%;
-	}
+
+.oac-learning p:not(.eyebrow) { color:#eeeef8 }
+.oac-account-page .oac-dashboard aside nav a { color:#162044; text-decoration:none }
+.oac-account-page .oac-dashboard aside nav a:is([aria-current],:hover) { color:#823a25 }
+.oac-auth-modal .oac-auth-modal__content { color:#111833 }
+
+.site-header .main-nav .nav-login-item { display:none }
+
+.oac-inline-auth[hidden], .oac-inline-auth [hidden], .oac-cart-note[hidden] { display:none!important }
+.oac-inline-auth .oac-auth-modal__content { padding:0; gap:1rem; text-align:left; overflow-wrap:anywhere }
+.oac-inline-auth .oac-auth-modal__status:empty { display:none }
+.oac-inline-auth .oac-auth-step { gap:1rem }
+.oac-inline-auth .oac-auth-step input { font-weight:400; color:#151d38; background:#fff; width:100% }
+.oac-inline-auth .oac-auth-step label { font-size:.96rem; font-weight:600 }
+.oac-inline-auth .oac-auth-step button[type=submit] { background:#ad3929; color:white; border:none; font-weight:600; border-radius:2rem; min-height:3rem }
+.oac-inline-auth .oac-auth-step button[type=submit]:hover { background:#111833 }
+.oac-inline-auth .oac-auth-step button:disabled { opacity:.6; cursor:wait }
+.oac-inline-auth .oac-auth-step p { font:400 1rem/1.5 'Hanken Grotesk',sans-serif; color:#505668 }
+.oac-login { max-width:29rem; border-top:3px solid #c3a161; box-shadow:0 1rem 3rem rgb(17 24 51 / 5%); padding:clamp(1.5rem,4vw,2.65rem) }
+.oac-login .oac-auth-modal__content h1 { text-align:center; margin:0; font-size:3.1rem }
+.oac-login .oac-auth-step p { text-align:center; margin-bottom:.5rem }
+.oac-compass { display:grid; place-items:center; width:3rem; height:3rem; color:#efcf93; font:2rem/1 Georgia,serif; background:#111833; border-radius:50%; outline:1px solid #ccae72; outline-offset:-5px }
+.oac-login .oac-compass { justify-self:center }
+.oac-cart-note { position:fixed; z-index:6000; bottom:max(1.3rem,env(safe-area-inset-bottom)); right:clamp(1rem,4vw,3rem); box-sizing:border-box; width:min(25rem,100% - 2rem); padding:.9rem 1rem .9rem 1.3rem; display:flex; align-items:center; gap:1rem; border-radius:.85rem; background:#111833; color:#fff; box-shadow:0 .65rem 2rem #11183330; font:500 1rem/1.35 'Hanken Grotesk',sans-serif }
+.oac-cart-note span { flex:1; overflow-wrap:anywhere }
+.oac-cart-note a { color:#efcf93; font-weight:600; white-space:nowrap }
+.oac-cart-note button { padding:.25rem; font:1.6rem/1 sans-serif; border:0; cursor:pointer; color:#fff; background:none }
+.oac-dashboard .oac-learning { margin:0; background:linear-gradient(115deg,#111833,#202e54); padding:clamp(1.45rem,3vw,2.25rem) }
+.oac-learning h2 { margin:0 0 .35rem }
+.oac-study { gap:.8rem }
+.oac-dashboard .oac-main { gap:1.1rem }
+.oac-help { padding-top:.6rem }
+@media(max-width:600px) {
+ .oac-dashboard aside nav { gap:.15rem; justify-content:space-between }
+ .oac-dashboard aside { padding:.45rem }
+ .oac-dashboard aside nav :is(a,button) { font-size:.86rem; padding:.6rem .45rem }
+ .oac-account-page { padding:1.65rem 0 3rem }
+ .oac-dashboard .oac-learning .button { width:100% }
+ .oac-cart-note { gap:.65rem; font-size:.9rem }
 }
+
+.oac-inline-auth .oac-auth-step input { border-color:#b7ac9b; border-radius:.55rem; min-height:3.1rem }
+.oac-inline-auth .oac-auth-step input[name=code] { text-align:center; font-size:1.35rem; letter-spacing:.32em }
+.oac-identity .oac-compass { font:2rem/1 Georgia,serif }
+.oac-login .oac-auth-modal__content h1 { line-height:1.08 }

@@ -10,7 +10,7 @@
 				<small>Online Astrology Classes</small>
 				<h4>Certificate of Completion</h4>
 				<b>Student Name</b>
-				<span>Level 1, Predictive Astrologer, 13 video lessons</span>
+				<span>Course name</span>
 			</div>
 		</div>
 	</div>

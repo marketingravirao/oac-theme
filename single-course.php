@@ -4,18 +4,20 @@ get_header();
 while ( have_posts() ) :
 	the_post();
 	$course_id  = get_the_ID();
-	$tagline    = oac_course_field( 'course_tagline', $course_id );
+	$product = oac_course_data( $course_id );
+	$tagline = oac_course_field( 'course_tagline', $course_id ) ?: ( $product['description'] ?? '' );
 	$badge      = oac_course_field( 'course_badge', $course_id );
 	$image      = oac_course_cover_url( $course_id );
 	$level      = oac_course_field( 'course_level', $course_id );
 	$format     = oac_course_field( 'course_format', $course_id );
 	$duration   = oac_course_field( 'course_duration', $course_id );
-	$price      = oac_course_field( 'course_price', $course_id );
+	$price = oac_course_cost( $course_id );
 	$lesson_count = oac_course_field( 'course_lesson_count', $course_id );
 	$benefits   = oac_course_field( 'course_benefits', $course_id );
 	$curriculum = oac_course_field( 'course_curriculum', $course_id );
-	$enroll_url = oac_course_field( 'course_enrollment_url', $course_id );
-	$enroll_label = oac_course_field( 'course_enrollment_label', $course_id );
+	$audience = oac_course_field( 'course_audience', $course_id );
+	$prerequisites = oac_course_field( 'course_prerequisites', $course_id );
+	$action = oac_course_action( $course_id );
 	$categories = oac_course_categories( $course_id );
 	?>
 	<main id="course-page" class="course-page">
@@ -44,36 +46,22 @@ while ( have_posts() ) :
 			</div>
 		</section>
 
-		<?php if ( $price || $enroll_url || $lesson_count || $duration ) : ?>
+		<?php if ( $action || $lesson_count || $duration ) : ?>
 			<section class="course-purchase" aria-label="<?php esc_attr_e( 'Course enrollment', 'oac-theme' ); ?>">
 				<div class="site-width course-purchase__inner" data-animate="fade-up">
 					<div class="course-purchase__details">
 						<?php if ( $price ) : ?>
-							<?php $formatted_price = oac_format_course_price( $price ); ?>
-							<?php if ( $formatted_price ) : ?>
-								<div class="course-purchase__fee">
-									<span><?php esc_html_e( 'Course fee', 'oac-theme' ); ?></span>
-									<strong><?php if ( $formatted_price['currency'] ) : ?><b aria-hidden="true"><?php echo esc_html( $formatted_price['currency'] ); ?></b><?php endif; ?><?php echo esc_html( $formatted_price['amount'] ); ?><?php if ( $formatted_price['currency'] ) : ?><small><?php esc_html_e( 'INR', 'oac-theme' ); ?></small><?php endif; ?></strong>
-								</div>
-							<?php endif; ?>
+							<div class="course-purchase__fee"><?php echo $price; ?></div>
 						<?php endif; ?>
 						<?php if ( $duration ) : ?><div class="course-purchase__meta"><span><?php esc_html_e( 'Access period', 'oac-theme' ); ?></span><strong><?php echo esc_html( $duration ); ?></strong></div><?php endif; ?>
 						<?php if ( $lesson_count ) : ?><div class="course-purchase__meta"><span><?php esc_html_e( 'Course content', 'oac-theme' ); ?></span><strong><?php echo esc_html( $lesson_count ); ?></strong></div><?php endif; ?>
 					</div>
-					<?php if ( $enroll_url ) : ?>
-						<?php if ( function_exists( 'oac_course_action' ) ) : ?>
-							<?php echo oac_course_action( $course_id, $enroll_label ? $enroll_label : __( 'Add to Cart', 'oac-theme' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-						<?php else : ?>
-							<a class="button button--coral" href="<?php echo esc_url( $enroll_url ); ?>" target="_blank" rel="noopener noreferrer">
-								<?php echo esc_html( $enroll_label ? $enroll_label : __( 'Explore enrollment', 'oac-theme' ) ); ?><span aria-hidden="true">→</span>
-							</a>
-						<?php endif; ?>
-					<?php endif; ?>
+					<?php echo $action; ?>
 				</div>
 			</section>
 		<?php endif; ?>
 
-		<?php if ( get_the_content() ) : ?>
+		<?php if ( get_the_content() || $audience || $prerequisites ) : ?>
 			<section class="section course-overview" aria-labelledby="course-overview-title">
 				<div class="site-width course-overview__inner">
 					<header class="course-overview__heading" data-animate="fade-up">
@@ -84,7 +72,10 @@ while ( have_posts() ) :
 						<h2 id="course-overview-title"><?php esc_html_e( 'A clear path to practical understanding.', 'oac-theme' ); ?></h2>
 					</header>
 					<div class="course-overview__body" data-animate="fade-up" data-delay="0.1">
-						<div class="course-rich-content"><?php the_content(); ?></div>
+						<div class="course-rich-content"><?php the_content(); ?>
+							<?php if ( $audience ) : ?><h3><?php esc_html_e( 'Who this is for', 'oac-theme' ); ?></h3><p><?php echo esc_html( $audience ); ?></p><?php endif; ?>
+							<?php if ( $prerequisites ) : ?><h3><?php esc_html_e( 'Prerequisites', 'oac-theme' ); ?></h3><p><?php echo esc_html( $prerequisites ); ?></p><?php endif; ?>
+						</div>
 					</div>
 				</div>
 			</section>
@@ -140,15 +131,11 @@ while ( have_posts() ) :
 
 		<?php get_template_part( 'template-parts/sections/courses/faq' ); ?>
 
-		<?php if ( $enroll_url ) : ?>
+		<?php if ( ! empty( $product['available'] ) ) : ?>
 			<section class="course-final-cta">
 				<div class="site-width course-final-cta__inner">
 					<div><p class="eyebrow eyebrow--coral"><?php esc_html_e( 'Ready to begin?', 'oac-theme' ); ?></p><h2><?php esc_html_e( 'Take the next step in your learning journey.', 'oac-theme' ); ?></h2></div>
-					<?php if ( function_exists( 'oac_course_action' ) ) : ?>
-						<?php echo oac_course_action( $course_id, $enroll_label ? $enroll_label : __( 'Add to Cart', 'oac-theme' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-					<?php else : ?>
-						<a class="button button--coral" href="<?php echo esc_url( $enroll_url ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $enroll_label ? $enroll_label : __( 'Explore enrollment', 'oac-theme' ) ); ?><span aria-hidden="true">→</span></a>
-					<?php endif; ?>
+					<?php echo $action; ?>
 				</div>
 			</section>
 		<?php endif; ?>

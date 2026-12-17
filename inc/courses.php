@@ -3,72 +3,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-function oac_register_courses() {
-	$labels = array(
-		'name'                  => __( 'Courses', 'oac-theme' ),
-		'singular_name'         => __( 'Course', 'oac-theme' ),
-		'menu_name'             => __( 'Courses', 'oac-theme' ),
-		'name_admin_bar'        => __( 'Course', 'oac-theme' ),
-		'add_new'               => __( 'Add Course', 'oac-theme' ),
-		'add_new_item'          => __( 'Add New Course', 'oac-theme' ),
-		'new_item'              => __( 'New Course', 'oac-theme' ),
-		'edit_item'             => __( 'Edit Course', 'oac-theme' ),
-		'view_item'             => __( 'View Course', 'oac-theme' ),
-		'all_items'             => __( 'All Courses', 'oac-theme' ),
-		'search_items'          => __( 'Search Courses', 'oac-theme' ),
-		'not_found'             => __( 'No courses found.', 'oac-theme' ),
-		'not_found_in_trash'    => __( 'No courses found in Trash.', 'oac-theme' ),
-		'featured_image'        => __( 'Course Cover Image', 'oac-theme' ),
-		'set_featured_image'    => __( 'Set course cover image', 'oac-theme' ),
-		'remove_featured_image' => __( 'Remove course cover image', 'oac-theme' ),
-		'use_featured_image'    => __( 'Use as course cover image', 'oac-theme' ),
-	);
-
-	register_post_type(
-		'course',
-		array(
-			'labels'             => $labels,
-			'public'             => true,
-			'publicly_queryable' => true,
-			'show_in_rest'       => true,
-			'has_archive'        => 'our-courses',
-			'menu_icon'          => 'dashicons-welcome-learn-more',
-			'menu_position'      => 22,
-			'supports'           => array( 'title', 'editor', 'excerpt', 'thumbnail', 'page-attributes', 'revisions' ),
-			'rewrite'            => array(
-				'slug'       => 'courses',
-				'with_front' => false,
-			),
-		)
-	);
-
-	register_taxonomy(
-		'course_category',
-		'course',
-		array(
-			'labels'            => array(
-				'name'          => __( 'Course Categories', 'oac-theme' ),
-				'singular_name' => __( 'Course Category', 'oac-theme' ),
-				'search_items'  => __( 'Search Course Categories', 'oac-theme' ),
-				'all_items'     => __( 'All Course Categories', 'oac-theme' ),
-				'edit_item'     => __( 'Edit Course Category', 'oac-theme' ),
-				'update_item'   => __( 'Update Course Category', 'oac-theme' ),
-				'add_new_item'  => __( 'Add New Course Category', 'oac-theme' ),
-				'new_item_name' => __( 'New Course Category Name', 'oac-theme' ),
-				'menu_name'     => __( 'Categories', 'oac-theme' ),
-			),
-			'public'            => true,
-			'hierarchical'      => true,
-			'show_in_rest'      => true,
-			'rewrite'           => array(
-				'slug'       => 'course-category',
-				'with_front' => false,
-			),
-		)
-	);
-}
-add_action( 'init', 'oac_register_courses' );
-
 function oac_register_course_fields() {
 	if ( ! function_exists( 'acf_add_local_field_group' ) ) {
 		return;
@@ -105,7 +39,7 @@ function oac_register_course_fields() {
 				),
 				array(
 					'key'           => 'field_oac_course_cover',
-					'label'         => __( 'Course cover image', 'oac-theme' ),
+					'label'         => __( 'Website cover (fallback)', 'oac-theme' ),
 					'name'          => 'course_cover_image',
 					'type'          => 'image',
 					'return_format' => 'array',
@@ -177,36 +111,11 @@ function oac_register_course_fields() {
 					'wrapper'      => array( 'width' => '34' ),
 				),
 				array(
-					'key'          => 'field_oac_course_price',
-					'label'        => __( 'Course price', 'oac-theme' ),
-					'name'         => 'course_price',
-					'type'         => 'text',
-					'placeholder'  => __( 'For example: ₹12500', 'oac-theme' ),
-					'instructions' => __( 'Enter the amount in Indian Rupees. Use the ₹ symbol, such as ₹12500.', 'oac-theme' ),
-					'wrapper'      => array( 'width' => '33' ),
-				),
-				array(
 					'key'          => 'field_oac_course_lesson_count',
 					'label'        => __( 'Number of lessons', 'oac-theme' ),
 					'name'         => 'course_lesson_count',
 					'type'         => 'text',
 					'placeholder'  => __( 'For example: 4 video lessons', 'oac-theme' ),
-					'wrapper'      => array( 'width' => '33' ),
-				),
-				array(
-					'key'          => 'field_oac_course_enrollment_url',
-					'label'        => __( 'Enrollment link', 'oac-theme' ),
-					'name'         => 'course_enrollment_url',
-					'type'         => 'url',
-					'instructions' => __( 'Paste the secure checkout or enrollment page link.', 'oac-theme' ),
-					'wrapper'      => array( 'width' => '67' ),
-				),
-				array(
-					'key'          => 'field_oac_course_enrollment_label',
-					'label'        => __( 'Button text', 'oac-theme' ),
-					'name'         => 'course_enrollment_label',
-					'type'         => 'text',
-					'default_value' => __( 'Explore enrollment', 'oac-theme' ),
 					'wrapper'      => array( 'width' => '33' ),
 				),
 				array(
@@ -257,6 +166,22 @@ function oac_register_course_fields() {
 							'type'        => 'textarea',
 							'rows'        => 2,
 						),
+					),
+				),
+				array(
+					'key' => 'field_oac_course_audience', 'name' => 'course_audience',
+					'label' => __( 'Who this is for', 'oac-theme' ), 'type' => 'textarea', 'rows' => 2,
+				),
+				array(
+					'key' => 'field_oac_course_prerequisites', 'name' => 'course_prerequisites',
+					'label' => __( 'Prerequisites', 'oac-theme' ), 'type' => 'textarea', 'rows' => 2,
+				),
+				array(
+					'key' => 'field_oac_course_faqs', 'name' => 'course_faqs',
+					'label' => __( 'Course FAQs', 'oac-theme' ), 'type' => 'repeater',
+					'sub_fields' => array(
+						array( 'key' => 'field_oac_course_question', 'name' => 'question', 'label' => 'Question', 'type' => 'text', 'required' => 1 ),
+						array( 'key' => 'field_oac_course_answer', 'name' => 'answer', 'label' => 'Answer', 'type' => 'textarea', 'required' => 1 ),
 					),
 				),
 			),
@@ -313,34 +238,12 @@ function oac_course_field( $field_name, $post_id = 0 ) {
 	return get_field( $field_name, $post_id ? $post_id : get_the_ID() );
 }
 
-function oac_format_course_price( $price ) {
-	$price = trim( (string) $price );
-	if ( '' === $price ) {
-		return '';
-	}
-
-	if ( preg_match( '/^₹\s*(.+)$/u', $price, $matches ) ) {
-		return array( 'currency' => '₹', 'amount' => $matches[1] );
-	}
-	if ( preg_match( '/^(?:INR|Rs\.?)\s*(.+)$/iu', $price, $matches ) ) {
-		return array( 'currency' => '₹', 'amount' => $matches[1] );
-	}
-
-	$amount = ltrim( $price, '$€£₹' );
-	$amount = trim( $amount );
-	if ( '' === $amount ) {
-		return '';
-	}
-
-	if ( preg_match( '/^[A-Za-z]/', $amount ) ) {
-		return array( 'currency' => '', 'amount' => $amount );
-	}
-
-	return array( 'currency' => '₹', 'amount' => $amount );
-}
-
 function oac_course_cover_url( $post_id = 0 ) {
 	$post_id = $post_id ? $post_id : get_the_ID();
+	$product = oac_course_data( $post_id );
+	if ( ! empty( $product['image'] ) ) {
+		return esc_url( $product['image'] );
+	}
 	$image   = oac_course_field( 'course_cover_image', $post_id );
 
 	if ( is_array( $image ) && ! empty( $image['url'] ) ) {
@@ -390,8 +293,7 @@ function oac_course_admin_column_content( $column, $post_id ) {
 	}
 
 	if ( 'course_price' === $column ) {
-		$price = oac_format_course_price( oac_course_field( 'course_price', $post_id ) );
-		echo $price ? esc_html( $price['currency'] . ' ' . $price['amount'] ) : '&mdash;';
+		echo oac_course_cost( $post_id ) ?: '&mdash;';
 	}
 
 	if ( 'course_featured' === $column ) {
@@ -411,7 +313,7 @@ function oac_course_acf_admin_notice() {
 	}
 	?>
 	<div class="notice notice-warning">
-		<p><?php esc_html_e( 'Course detail fields require ACF Pro. Install and activate ACF Pro to manage course highlights, pricing, curriculum, enrollment links, and FAQs.', 'oac-theme' ); ?></p>
+		<p><?php esc_html_e( 'Course detail fields require ACF Pro. Install and activate ACF Pro to manage course highlights, curriculum and FAQs.', 'oac-theme' ); ?></p>
 	</div>
 	<?php
 }

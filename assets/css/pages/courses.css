@@ -980,3 +980,5 @@
 		transition: none;
 	}
 }
+.course-purchase__fee > .oac-course-price, .oac-course-price { display:flex; flex-wrap:wrap; align-items:baseline; gap:.5rem; font-size:1.4rem; letter-spacing:normal; text-transform:none; }
+.oac-course-price del, .oac-course-price small { font-size:.9rem; font-weight:400; }

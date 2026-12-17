@@ -86,54 +86,116 @@ function oac_account_template( $template ) {
 }
 add_filter( 'template_include', 'oac_account_template' );
 
+add_filter( 'document_title_parts', static function ( $parts ) {
+	$titles = array( 'login' => 'Sign in', 'cart' => 'Your cart', 'account' => 'My courses', 'orders' => 'My orders', 'profile' => 'My profile', 'courses' => 'My courses' );
+	$view = get_query_var( 'oac_account_view' );
+	if ( is_string( $view ) && isset( $titles[ $view ] ) ) {
+		$parts['title'] = $titles[ $view ];
+		unset( $parts['tagline'] );
+	}
+	return $parts;
+} );
+
+add_filter( 'wp_robots', static function ( $robots ) {
+	if ( get_query_var( 'oac_account_view' ) ) {
+		$robots['noindex'] = true;
+	}
+	return $robots;
+} );
+
 function oac_personalized_cache_headers() {
-	if ( is_user_logged_in() ) {
+	if ( is_user_logged_in() || get_query_var( 'oac_account_view' ) ) {
 		nocache_headers();
 		header( 'Cache-Control: private, no-store, max-age=0' );
 	}
 }
 add_action( 'send_headers', 'oac_personalized_cache_headers' );
 
-function oac_account_auth_markup() {
+function oac_account_auth_markup( $context = 'dialog' ) {
 	if ( ! class_exists( '\\OAC\\Commerce\\Account' ) ) {
 		return;
 	}
 	?>
+	<?php if ( 'dialog' === $context ) : ?>
 	<dialog class="oac-auth-modal" id="oac-auth-modal" aria-labelledby="oac-auth-title">
 		<form class="oac-auth-modal__form" method="dialog">
 			<button class="oac-auth-modal__close" type="submit" value="close" aria-label="<?php esc_attr_e( 'Close sign-in', 'oac-theme' ); ?>">×</button>
 		</form>
+	<?php else : ?>
+	<section id="oac-auth-modal" class="oac-inline-auth" <?php if ( 'cart' === $context ) echo 'hidden'; ?>>
+	<?php endif; ?>
 		<div class="oac-auth-modal__content">
-			<p class="eyebrow eyebrow--coral"><?php esc_html_e( 'Passwordless sign-in', 'oac-theme' ); ?></p>
-			<h2 id="oac-auth-title"><?php esc_html_e( 'Verify your email', 'oac-theme' ); ?></h2>
-			<p><?php esc_html_e( 'Sign in to protect course ownership, avoid duplicate purchases and keep learning access in one account.', 'oac-theme' ); ?></p>
-			<form class="oac-auth-step" data-oac-auth-send>
+			<?php if ( 'login' === $context ) : ?>
+				<span class="oac-compass" aria-hidden="true">✧</span>
+				<h1 id="oac-auth-title">Sign in</h1>
+			<?php else : ?>
+				<h2 id="oac-auth-title"><?php echo 'cart' === $context ? 'Verify your email' : 'Sign in'; ?></h2>
+			<?php endif; ?>
+			<form class="oac-auth-step" method="post" data-oac-auth-send>
+				<p><?php echo 'cart' === $context ? 'Use your course email to receive a six-digit code.' : 'Enter your email to receive a six-digit sign-in code.'; ?></p>
 				<label><?php esc_html_e( 'Email address', 'oac-theme' ); ?>
 					<input type="email" name="email" autocomplete="email" required maxlength="254">
 				</label>
-				<button class="button button--coral" type="submit"><?php esc_html_e( 'Send verification code', 'oac-theme' ); ?></button>
+				<button class="button button--coral" type="submit"><?php esc_html_e( 'Send code', 'oac-theme' ); ?></button>
 			</form>
-			<form class="oac-auth-step" data-oac-auth-verify hidden>
+			<form class="oac-auth-step" method="post" data-oac-auth-verify hidden>
+				<p>Enter the code sent to <strong data-oac-recipient></strong>. It expires in 10 minutes.</p>
 				<label><?php esc_html_e( 'Six-digit code', 'oac-theme' ); ?>
 					<input type="text" name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required>
 				</label>
 				<button class="button button--coral" type="submit"><?php esc_html_e( 'Verify & continue', 'oac-theme' ); ?></button>
+				<div class="oac-code-actions"><button type="button" data-oac-change>Change email</button><button type="button" data-oac-resend>Resend code</button></div>
 			</form>
 			<p class="oac-auth-modal__status" role="status" aria-live="polite"></p>
 		</div>
-	</dialog>
+	<?php if ( 'dialog' === $context ) : ?></dialog><?php else : ?></section><?php endif; ?>
 	<?php
 }
 
-function oac_course_action( $post_id, $label = '' ) {
-	$post_id = (int) $post_id;
-	$cart_url = home_url( '/cart/' );
-	if ( is_user_logged_in() && class_exists( '\\OAC\\Commerce\\Account' ) ) {
-		$status = \OAC\Commerce\Account::course_status( $post_id );
-		if ( 'owned' === $status ) {
-			return '<a class="button button--coral" href="https://mycourses.onlineastrologyclasses.com" rel="noopener noreferrer">' . esc_html( $label ? $label : __( 'Continue Learning', 'oac-theme' ) ) . '</a>';
-		}
-		return '<a class="button button--coral" href="' . esc_url( $cart_url . '?oac_post=' . $post_id ) . '">' . esc_html( $label ? $label : __( 'Add to Cart', 'oac-theme' ) ) . '</a>';
+function oac_course_ids() {
+	$ids = class_exists( '\OAC\Commerce\Course_Pages' ) ? \OAC\Commerce\Course_Pages::linked_ids() : array();
+	// WordPress treats an empty post__in as an unrestricted query.
+	return $ids ?: array( 0 );
+}
+
+function oac_home_course_posts() {
+	return get_posts( array(
+		'post_type' => 'course', 'post_status' => 'publish', 'has_password' => false, 'post__in' => oac_course_ids(),
+		'posts_per_page' => -1, 'orderby' => array( 'menu_order' => 'ASC', 'ID' => 'ASC' ),
+	) );
+}
+
+function oac_course_data( $id ) {
+	return class_exists( '\OAC\Commerce\Course_Pages' ) ? \OAC\Commerce\Course_Pages::details( (int) $id ) : array();
+}
+
+function oac_course_cost( $id ) {
+	$data = oac_course_data( $id );
+	if ( empty( $data['available'] ) ) {
+		return '';
 	}
-	return '<button class="button button--coral" type="button" data-oac-login-open data-oac-course-post="' . esc_attr( (string) $post_id ) . '">' . esc_html( $label ? $label : __( 'Sign in to Add', 'oac-theme' ) ) . '</button>';
+	$format = static function ( $minor ) {
+		return '₹' . number_format( $minor / 100, $minor % 100 ? 2 : 0 );
+	};
+	$price = '<b>' . esc_html( $format( $data['amount_minor'] ) ) . '</b>';
+	if ( ! empty( $data['compare_minor'] ) ) {
+		$discount = intdiv( 100 * ( $data['compare_minor'] - $data['amount_minor'] ), $data['compare_minor'] );
+		$price .= ' <del>' . esc_html( $format( $data['compare_minor'] ) ) . '</del>';
+		if ( $discount > 0 ) {
+			$price .= ' <small>' . esc_html( $discount . '% off' ) . '</small>';
+		}
+	}
+	return '<span class="oac-course-price">' . $price . '</span>';
+}
+
+function oac_course_action( $post_id ) {
+	$data = oac_course_data( $post_id );
+	$status = $data ? \OAC\Commerce\Account::course_status( $post_id ) : '';
+	if ( 'owned' === $status ) {
+		return '<a class="button button--coral btn" href="https://mycourses.onlineastrologyclasses.com">' . esc_html__( 'Continue Learning', 'oac-theme' ) . '</a>';
+	}
+	if ( empty( $data['available'] ) || 'review' === $status ) {
+		return '<span class="course-status">' . esc_html( 'review' === $status ? __( 'Enrollment under review', 'oac-theme' ) : __( 'Enrollment unavailable', 'oac-theme' ) ) . '</span>';
+	}
+	return '<a class="button button--coral btn" data-course-cart="' . esc_attr( $post_id ) . '" href="' . esc_url( add_query_arg( 'oac_post', $post_id, home_url( '/cart/' ) ) ) . '">' . esc_html__( 'Add to Cart', 'oac-theme' ) . '</a>';
 }

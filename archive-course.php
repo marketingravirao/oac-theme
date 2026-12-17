@@ -1,10 +1,13 @@
 <?php
 get_header();
 
+$linked_ids = oac_course_ids();
 $featured_query = new WP_Query(
 	array(
 		'post_type'      => 'course',
 		'post_status'    => 'publish',
+		'post__in'       => $linked_ids,
+		'has_password'   => false,
 		'posts_per_page' => 1,
 		'meta_key'       => 'course_featured',
 		'meta_value'     => '1',
@@ -20,6 +23,8 @@ if ( ! $featured_query->have_posts() ) {
 		array(
 			'post_type'      => 'course',
 			'post_status'    => 'publish',
+			'post__in'       => $linked_ids,
+			'has_password'   => false,
 			'posts_per_page' => 1,
 			'orderby'        => array(
 				'menu_order' => 'ASC',
@@ -39,7 +44,8 @@ $courses_query = new WP_Query(
 			'menu_order' => 'ASC',
 			'title'      => 'ASC',
 		),
-		'post__not_in'   => $featured_id ? array( $featured_id ) : array(),
+		'post__in'       => array_values( array_diff( $linked_ids, array( $featured_id ) ) ) ?: array( 0 ),
+		'has_password'   => false,
 	)
 );
 ?>
@@ -57,7 +63,7 @@ $courses_query = new WP_Query(
 		$featured_image = oac_course_cover_url( $featured_id );
 		$featured_summary = oac_course_field( 'course_tagline', $featured_id );
 		if ( ! $featured_summary ) {
-			$featured_summary = get_the_excerpt( $featured_id );
+			$featured_summary = wp_trim_words( ( oac_course_data( $featured_id )['description'] ?? '' ) ?: get_the_excerpt( $featured_id ), 35 );
 		}
 		$featured_badge = oac_course_field( 'course_badge', $featured_id );
 		?>
@@ -85,11 +91,8 @@ $courses_query = new WP_Query(
 							<?php if ( $featured_format ) : ?><li><?php echo esc_html( ucwords( str_replace( '-', ' ', $featured_format ) ) ); ?></li><?php endif; ?>
 							<?php if ( $featured_duration ) : ?><li><?php echo esc_html( $featured_duration ); ?> <?php esc_html_e( 'access', 'oac-theme' ); ?></li><?php endif; ?>
 						</ul>
-						<?php if ( function_exists( 'oac_course_action' ) ) : ?>
-							<?php echo oac_course_action( $featured_id, __( 'Add to Cart', 'oac-theme' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-						<?php else : ?>
-							<a class="button button--coral" href="<?php echo esc_url( get_permalink( $featured_post ) ); ?>"><?php esc_html_e( 'Explore featured course', 'oac-theme' ); ?><span aria-hidden="true">→</span></a>
-						<?php endif; ?>
+						<?php echo oac_course_cost( $featured_id ); ?>
+						<?php echo oac_course_action( $featured_id ); ?>
 					</div>
 				</article>
 			</div>
@@ -112,7 +115,7 @@ $courses_query = new WP_Query(
 						$image = oac_course_cover_url( $course_id );
 						$summary = oac_course_field( 'course_tagline', $course_id );
 						if ( ! $summary ) {
-							$summary = get_the_excerpt();
+							$summary = wp_trim_words( ( oac_course_data( $course_id )['description'] ?? '' ) ?: get_the_excerpt(), 32 );
 						}
 						$categories = oac_course_categories( $course_id );
 						$level = oac_course_field( 'course_level', $course_id );
@@ -136,11 +139,8 @@ $courses_query = new WP_Query(
 										<?php if ( $duration ) : ?><li><?php echo esc_html( $duration ); ?></li><?php endif; ?>
 									</ul>
 								<?php endif; ?>
-								<?php if ( function_exists( 'oac_course_action' ) ) : ?>
-									<?php echo oac_course_action( $course_id, is_user_logged_in() ? __( 'Add to Cart', 'oac-theme' ) : __( 'View course', 'oac-theme' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-								<?php else : ?>
-									<a class="text-link" href="<?php the_permalink(); ?>"><span><?php esc_html_e( 'View course', 'oac-theme' ); ?></span><span aria-hidden="true">→</span></a>
-								<?php endif; ?>
+								<?php echo oac_course_cost( $course_id ); ?>
+						<?php echo oac_course_action( $course_id ); ?>
 							</div>
 						</article>
 					<?php endwhile; ?>
