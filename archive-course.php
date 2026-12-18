@@ -1,163 +1,121 @@
 <?php
 get_header();
 
-$linked_ids = oac_course_ids();
-$featured_query = new WP_Query(
-	array(
-		'post_type'      => 'course',
-		'post_status'    => 'publish',
-		'post__in'       => $linked_ids,
-		'has_password'   => false,
-		'posts_per_page' => 1,
-		'meta_key'       => 'course_featured',
-		'meta_value'     => '1',
-		'orderby'        => array(
-			'menu_order' => 'ASC',
-			'date'       => 'DESC',
-		),
-	)
+// Order the core programme by level, then retain menu order for other published courses.
+$path = array_column( oac_learning_path(), null, 'slug' );
+$levels = array_flip( array_keys( $path ) );
+$catalogue = oac_home_course_posts();
+$questions = array(
+	__( 'Where should I start if I am new to astrology?', 'oac-theme' ) => __( 'Start with Predictive Astrologer. You will learn how the signs, planets and houses fit together in a birth chart before making your first predictions.', 'oac-theme' ),
+	__( 'I can already read a chart. Which level should I choose?', 'oac-theme' ) => __( 'Choose Professional Astrologer to practise interpreting the houses. If you are comfortable with interpretation and want to learn when events may happen, explore Master of Astrology. Guru of Astrology brings these methods together with specialised techniques.', 'oac-theme' ),
+	__( 'Can I study at my own pace?', 'oac-theme' ) => __( 'Yes. Each of the four levels includes six months of access to recorded lessons. You can watch and revisit them on a computer, tablet or phone.', 'oac-theme' ),
+	__( 'Can I try a lesson before enrolling?', 'oac-theme' ) => __( 'Yes. The demo lesson on our homepage lets you preview a recorded class with Dr. Ravi Rao.', 'oac-theme' ),
+	__( 'How do I earn a certificate?', 'oac-theme' ) => __( 'Finish the lessons and pass the multiple-choice test at the end of your course to receive a digital certificate.', 'oac-theme' ),
 );
-
-if ( ! $featured_query->have_posts() ) {
-	$featured_query = new WP_Query(
-		array(
-			'post_type'      => 'course',
-			'post_status'    => 'publish',
-			'post__in'       => $linked_ids,
-			'has_password'   => false,
-			'posts_per_page' => 1,
-			'orderby'        => array(
-				'menu_order' => 'ASC',
-				'date'       => 'DESC',
-			),
-		)
-	);
-}
-
-$featured_id = $featured_query->have_posts() ? (int) $featured_query->posts[0]->ID : 0;
-$courses_query = new WP_Query(
-	array(
-		'post_type'      => 'course',
-		'post_status'    => 'publish',
-		'posts_per_page' => -1,
-		'orderby'        => array(
-			'menu_order' => 'ASC',
-			'title'      => 'ASC',
-		),
-		'post__in'       => array_values( array_diff( $linked_ids, array( $featured_id ) ) ) ?: array( 0 ),
-		'has_password'   => false,
-	)
-);
+usort( $catalogue, static function ( $a, $b ) use ( $levels ) {
+	return ( $levels[ oac_study_slug( $a->ID ) ] ?? PHP_INT_MAX ) <=> ( $levels[ oac_study_slug( $b->ID ) ] ?? PHP_INT_MAX );
+} );
 ?>
-<main id="courses-page" class="courses-page">
-	<section class="courses-hero" aria-labelledby="courses-title">
-		<div class="site-width courses-hero__inner">
-			<h1 id="courses-title" data-animate="words" data-trigger="load"><?php esc_html_e( 'Our Courses', 'oac-theme' ); ?></h1>
-			<p data-animate="fade-up" data-delay="0.1"><?php esc_html_e( 'Choose a course below to start your learning journey with Online Astrology Classes.', 'oac-theme' ); ?></p>
+<div class="oac-study">
+<main id="courses-page" class="c-std catalogue">
+	<section class="ph" aria-labelledby="courses-title">
+		<div class="site-width catalogue-hero">
+			<div class="ph-copy">
+				<nav aria-label="<?php esc_attr_e( 'Breadcrumb', 'oac-theme' ); ?>">
+					<ol class="crumbs">
+						<li><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'oac-theme' ); ?></a></li>
+						<li aria-current="page"><?php esc_html_e( 'Our Courses', 'oac-theme' ); ?></li>
+					</ol>
+				</nav>
+				<div class="ph-lv"><span class="deva" lang="sa">ज्योतिष</span><em><?php esc_html_e( 'Vedic astrology with Dr. Ravi Rao', 'oac-theme' ); ?></em></div>
+				<h1 id="courses-title"><?php esc_html_e( 'Our', 'oac-theme' ); ?> <i><?php esc_html_e( 'Courses', 'oac-theme' ); ?></i></h1>
+				<p class="ph-sub"><?php esc_html_e( 'Learn to read a birth chart, interpret the houses and time events. Start with the foundations or choose the level that builds on what you already know.', 'oac-theme' ); ?></p>
+				<div class="ph-buy">
+					<a class="pill" href="#course-list"><?php esc_html_e( 'Explore courses', 'oac-theme' ); ?><span aria-hidden="true">&darr;</span></a>
+					<a class="hero-2nd" href="<?php echo esc_url( home_url( '/#how' ) ); ?>"><?php esc_html_e( 'Watch a demo lesson', 'oac-theme' ); ?></a>
+				</div>
+			</div>
+			<div class="catalogue-sky c-mini c-s3" aria-hidden="true"><?php oac_course_illustration( 'home-moon' ); ?></div>
 		</div>
+		<div class="ph-band" aria-hidden="true"></div>
 	</section>
 
-	<?php if ( $featured_id ) : ?>
-		<?php
-		$featured_post = get_post( $featured_id );
-		$featured_image = oac_course_cover_url( $featured_id );
-		$featured_summary = oac_course_field( 'course_tagline', $featured_id );
-		if ( ! $featured_summary ) {
-			$featured_summary = wp_trim_words( ( oac_course_data( $featured_id )['description'] ?? '' ) ?: get_the_excerpt( $featured_id ), 35 );
-		}
-		$featured_badge = oac_course_field( 'course_badge', $featured_id );
-		?>
-		<section class="courses-feature section" aria-label="<?php esc_attr_e( 'Featured course', 'oac-theme' ); ?>">
-			<div class="site-width">
-				<article class="courses-feature__card<?php echo $featured_image ? '' : ' courses-feature__card--no-image'; ?>" data-animate="fade-up">
-					<?php if ( $featured_image ) : ?>
-						<a class="courses-feature__image" href="<?php echo esc_url( get_permalink( $featured_post ) ); ?>" tabindex="-1" aria-hidden="true">
-							<img src="<?php echo esc_url( $featured_image ); ?>" alt="" loading="lazy">
-						</a>
-					<?php endif; ?>
-					<div class="courses-feature__content">
-						<p class="eyebrow eyebrow--coral"><?php echo esc_html( $featured_badge ? $featured_badge : __( 'Featured course', 'oac-theme' ) ); ?></p>
-						<h2><a href="<?php echo esc_url( get_permalink( $featured_post ) ); ?>"><?php echo esc_html( get_the_title( $featured_post ) ); ?></a></h2>
-						<?php if ( $featured_summary ) : ?>
-							<p><?php echo esc_html( wp_strip_all_tags( $featured_summary ) ); ?></p>
-						<?php endif; ?>
-						<?php
-						$featured_level = oac_course_field( 'course_level', $featured_id );
-						$featured_format = oac_course_field( 'course_format', $featured_id );
-						$featured_duration = oac_course_field( 'course_duration', $featured_id );
-						?>
-						<ul class="courses-meta" aria-label="<?php esc_attr_e( 'Course details', 'oac-theme' ); ?>">
-							<?php if ( $featured_level ) : ?><li><?php echo esc_html( ucwords( str_replace( '-', ' ', $featured_level ) ) ); ?></li><?php endif; ?>
-							<?php if ( $featured_format ) : ?><li><?php echo esc_html( ucwords( str_replace( '-', ' ', $featured_format ) ) ); ?></li><?php endif; ?>
-							<?php if ( $featured_duration ) : ?><li><?php echo esc_html( $featured_duration ); ?> <?php esc_html_e( 'access', 'oac-theme' ); ?></li><?php endif; ?>
-						</ul>
-						<?php echo oac_course_cost( $featured_id ); ?>
-						<?php echo oac_course_action( $featured_id ); ?>
-					</div>
-				</article>
-			</div>
-		</section>
-	<?php endif; ?>
-
-	<section class="section courses-catalog" aria-labelledby="courses-catalog-title">
+	<section class="c-sec c-dark dk" id="course-list" aria-labelledby="catalogue-title">
 		<div class="site-width">
-			<div class="section-heading" data-animate="fade-up">
-				<p class="eyebrow"><?php esc_html_e( 'Our courses', 'oac-theme' ); ?></p>
-				<h2 id="courses-catalog-title" data-animate="words"><?php esc_html_e( 'Explore Our Astrology Masterclasses.', 'oac-theme' ); ?></h2>
-				<p><?php esc_html_e( 'Choose a course to see what you will learn, how the program works, and how to enroll.', 'oac-theme' ); ?></p>
+			<div class="c-center">
+				<span class="deva" lang="sa">मार्ग</span>
+				<h2 id="catalogue-title"><?php esc_html_e( 'Choose your level', 'oac-theme' ); ?></h2>
+				<?php if ( ! $catalogue ) : ?>
+					<p class="c-intro"><?php esc_html_e( 'Our courses are being prepared. Please check back soon.', 'oac-theme' ); ?></p>
+				<?php endif; ?>
 			</div>
-			<?php if ( $courses_query->have_posts() ) : ?>
-				<div class="courses-grid" data-animate-group="fade-up" data-stagger="0.1">
-					<?php
-					while ( $courses_query->have_posts() ) :
-						$courses_query->the_post();
-						$course_id = get_the_ID();
-						$image = oac_course_cover_url( $course_id );
-						$summary = oac_course_field( 'course_tagline', $course_id );
+			<?php if ( $catalogue ) : ?>
+				<div class="c-folios">
+					<?php foreach ( $catalogue as $course ) :
+						$id = $course->ID;
+						$slug = oac_study_slug( $id );
+						$card = $path[ $slug ] ?? null;
+						$level = $card ? $levels[ $slug ] + 1 : 0;
+						$url = get_permalink( $id );
+						$title = $card['title'] ?? get_the_title( $id );
+						$summary = $card['description'] ?? oac_course_field( 'course_tagline', $id );
 						if ( ! $summary ) {
-							$summary = wp_trim_words( ( oac_course_data( $course_id )['description'] ?? '' ) ?: get_the_excerpt(), 32 );
+							$summary = wp_trim_words( wp_strip_all_tags( ( oac_course_data( $id )['description'] ?? '' ) ?: get_the_excerpt( $id ) ), 32 );
 						}
-						$categories = oac_course_categories( $course_id );
-						$level = oac_course_field( 'course_level', $course_id );
-						$duration = oac_course_field( 'course_duration', $course_id );
+						$label = $card['level'] ?? ( oac_course_field( 'course_badge', $id ) ?: oac_course_field( 'course_level', $id ) );
+						$duration = $card ? __( '6 months of access', 'oac-theme' ) : oac_course_field( 'course_duration', $id );
+						$lessons = $card['lessons'] ?? '';
+						$image = $card ? '' : oac_course_cover_url( $id );
 						?>
-						<article class="course-card" data-animate-item>
-							<a class="course-card__image" href="<?php the_permalink(); ?>" tabindex="-1" aria-hidden="true">
-								<?php if ( $image ) : ?>
-									<img src="<?php echo esc_url( $image ); ?>" alt="" loading="lazy">
-								<?php else : ?>
-									<span class="course-card__image-placeholder" aria-hidden="true">OAC</span>
-								<?php endif; ?>
-							</a>
-							<div class="course-card__content">
-								<?php if ( $categories ) : ?><p class="course-card__category"><?php echo esc_html( $categories[0]->name ); ?></p><?php endif; ?>
-								<h3><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
-								<?php if ( $summary ) : ?><p><?php echo esc_html( wp_trim_words( wp_strip_all_tags( $summary ), 24 ) ); ?></p><?php endif; ?>
-								<?php if ( $level || $duration ) : ?>
-									<ul class="courses-meta">
-										<?php if ( $level ) : ?><li><?php echo esc_html( ucwords( str_replace( '-', ' ', $level ) ) ); ?></li><?php endif; ?>
-										<?php if ( $duration ) : ?><li><?php echo esc_html( $duration ); ?></li><?php endif; ?>
-									</ul>
-								<?php endif; ?>
-								<?php echo oac_course_cost( $course_id ); ?>
-						<?php echo oac_course_action( $course_id ); ?>
+						<article class="c-folio c-s<?php echo (int) $level; ?>">
+							<?php if ( $level || $image ) : ?>
+								<a class="c-mini" href="<?php echo esc_url( $url ); ?>" tabindex="-1" aria-hidden="true">
+									<?php if ( $level ) : ?>
+										<?php oac_course_illustration( 'level-' . $level ); ?>
+									<?php else : ?>
+										<img class="c-sky" loading="lazy" src="<?php echo esc_url( $image ); ?>" alt="">
+									<?php endif; ?>
+								</a>
+							<?php endif; ?>
+							<div class="c-num">
+								<?php if ( $level ) : ?><span class="deva" lang="sa"><?php echo esc_html( $card['numeral'] ); ?></span><?php endif; ?>
+								<?php if ( $label ) : ?><em><?php echo esc_html( $label ); ?></em><?php endif; ?>
+								<?php if ( oac_course_field( 'course_featured', $id ) ) : ?><small><?php esc_html_e( 'Featured', 'oac-theme' ); ?></small><?php endif; ?>
+							</div>
+							<h3><a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $title ); ?></a></h3>
+							<p><?php echo esc_html( $summary ); ?></p>
+							<div class="catalogue-meta"><?php echo esc_html( implode( ' · ', array_filter( array( $lessons, $duration ) ) ) ); ?></div>
+							<div class="catalogue-buy">
+								<?php echo oac_course_cost( $id ); ?>
+								<div class="c-act">
+									<?php echo oac_course_action( $id ); ?>
+									<a class="lk" href="<?php echo esc_url( $url ); ?>" aria-label="<?php echo esc_attr( sprintf( __( 'Course details for %s', 'oac-theme' ), $title ) ); ?>"><?php esc_html_e( 'Course details', 'oac-theme' ); ?></a>
+								</div>
 							</div>
 						</article>
-					<?php endwhile; ?>
-				</div>
-			<?php elseif ( ! $featured_id ) : ?>
-				<div class="courses-empty">
-					<p><?php esc_html_e( 'Our courses are being prepared. Please check back soon.', 'oac-theme' ); ?></p>
-				</div>
-			<?php else : ?>
-				<div class="courses-empty">
-					<p><?php esc_html_e( 'More courses are coming soon. Explore the featured course above in the meantime.', 'oac-theme' ); ?></p>
+					<?php endforeach; ?>
 				</div>
 			<?php endif; ?>
 		</div>
 	</section>
-	<?php get_template_part( 'template-parts/sections/courses/faq' ); ?>
+
+	<section class="c-sec c-light" id="course-faq" aria-labelledby="catalogue-faq-title">
+		<div class="site-width catalogue-faq">
+			<div>
+				<span class="deva" lang="sa">प्रश्न</span>
+				<h2 id="catalogue-faq-title"><?php esc_html_e( 'Before you enrol', 'oac-theme' ); ?></h2>
+				<a class="lk" href="<?php echo esc_url( home_url( '/contact-us/' ) ); ?>"><?php esc_html_e( 'Ask us a question', 'oac-theme' ); ?> &rarr;</a>
+			</div>
+			<div>
+				<?php foreach ( $questions as $question => $answer ) : ?>
+					<details>
+						<summary><?php echo esc_html( $question ); ?></summary>
+						<p><?php echo esc_html( $answer ); ?></p>
+					</details>
+				<?php endforeach; ?>
+			</div>
+		</div>
+	</section>
 </main>
-<?php
-wp_reset_postdata();
-get_footer();
+</div>
+<?php get_footer(); ?>

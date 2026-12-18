@@ -1,0 +1,110 @@
+.catalogue .catalogue-hero {
+	display: grid;
+	grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+	align-items: center;
+	gap: clamp(2rem, 7vw, 7rem);
+}
+
+.catalogue .catalogue-sky {
+	margin-block: clamp(3rem, 6vw, 6rem);
+}
+
+.catalogue .ph h1 {
+	font-size: clamp(4rem, 7.5vw, 7.5rem);
+}
+
+.catalogue h1 i { color: var(--red); }
+.catalogue .ph-copy { padding-block: clamp(2rem, 5vw, 5rem); }
+.catalogue .ph-lv { margin-top: 2rem; }
+.catalogue .ph-band { height: .65rem; }
+.catalogue .c-sec { padding-block: clamp(3.5rem, 6vw, 6rem); }
+.catalogue #course-list { scroll-margin-top: 5rem; }
+.catalogue .c-center { gap: 1rem; }
+.catalogue .c-folios { margin-top: clamp(2rem, 4vw, 4rem); }
+.catalogue .c-folio:only-child { grid-column: 1/-1; justify-self: center; width: min(100%, 39rem); }
+
+.catalogue .c-folio {
+	min-width: 0;
+	padding: clamp(1.375rem, 3vw, 2.5rem);
+	color: var(--ink);
+	overflow-wrap: anywhere;
+}
+
+.catalogue .c-mini { display: block; }
+.catalogue .c-mini img { object-fit: cover; }
+.catalogue .c-num { flex-wrap: wrap; margin-top: 1.75rem; gap: .4rem .8rem; }
+.catalogue .c-num em { font-size: 1.3rem; min-height: 0; }
+.catalogue .c-num small {
+	margin-left: auto;
+	color: var(--red);
+	font-size: .75rem;
+	font-weight: 700;
+	letter-spacing: .1em;
+	text-transform: uppercase;
+}
+.catalogue .c-folio h3 { font-size: clamp(2.25rem, 3.4vw, 3.5rem); }
+.catalogue h3 a { text-decoration: none; }
+.catalogue h3 a:hover, .catalogue .lk:hover { color: var(--red); }
+.catalogue .c-folio p { font-size: 1.0625rem; }
+.catalogue-meta { margin-top: 1.25rem; color: var(--brassD); font-weight: 600; font-size: .9375rem; }
+
+.catalogue-buy {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding-top: 1.5rem;
+	margin-top: 1.25rem;
+	border-top: 1px solid rgba(122,90,38,.35);
+}
+
+.catalogue .oac-course-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem; }
+.catalogue .oac-course-price b { font: 400 2.5rem/1 var(--serif); }
+.catalogue .oac-course-price del { color: var(--inkm); }
+.catalogue .oac-course-price small { color: var(--red); }
+.catalogue .c-act { margin: 0; }
+.catalogue .c-act .btn { padding-inline: 1.375rem; }
+.catalogue .lk { display: inline-flex; align-items: center; min-height: 44px; }
+
+.catalogue-faq {
+	display: grid;
+	grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+	gap: clamp(2rem, 6vw, 6rem);
+}
+.catalogue-faq .deva { font-size: 1.6rem; color: var(--red); }
+.catalogue-faq h2 { margin: .75rem 0 1.25rem; }
+.catalogue-faq details { border-top: 1px solid rgba(122,90,38,.35); }
+.catalogue-faq details:last-child { border-bottom: 1px solid rgba(122,90,38,.35); }
+.catalogue-faq summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 1.25rem 0;
+	font-size: 1.125rem;
+	font-weight: 600;
+	line-height: 1.4;
+	cursor: pointer;
+}
+.catalogue-faq summary::-webkit-details-marker { display: none; }
+.catalogue-faq summary::after { content: "+"; color: var(--brassD); font: 400 1.65rem/1 var(--sans); }
+.catalogue-faq details[open] summary::after { content: "\2212"; }
+.catalogue-faq details[open] summary { color: var(--red); }
+.catalogue-faq details p { padding-bottom: 1.5rem; color: var(--inkm); }
+
+@media (max-width: 900px) {
+	.catalogue .catalogue-hero, .catalogue .c-folios, .catalogue-faq { grid-template-columns: minmax(0, 1fr); }
+	.catalogue .catalogue-hero { gap: 0; }
+	.catalogue .catalogue-sky { margin: .75rem 9px 2.75rem; }
+	.catalogue .ph-buy { gap: 1rem 1.5rem; }
+	.catalogue .c-num { line-height: 1.25; }
+}
+
+@media (max-width: 480px) {
+	.catalogue .ph h1 { font-size: 17vw; }
+	.catalogue .ph-lv { align-items: flex-start; }
+	.catalogue .ph-lv .deva { font-size: 1.875rem; }
+	.catalogue .c-folio .c-act { width: 100%; gap: .5rem 1rem; }
+	.catalogue .c-act .btn { flex: 1 0 auto; padding-inline: 1rem; }
+}

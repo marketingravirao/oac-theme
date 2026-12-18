@@ -75,9 +75,13 @@ function oac_enqueue_assets() {
 		$thank_you_css = '/assets/css/pages/thank-you.css';
 		wp_enqueue_style( 'oac-thank-you', get_theme_file_uri( $thank_you_css ), array( 'oac-theme' ), oac_asset_version( $thank_you_css ) );
 	}
-	if ( is_singular( 'course' ) && oac_study_slug( get_queried_object_id() ) ) {
+	if ( is_post_type_archive( 'course' ) || ( is_singular( 'course' ) && oac_study_slug( get_queried_object_id() ) ) ) {
 		$study_css = '/assets/css/pages/course-study.css';
 		wp_enqueue_style( 'oac-course-study', get_theme_file_uri( $study_css ), array( 'oac-theme' ), oac_asset_version( $study_css ) );
+		if ( is_post_type_archive( 'course' ) ) {
+			$catalogue_css = '/assets/css/pages/catalogue.css';
+			wp_enqueue_style( 'oac-catalogue', get_theme_file_uri( $catalogue_css ), array( 'oac-course-study' ), oac_asset_version( $catalogue_css ) );
+		}
 	} elseif ( $is_courses ) {
 		$courses_css = '/assets/css/pages/courses.css';
 		wp_enqueue_style( 'oac-courses', get_theme_file_uri( $courses_css ), array( 'oac-theme' ), oac_asset_version( $courses_css ) );
