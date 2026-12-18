@@ -14,34 +14,8 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 }
 
 function oac_journal_register() {
-	register_post_type(
-		OAC_JOURNAL_TYPE,
-		array(
-			'labels' => array(
-				'name' => __( 'Journal', 'oac-theme' ),
-				'singular_name' => __( 'Journal Article', 'oac-theme' ),
-				'add_new' => __( 'Add Article', 'oac-theme' ),
-				'add_new_item' => __( 'Add New Journal Article', 'oac-theme' ),
-				'edit_item' => __( 'Edit Journal Article', 'oac-theme' ),
-				'new_item' => __( 'New Journal Article', 'oac-theme' ),
-				'view_item' => __( 'View Article', 'oac-theme' ),
-				'view_items' => __( 'View Journal', 'oac-theme' ),
-				'search_items' => __( 'Search Journal', 'oac-theme' ),
-				'all_items' => __( 'All Articles', 'oac-theme' ),
-				'not_found' => __( 'No articles found.', 'oac-theme' ),
-				'menu_name' => __( 'Journal', 'oac-theme' ),
-			),
-			'public' => true,
-			'has_archive' => 'journal',
-			'show_in_rest' => true,
-			'show_in_nav_menus' => true,
-			'menu_icon' => 'dashicons-welcome-write-blog',
-			'menu_position' => 5,
-			'rewrite' => array( 'slug' => 'journal', 'with_front' => false ),
-			'supports' => array( 'title', 'editor', 'excerpt', 'thumbnail', 'author', 'revisions', 'comments', 'custom-fields' ),
-		)
-	);
-
+	// Taxonomies first: their rules (journal/category/…, journal/tag/…) must come before the post
+	// type's own journal/<slug>/<attachment>/ rule, which would otherwise catch them.
 	register_taxonomy(
 		'journal_category',
 		OAC_JOURNAL_TYPE,
@@ -82,13 +56,41 @@ function oac_journal_register() {
 		)
 	);
 }
+	register_post_type(
+		OAC_JOURNAL_TYPE,
+		array(
+			'labels' => array(
+				'name' => __( 'Journal', 'oac-theme' ),
+				'singular_name' => __( 'Journal Article', 'oac-theme' ),
+				'add_new' => __( 'Add Article', 'oac-theme' ),
+				'add_new_item' => __( 'Add New Journal Article', 'oac-theme' ),
+				'edit_item' => __( 'Edit Journal Article', 'oac-theme' ),
+				'new_item' => __( 'New Journal Article', 'oac-theme' ),
+				'view_item' => __( 'View Article', 'oac-theme' ),
+				'view_items' => __( 'View Journal', 'oac-theme' ),
+				'search_items' => __( 'Search Journal', 'oac-theme' ),
+				'all_items' => __( 'All Articles', 'oac-theme' ),
+				'not_found' => __( 'No articles found.', 'oac-theme' ),
+				'menu_name' => __( 'Journal', 'oac-theme' ),
+			),
+			'public' => true,
+			'has_archive' => 'journal',
+			'show_in_rest' => true,
+			'show_in_nav_menus' => true,
+			'menu_icon' => 'dashicons-welcome-write-blog',
+			'menu_position' => 5,
+			'rewrite' => array( 'slug' => 'journal', 'with_front' => false ),
+			'supports' => array( 'title', 'editor', 'excerpt', 'thumbnail', 'author', 'revisions', 'comments', 'custom-fields' ),
+		)
+	);
+
 add_action( 'init', 'oac_journal_register' );
 
 /** New rewrite rules are written once per version of them. */
 function oac_journal_flush_rules() {
-	if ( 'journal-1' !== get_option( 'oac_journal_rewrite' ) ) {
+	if ( 'journal-2' !== get_option( 'oac_journal_rewrite' ) ) {
 		flush_rewrite_rules( false );
-		update_option( 'oac_journal_rewrite', 'journal-1' );
+		update_option( 'oac_journal_rewrite', 'journal-2' );
 	}
 }
 add_action( 'init', 'oac_journal_flush_rules', 99 );
@@ -164,6 +166,13 @@ add_filter( 'body_class', 'oac_journal_body_class' );
  * /blog/category/<slug>/ and /blog/tag/<slug>/ (and the same without /blog).
  */
 function oac_journal_redirect_legacy() {
+	// The blog's own category and tag pages: empty now, so they go to the Journal's.
+	if ( is_category() || is_tag() ) {
+		$old = get_queried_object();
+		$term = $old ? get_term_by( 'slug', $old->slug, is_category() ? 'journal_category' : 'journal_tag' ) : null;
+		wp_safe_redirect( $term ? get_term_link( $term ) : get_post_type_archive_link( OAC_JOURNAL_TYPE ), 301 );
+		exit;
+	}
 	if ( ! is_404() ) {
 		return;
 	}
