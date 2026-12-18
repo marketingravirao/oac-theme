@@ -168,14 +168,14 @@
 .oac-dashboard aside nav :is([aria-current],a:hover,button:hover) { background:#f4ede1; color:#823a25 }
 .oac-main { display:grid; gap:1.35rem }
 .oac-main>.eyebrow { margin-bottom:-1.15rem }
-.oac-learning,.oac-study,.oac-order,.oac-cart-title { display:flex; align-items:center; gap:1.25rem; flex-wrap:wrap; justify-content:space-between }
+.oac-learning,.oac-account-page .oac-study,.oac-order,.oac-cart-title { display:flex; align-items:center; gap:1.25rem; flex-wrap:wrap; justify-content:space-between }
 .oac-learning { border-radius:1rem; padding:clamp(1.4rem,3vw,2.6rem); background:radial-gradient(circle at 92% 105%,#33416c,transparent 55%),#111833; color:white; margin:.5rem 0 1rem }
 .oac-learning>div { flex:1 1 16rem }
 .oac-learning h2 { color:white; margin:.65rem 0 }
 .oac-learning .button { color:#111833; background:#efcf93 }
 .oac-learning .button:hover { color:#111833; background:#fff }
-.oac-study div { flex:auto }
-.oac-study small,.oac-order span { font-size:.9rem; color:#235c48 }
+.oac-account-page .oac-study div { flex:auto }
+.oac-account-page .oac-study small,.oac-order span { font-size:.9rem; color:#235c48 }
 .oac-order + .oac-order { border-top:1px solid #e6dfd4; padding-top:1rem }
 .oac-shortcuts>a { flex:1 1 12rem }
 .oac-shortcuts:empty,.oac-box p:empty { display:none }
@@ -229,7 +229,7 @@
 .oac-cart-note button { padding:.25rem; font:1.6rem/1 sans-serif; border:0; cursor:pointer; color:#fff; background:none }
 .oac-dashboard .oac-learning { margin:0; background:linear-gradient(115deg,#111833,#202e54); padding:clamp(1.45rem,3vw,2.25rem) }
 .oac-learning h2 { margin:0 0 .35rem }
-.oac-study { gap:.8rem }
+.oac-account-page .oac-study { gap:.8rem }
 .oac-dashboard .oac-main { gap:1.1rem }
 .oac-help { padding-top:.6rem }
 @media(max-width:600px) {
