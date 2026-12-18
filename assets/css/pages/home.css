@@ -336,7 +336,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .home-videos__caption { margin-top: 14px; font: 400 20px/1.2 var(--serif); color: var(--cream); }
 .home-videos__dialog { padding: 0; border: 1px solid var(--brass); background: var(--night); color: var(--cream); }
 .home-videos__dialog::backdrop { background: rgba(11, 16, 39, .85); }
-.home-videos__player { display: block; width: min(90vw, 46vh); aspect-ratio: 9 / 16; }
+.home-videos__player { display: block; width: min(90vw, 46vh); aspect-ratio: 9 / 16; border: 0; }
+.home-videos__player[hidden] { display: none; }
 .home-videos__close { position: absolute; right: 8px; top: 8px; z-index: 1; width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--night); color: var(--cream); font-size: 24px; cursor: pointer; }
 
 /* =========================================================================

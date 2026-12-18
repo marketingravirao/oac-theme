@@ -55,17 +55,28 @@
 	const dialog = document.querySelector('[data-home-videos-dialog]');
 	if (!dialog) return;
 	const player = dialog.querySelector('video');
+	const embed = dialog.querySelector('iframe');
 	track.addEventListener('click', (event) => {
 		const card = event.target.closest('[data-video]');
 		if (!card?.dataset.video) return;
-		player.src = card.dataset.video;
-		dialog.showModal();
-		player.play().catch(() => {}); // Native controls remain available if autoplay is blocked.
+		// YouTube, Vimeo and Mux links play in their own player; video files in the native one.
+		const isEmbed = card.dataset.videoType === 'embed';
+		player.hidden = isEmbed;
+		embed.hidden = !isEmbed;
+		if (isEmbed) {
+			embed.src = card.dataset.video;
+			dialog.showModal();
+		} else {
+			player.src = card.dataset.video;
+			dialog.showModal();
+			player.play().catch(() => {}); // Native controls remain available if autoplay is blocked.
+		}
 	});
 	dialog.querySelector('button').addEventListener('click', () => dialog.close());
 	dialog.addEventListener('close', () => {
 		player.pause();
 		player.removeAttribute('src');
 		player.load();
+		embed.removeAttribute('src');
 	});
 })();
