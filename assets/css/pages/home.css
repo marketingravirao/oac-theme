@@ -322,9 +322,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .home-videos__nav-button:hover:not(:disabled) { background: var(--brassL); color: #111833; }
 .home-videos__nav-button:disabled { opacity: .35; cursor: default; }
 .home-videos__nav-button svg { width: 20px; height: 20px; }
-.home-videos__track { display: flex; gap: 24px; margin-top: 24px; padding-bottom: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 0; scrollbar-width: thin; scrollbar-color: rgba(215, 180, 108, .5) transparent; }
-.home-videos__item { flex: 0 0 clamp(180px, 16vw, 210px); scroll-snap-align: start; }
-.home-videos__card { position: relative; display: block; overflow: hidden; width: 100%; aspect-ratio: 3 / 4; padding: 0; border: 1px solid var(--brass); border-radius: 2px; outline: 1px solid rgba(215, 180, 108, .6); outline-offset: -6px; background: #141B37; cursor: pointer; }
+.home-videos__track { display: flex; gap: 24px; margin-top: 32px; padding-bottom: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 0; scrollbar-width: thin; scrollbar-color: rgba(215, 180, 108, .5) transparent; }
+/* Three arched cards per view; the arrows move a whole set of three. */
+.home-videos__item { flex: 0 0 calc((100% - 48px) / 3); scroll-snap-align: start; }
+.home-videos__card { position: relative; display: block; overflow: hidden; width: 100%; aspect-ratio: 9 / 16; padding: 0; border: 1px solid rgba(215, 180, 108, .5); border-bottom: 3px solid var(--brass); border-radius: 999px 999px 0 0; background: #141B37; cursor: pointer; }
 .home-videos__card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(17, 24, 51, .75), transparent 45%); pointer-events: none; }
 .home-videos__card:disabled { cursor: default; opacity: 1; }
 .home-videos__poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 42% 30%; }
@@ -332,7 +333,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .home-videos__play { position: absolute; left: 50%; top: 50%; z-index: 1; display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #F3DFA8, #B08A45 60%, #7A5A26); box-shadow: 0 0 0 8px rgba(215, 180, 108, .18); transition: transform .25s; }
 .home-videos__play-icon { width: 0; height: 0; margin-left: 5px; border-left: 15px solid #111833; border-top: 9px solid transparent; border-bottom: 9px solid transparent; }
 .home-videos__card:hover .home-videos__play { transform: scale(1.08); }
-.home-videos__caption { margin-top: 12px; font: 400 18px/1.2 var(--serif); color: var(--cream); }
+.home-videos__caption { margin-top: 14px; font: 400 20px/1.2 var(--serif); color: var(--cream); }
 .home-videos__dialog { padding: 0; border: 1px solid var(--brass); background: var(--night); color: var(--cream); }
 .home-videos__dialog::backdrop { background: rgba(11, 16, 39, .85); }
 .home-videos__player { display: block; width: min(90vw, 46vh); aspect-ratio: 9 / 16; }
@@ -508,7 +509,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 	.home-teacher__portrait { width: 250px; }
 	.home-teacher__image { height: 358px; }
 	.home-videos__head { flex-direction: column; align-items: flex-start; }
-	.home-videos__item { flex-basis: 56vw; }
+	.home-videos__item { flex-basis: 62vw; }
 	.home-mission__art { --s: .6; }
 }
 @media (max-width: 560px) {

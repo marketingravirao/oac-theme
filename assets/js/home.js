@@ -21,7 +21,9 @@
 		next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
 	};
 	const move = (direction) => {
-		const step = track.children[1].offsetLeft - track.children[0].offsetLeft;
+		// One press moves a whole view (three cards on wider screens).
+		const card = track.children[1].offsetLeft - track.children[0].offsetLeft;
+		const step = Math.max(1, Math.round((track.clientWidth + card - track.children[0].offsetWidth) / card)) * card;
 		const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 		track.scrollBy({ left: direction * step, behavior: reduced ? 'instant' : 'smooth' });
 	};
