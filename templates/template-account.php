@@ -21,14 +21,32 @@ if ( $signed && 'login' === $view ) {
 nocache_headers();
 get_header();
 ?>
-<main class="oac-account-page">
+<main class="oac-account-page<?php echo 'cart' === $view ? ' oac-cart-page' : ''; ?>">
 <div class="site-width">
 	<?php if ( ! $ready ) : ?>
 		<section class="oac-box"><h1>Customer services are unavailable</h1><a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Contact support</a></section>
 	<?php elseif ( 'cart' === $view ) : ?>
 		<div class="oac-cart-title">
-			<div><a class="oac-back" href="<?php echo esc_url( home_url( '/our-courses/' ) ); ?>">← Continue browsing</a><h1>Your cart</h1></div>
+			<h1>Your <i>cart</i></h1>
+			<a class="oac-back" href="<?php echo esc_url( home_url( '/our-courses/' ) ); ?>">&larr; Continue browsing</a>
 		</div>
+		<?php
+		// Optional display metadata only. The commerce plugin supplies eligibility and pricing.
+		$path = oac_learning_path();
+		$levels = array_flip( array_column( $path, 'slug' ) );
+		foreach ( oac_home_course_posts() as $course ) :
+			$slug = oac_study_slug( $course->ID );
+			$index = $levels[ $slug ] ?? null;
+			?>
+			<template data-cart-course="<?php echo (int) $course->ID; ?>"
+				data-href="<?php echo esc_url( get_permalink( $course->ID ) ); ?>"
+				<?php if ( null !== $index ) : ?>
+					data-level="<?php echo $index + 1; ?>"
+					data-lessons="<?php echo esc_attr( $path[ $index ]['lessons'] ); ?>"
+				<?php endif; ?>>
+				<?php if ( null !== $index ) oac_course_illustration( 'level-' . ( $index + 1 ) ); ?>
+			</template>
+		<?php endforeach; ?>
 		<?php if ( ! $signed ) oac_account_auth_markup( 'cart' ); ?>
 		<?php echo do_shortcode( '[oac_cart]' ); ?>
 	<?php elseif ( ! $signed ) : ?>

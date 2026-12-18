@@ -245,3 +245,43 @@
 .oac-inline-auth .oac-auth-step input[name=code] { text-align:center; font-size:1.35rem; letter-spacing:.32em }
 .oac-identity .oac-compass { font:2rem/1 Georgia,serif }
 .oac-login .oac-auth-modal__content h1 { line-height:1.08 }
+
+/* Cart only. The checkout and student dashboard keep their own layouts. */
+.oac-account-page.oac-cart-page {
+	background: #ece8e1 url("../images/plaster-light.png") repeat;
+	background-size: 25rem;
+	padding-block: clamp(2rem, 4.5vw, 4.5rem) clamp(4rem, 7vw, 7rem);
+}
+.oac-cart-page .oac-cart-title {
+	gap: .75rem 1.5rem;
+	padding-bottom: 1.5rem;
+	margin-bottom: clamp(1.5rem, 3vw, 2.75rem);
+	border-bottom: 1px solid rgb(122 90 38 / 35%);
+}
+.oac-cart-page h1 { margin: 0; font-size: clamp(3.5rem, 5.5vw, 5.5rem); }
+.oac-cart-page h1 i { color: #b83f2a; }
+.oac-cart-page .oac-cart-title .oac-back {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	color: #111833;
+	font-size: 1rem;
+	text-underline-offset: .35rem;
+	text-decoration-color: #b08a45;
+}
+.oac-cart-page .oac-cart-title .oac-back:hover { color: #963522; }
+.oac-cart-page .oc-cover[data-level] {
+	background: #111833 url("../images/card-sky.jpg") var(--position, 50% 50%) / 240% auto;
+}
+.oac-cart-page .oc-cover[data-level="1"] { --position: 8% 12%; }
+.oac-cart-page .oc-cover[data-level="2"] { --position: 42% 40%; }
+.oac-cart-page .oc-cover[data-level="3"] { --position: 78% 30%; }
+.oac-cart-page .oc-cover[data-level="4"] { --position: 30% 70%; }
+.oac-cart-page .oc-summary > h2 {
+	background-image: url("../images/plaster-dark.png");
+	background-size: 25rem;
+}
+@media (max-width: 26rem) {
+	.oac-cart-page .oac-cart-title { display: grid; gap: .25rem; padding-bottom: .75rem; }
+	.oac-cart-page .oac-back { grid-row: 1; }
+}
