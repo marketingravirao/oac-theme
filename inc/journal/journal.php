@@ -1,0 +1,268 @@
+<?php
+/**
+ * The Journal: one post type for the articles that used to be split between the blog (posts)
+ * and News. URLs: /journal/, /journal/<slug>/, /journal/category/<slug>/, /journal/tag/<slug>/.
+ * Old blog and news addresses redirect here (see oac_journal_redirect_legacy()).
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+const OAC_JOURNAL_TYPE = 'journal';
+
+if ( defined( 'WP_CLI' ) && WP_CLI ) {
+	require_once __DIR__ . '/cli.php';
+}
+
+function oac_journal_register() {
+	register_post_type(
+		OAC_JOURNAL_TYPE,
+		array(
+			'labels' => array(
+				'name' => __( 'Journal', 'oac-theme' ),
+				'singular_name' => __( 'Journal Article', 'oac-theme' ),
+				'add_new' => __( 'Add Article', 'oac-theme' ),
+				'add_new_item' => __( 'Add New Journal Article', 'oac-theme' ),
+				'edit_item' => __( 'Edit Journal Article', 'oac-theme' ),
+				'new_item' => __( 'New Journal Article', 'oac-theme' ),
+				'view_item' => __( 'View Article', 'oac-theme' ),
+				'view_items' => __( 'View Journal', 'oac-theme' ),
+				'search_items' => __( 'Search Journal', 'oac-theme' ),
+				'all_items' => __( 'All Articles', 'oac-theme' ),
+				'not_found' => __( 'No articles found.', 'oac-theme' ),
+				'menu_name' => __( 'Journal', 'oac-theme' ),
+			),
+			'public' => true,
+			'has_archive' => 'journal',
+			'show_in_rest' => true,
+			'show_in_nav_menus' => true,
+			'menu_icon' => 'dashicons-welcome-write-blog',
+			'menu_position' => 5,
+			'rewrite' => array( 'slug' => 'journal', 'with_front' => false ),
+			'supports' => array( 'title', 'editor', 'excerpt', 'thumbnail', 'author', 'revisions', 'comments', 'custom-fields' ),
+		)
+	);
+
+	register_taxonomy(
+		'journal_category',
+		OAC_JOURNAL_TYPE,
+		array(
+			'labels' => array(
+				'name' => __( 'Journal Categories', 'oac-theme' ),
+				'singular_name' => __( 'Journal Category', 'oac-theme' ),
+				'menu_name' => __( 'Categories', 'oac-theme' ),
+				'all_items' => __( 'All Categories', 'oac-theme' ),
+				'edit_item' => __( 'Edit Category', 'oac-theme' ),
+				'add_new_item' => __( 'Add New Category', 'oac-theme' ),
+			),
+			'hierarchical' => true,
+			'public' => true,
+			'show_in_rest' => true,
+			'show_admin_column' => true,
+			'rewrite' => array( 'slug' => 'journal/category', 'with_front' => false, 'hierarchical' => true ),
+		)
+	);
+
+	register_taxonomy(
+		'journal_tag',
+		OAC_JOURNAL_TYPE,
+		array(
+			'labels' => array(
+				'name' => __( 'Journal Tags', 'oac-theme' ),
+				'singular_name' => __( 'Journal Tag', 'oac-theme' ),
+				'menu_name' => __( 'Tags', 'oac-theme' ),
+				'all_items' => __( 'All Tags', 'oac-theme' ),
+				'edit_item' => __( 'Edit Tag', 'oac-theme' ),
+				'add_new_item' => __( 'Add New Tag', 'oac-theme' ),
+			),
+			'hierarchical' => false,
+			'public' => true,
+			'show_in_rest' => true,
+			'show_admin_column' => true,
+			'rewrite' => array( 'slug' => 'journal/tag', 'with_front' => false ),
+		)
+	);
+}
+add_action( 'init', 'oac_journal_register' );
+
+/** New rewrite rules are written once per version of them. */
+function oac_journal_flush_rules() {
+	if ( 'journal-1' !== get_option( 'oac_journal_rewrite' ) ) {
+		flush_rewrite_rules( false );
+		update_option( 'oac_journal_rewrite', 'journal-1' );
+	}
+}
+add_action( 'init', 'oac_journal_flush_rules', 99 );
+
+/** Articles are written in the Journal only: the core Posts screens are hidden. */
+function oac_journal_hide_posts() {
+	remove_menu_page( 'edit.php' );
+}
+add_action( 'admin_menu', 'oac_journal_hide_posts' );
+
+function oac_journal_hide_new_post( $admin_bar ) {
+	$admin_bar->remove_node( 'new-post' );
+}
+add_action( 'admin_bar_menu', 'oac_journal_hide_new_post', 999 );
+
+/**
+ * Nine cards a page (three full rows). The first page of the Journal also shows the newest
+ * article as the featured one above the grid, so it takes ten and later pages start after them.
+ */
+const OAC_JOURNAL_PER_PAGE = 9;
+
+function oac_journal_query( $query ) {
+	if ( is_admin() || ! $query->is_main_query() ) {
+		return;
+	}
+	if ( $query->is_tax( array( 'journal_category', 'journal_tag' ) ) ) {
+		$query->set( 'posts_per_page', OAC_JOURNAL_PER_PAGE );
+	} elseif ( $query->is_post_type_archive( OAC_JOURNAL_TYPE ) ) {
+		$paged = max( 1, (int) $query->get( 'paged' ) );
+		$query->set( 'posts_per_page', 1 === $paged ? OAC_JOURNAL_PER_PAGE + 1 : OAC_JOURNAL_PER_PAGE );
+		if ( $paged > 1 ) {
+			$query->set( 'offset', OAC_JOURNAL_PER_PAGE + 1 + OAC_JOURNAL_PER_PAGE * ( $paged - 2 ) );
+		}
+	}
+}
+add_action( 'pre_get_posts', 'oac_journal_query' );
+
+/** With the featured article on page one, the page count is 1 + the rest in nines. */
+function oac_journal_found_posts( $found, $query ) {
+	if ( is_admin() || ! $query->is_main_query() || ! $query->is_post_type_archive( OAC_JOURNAL_TYPE ) ) {
+		return $found;
+	}
+	$pages = 1 + (int) ceil( max( 0, $found - OAC_JOURNAL_PER_PAGE - 1 ) / OAC_JOURNAL_PER_PAGE );
+	// WordPress divides found_posts by this page's posts_per_page to get the page count.
+	return $pages * (int) $query->get( 'posts_per_page' );
+}
+add_filter( 'found_posts', 'oac_journal_found_posts', 10, 2 );
+
+function oac_journal_is_page() {
+	return is_post_type_archive( OAC_JOURNAL_TYPE ) || is_singular( OAC_JOURNAL_TYPE ) || is_tax( array( 'journal_category', 'journal_tag' ) );
+}
+
+function oac_journal_assets() {
+	if ( ! oac_journal_is_page() ) {
+		return;
+	}
+	$css = '/assets/css/pages/journal.css';
+	wp_enqueue_style( 'oac-journal', get_theme_file_uri( $css ), array( 'oac-theme' ), oac_asset_version( $css ) );
+}
+add_action( 'wp_enqueue_scripts', 'oac_journal_assets', 20 );
+
+function oac_journal_body_class( $classes ) {
+	if ( oac_journal_is_page() ) {
+		$classes[] = 'journal-body';
+	}
+	return $classes;
+}
+add_filter( 'body_class', 'oac_journal_body_class' );
+
+/**
+ * Old addresses of the blog and of News move to the Journal for good (301):
+ * /blog/<slug>/, /news/<slug>/, /<slug>/ of a moved article, /blog/, /news/, /our-blog/,
+ * /blog/category/<slug>/ and /blog/tag/<slug>/ (and the same without /blog).
+ */
+function oac_journal_redirect_legacy() {
+	if ( ! is_404() ) {
+		return;
+	}
+	$path = trim( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '', PHP_URL_PATH ), '/' );
+	$home_path = trim( (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ), '/' );
+	if ( $home_path && 0 === strpos( $path, $home_path . '/' ) ) {
+		$path = substr( $path, strlen( $home_path ) + 1 );
+	}
+	$path = preg_replace( '~/page/(\d+)$~', '', $path );
+	$target = '';
+
+	if ( in_array( $path, array( 'blog', 'news', 'our-blog', 'blogs' ), true ) ) {
+		$target = get_post_type_archive_link( OAC_JOURNAL_TYPE );
+	} elseif ( preg_match( '~^(?:blog/)?(category|tag)/(?:.+/)?([^/]+)$~', $path, $m ) ) {
+		$term = get_term_by( 'slug', sanitize_title( $m[2] ), 'category' === $m[1] ? 'journal_category' : 'journal_tag' );
+		$target = $term ? get_term_link( $term ) : get_post_type_archive_link( OAC_JOURNAL_TYPE );
+	} elseif ( preg_match( '~^(?:(?:blog|news)/)?([^/]+)$~', $path, $m ) ) {
+		$found = get_posts(
+			array(
+				'post_type' => OAC_JOURNAL_TYPE,
+				'name' => sanitize_title( $m[1] ),
+				'post_status' => 'publish',
+				'posts_per_page' => 1,
+				'fields' => 'ids',
+			)
+		);
+		if ( $found ) {
+			$target = get_permalink( $found[0] );
+		} elseif ( 0 === strpos( $path, 'blog/' ) || 0 === strpos( $path, 'news/' ) ) {
+			$target = get_post_type_archive_link( OAC_JOURNAL_TYPE );
+		}
+	}
+
+	if ( $target && ! is_wp_error( $target ) ) {
+		wp_safe_redirect( $target, 301 );
+		exit;
+	}
+}
+add_action( 'template_redirect', 'oac_journal_redirect_legacy', 5 );
+
+/* ---------- helpers for the templates ---------- */
+
+function oac_journal_read_minutes( $post = null ) {
+	$words = str_word_count( wp_strip_all_tags( (string) get_post_field( 'post_content', $post ) ) );
+	return max( 1, (int) ceil( $words / 220 ) );
+}
+
+/** The first category of an article (the one shown on its card), or null. */
+function oac_journal_primary_category( $post = null ) {
+	$terms = get_the_terms( $post, 'journal_category' );
+	return ( $terms && ! is_wp_error( $terms ) ) ? $terms[0] : null;
+}
+
+function oac_journal_excerpt( $post = null, $words = 26 ) {
+	$post = get_post( $post );
+	$text = has_excerpt( $post ) ? $post->post_excerpt : $post->post_content;
+	return wp_trim_words( wp_strip_all_tags( strip_shortcodes( $text ) ), $words );
+}
+
+/** Categories that have articles, in name order, for the filter on the Journal. */
+function oac_journal_categories() {
+	$terms = get_terms(
+		array(
+			'taxonomy' => 'journal_category',
+			'hide_empty' => true,
+			'orderby' => 'name',
+		)
+	);
+	return is_wp_error( $terms ) ? array() : $terms;
+}
+
+/** Articles to read next: the same category first, then the newest. */
+function oac_journal_related( $post, $count = 3 ) {
+	$post = get_post( $post );
+	$ids = array();
+	$category = oac_journal_primary_category( $post );
+	if ( $category ) {
+		$ids = get_posts(
+			array(
+				'post_type' => OAC_JOURNAL_TYPE,
+				'posts_per_page' => $count,
+				'post__not_in' => array( $post->ID ),
+				'fields' => 'ids',
+				'tax_query' => array( array( 'taxonomy' => 'journal_category', 'terms' => $category->term_id ) ),
+			)
+		);
+	}
+	if ( count( $ids ) < $count ) {
+		$ids = array_merge(
+			$ids,
+			get_posts(
+				array(
+					'post_type' => OAC_JOURNAL_TYPE,
+					'posts_per_page' => $count - count( $ids ),
+					'post__not_in' => array_merge( array( $post->ID ), $ids ),
+					'fields' => 'ids',
+				)
+			)
+		);
+	}
+	return array_map( 'get_post', $ids );
+}
