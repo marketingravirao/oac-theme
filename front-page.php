@@ -197,7 +197,14 @@ get_template_part( 'template-parts/sections/home/courses', null, compact( 'path'
   <div class="wrap">
     <div class="c-center"><h2>How the Online Courses Work</h2></div>
     <figure style="margin:0">
-      <div class="c-win"><div class="slot" data-picture-slot>Demo lesson video</div><button class="c-play" type="button" aria-label="Play the demo lesson"><b></b></button></div>
+      <div class="c-win">
+        <iframe
+          src="https://player.mux.com/luwAgdv2v0282ekb16sU9jdGBdrSN18yGGm6rhbLVAjI"
+          title="<?php esc_attr_e( 'Demo lesson from Online Astrology Classes', 'oac-theme' ); ?>"
+          width="1280" height="720" loading="lazy"
+          allow="autoplay; fullscreen; picture-in-picture; encrypted-media; accelerometer; gyroscope"
+          allowfullscreen></iframe>
+      </div>
       <div class="c-sill"></div>
       <figcaption class="c-wcap">Demo lesson: a part of a lesson from the course</figcaption>
     </figure>
