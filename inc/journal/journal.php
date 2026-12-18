@@ -53,7 +53,7 @@ function oac_journal_register() {
 			'rewrite' => array( 'slug' => 'journal/tag', 'with_front' => false ),
 		)
 	);
-}
+
 	register_post_type(
 		OAC_JOURNAL_TYPE,
 		array(
@@ -81,7 +81,7 @@ function oac_journal_register() {
 			'supports' => array( 'title', 'editor', 'excerpt', 'thumbnail', 'author', 'revisions', 'comments', 'custom-fields' ),
 		)
 	);
-
+}
 add_action( 'init', 'oac_journal_register' );
 
 /**
