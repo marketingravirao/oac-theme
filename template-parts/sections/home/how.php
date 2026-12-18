@@ -1,18 +1,29 @@
-<section class="c-sec c-light" id="how">
-	<div class="wrap">
-		<div class="c-center"><h2><?php esc_html_e( 'How the Online Courses Work', 'oac-theme' ); ?></h2></div>
-		<figure class="c-how-demo">
-			<div class="c-win"><div class="slot">Demo lesson video</div></div>
-			<div class="c-sill"></div>
-			<figcaption class="c-wcap"><?php esc_html_e( 'Demo lesson: a part of a lesson from the course', 'oac-theme' ); ?></figcaption>
-		</figure>
-		<ol class="c-4">
-			<li><span class="deva">१</span><span><?php esc_html_e( 'Choose a course', 'oac-theme' ); ?></span></li>
-			<li><span class="deva">२</span><span><?php esc_html_e( 'Pay online', 'oac-theme' ); ?></span></li>
-			<li><span class="deva">३</span><span><?php esc_html_e( 'Log in', 'oac-theme' ); ?></span></li>
-			<li><span class="deva">४</span><span><?php esc_html_e( 'Start learning', 'oac-theme' ); ?></span></li>
-		</ol>
-		<p class="c-intro c-note"><?php esc_html_e( 'All lessons are recorded videos, so you can study at your own pace on a computer, tablet or phone. Each course gives you 6 months of access.', 'oac-theme' ); ?></p>
-		<ul class="c-chips"><li>Multilingual</li><li>Secure online payment</li></ul>
-	</div>
+<?php
+defined( 'ABSPATH' ) || exit;
+?>
+<section class="home-section home-section--light home-how" id="how">
+  <div class="home-container">
+    <div class="home-heading"><h2 class="home-section__title">How the Online Courses Work</h2></div>
+    <figure class="home-how__figure">
+      <div class="home-how__window">
+        <iframe class="home-how__player"
+          src="https://player.mux.com/luwAgdv2v0282ekb16sU9jdGBdrSN18yGGm6rhbLVAjI"
+          title="<?php esc_attr_e( 'Demo lesson from Online Astrology Classes', 'oac-theme' ); ?>"
+          width="1280" height="720" loading="lazy"
+          allow="autoplay; fullscreen; picture-in-picture; encrypted-media; accelerometer; gyroscope"
+          allowfullscreen></iframe>
+      </div>
+      <div class="home-sill home-how__sill"></div>
+      <figcaption class="home-how__caption">Demo lesson: a part of a lesson from the course</figcaption>
+    </figure>
+    <ol class="home-how__steps">
+      <?php foreach ( array( '१' => 'Choose a course', '२' => 'Pay online', '३' => 'Log in', '४' => 'Start learning' ) as $numeral => $step ) : ?>
+        <li class="home-how__step"><span class="home-deva home-how__step-numeral"><?php echo esc_html( $numeral ); ?></span><span class="home-how__step-label"><?php echo esc_html( $step ); ?></span></li>
+      <?php endforeach; ?>
+    </ol>
+    <p class="home-how__note">All lessons are recorded videos, so you can study at your own pace on a computer, tablet or phone. Each course gives you 6 months of access.</p>
+    <p class="home-how__languages"><b class="home-how__languages-label">Available now:</b> English<br><b class="home-how__languages-label">Coming soon:</b> Hindi, Gujarati, Telugu and Sanskrit</p>
+    <div class="home-how__ai"><h3 class="home-how__ai-title">Traditional Knowledge. Modern Technology.</h3><p class="home-how__ai-text">All course content is developed and taught by Dr. Ravi Rao. We use AI-powered technology to make his original teachings accessible to students in multiple languages, while preserving the depth, meaning and authenticity of classical Jyotisha.</p></div>
+    <ul class="home-how__chips"><li class="home-how__chip">Multilingual</li><li class="home-how__chip">Secure online payment</li></ul>
+  </div>
 </section>

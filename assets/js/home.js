@@ -1,11 +1,13 @@
 (() => {
-	const form = document.querySelector('#main .fm');
-	form?.addEventListener('invalid', () => form.classList.add('tried'), true);
+	// Contact form: show field errors only after the first submit attempt.
+	const form = document.querySelector('[data-home-form]');
+	form?.addEventListener('invalid', () => form.classList.add('home-form--tried'), true);
 
-	const track = document.querySelector('#teacher .c-vtrack');
+	// Short videos: slider buttons and the player dialog.
+	const track = document.querySelector('[data-home-videos-track]');
 	if (!track) return;
-	const previous = document.querySelector('#teacher .c-vprev');
-	const next = document.querySelector('#teacher .c-vnext');
+	const previous = document.querySelector('[data-home-videos-prev]');
+	const next = document.querySelector('[data-home-videos-next]');
 	const update = () => {
 		previous.disabled = track.scrollLeft < 4;
 		next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
@@ -21,7 +23,8 @@
 	window.addEventListener('resize', update);
 	update();
 
-	const dialog = document.getElementById('home-video');
+	const dialog = document.querySelector('[data-home-videos-dialog]');
+	if (!dialog) return;
 	const player = dialog.querySelector('video');
 	track.addEventListener('click', (event) => {
 		const card = event.target.closest('[data-video]');

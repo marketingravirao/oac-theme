@@ -1,42 +1,52 @@
-<section class="c-sec c-light fsc" id="contact">
-	<div class="wrap fm-wrap">
-		<div class="fm-left">
-			<h2><?php esc_html_e( 'Begin Your Education in', 'oac-theme' ); ?> <i><?php esc_html_e( 'Jyotisha', 'oac-theme' ); ?></i></h2>
-			<p class="fm-lead"><?php esc_html_e( 'Start with the foundations of Vedic astrology and progress towards advanced knowledge and professional practice through our structured learning programmes.', 'oac-theme' ); ?></p>
-			<a class="btn" href="#path"><?php esc_html_e( 'Explore Courses', 'oac-theme' ); ?></a>
-			<ul class="fm-contacts">
-				<li><span><small>Email</small><a href="mailto:support@onlineastrologyclasses.com">support@onlineastrologyclasses.com</a></span></li>
-				<li><span><small>WhatsApp</small><a href="https://wa.me/918320345627">+91 83203 45627</a></span></li>
-				<li><span><small>Office</small>B-302, Balleshwar Square, S.G. Highway, Ahmedabad 380015</span></li>
-			</ul>
-		</div>
-		<div class="fm-card">
-			<h3><?php esc_html_e( 'Ask a question', 'oac-theme' ); ?></h3>
-			<p class="fm-sub"><?php esc_html_e( 'Tell us a little about yourself and we will help you choose the right level.', 'oac-theme' ); ?></p>
-			<form class="fm" novalidate action="<?php echo esc_url( home_url( '/thank-you/' ) ); ?>" method="post">
-				<div class="fm-grid">
-					<div class="fm-f"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
-					<div class="fm-f"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-					<div class="fm-f"><label for="f-wa">WhatsApp <small>optional</small></label><input id="f-wa" name="whatsapp" type="tel" autocomplete="tel"></div>
-					<div class="fm-f"><label for="f-country">Country <small>optional</small></label><input id="f-country" name="country" autocomplete="country-name"></div>
-					<div class="fm-f full"><label for="f-course">Course</label><select id="f-course" name="course"><option value="">Not sure yet</option><?php foreach ( oac_home_course_posts() as $course ) : ?><option><?php echo esc_html( get_the_title( $course ) ); ?></option><?php endforeach; ?></select></div>
-					<div class="fm-f full"><label for="f-q">Your question <small>optional</small></label><textarea id="f-q" name="question" rows="4"></textarea></div>
-				</div>
-				<label class="fm-ok"><input type="checkbox" name="consent" required><span>I agree to the <a href="<?php echo esc_url( home_url( '/privacy-policy/' ) ); ?>">Privacy Policy</a>.</span></label>
-				<button class="btn fm-send" type="submit"><?php esc_html_e( 'Send', 'oac-theme' ); ?></button>
-			</form>
-		</div>
-	</div>
-	<script>
-	(function () {
-		var form = document.querySelector('#contact .fm');
-		if (!form) return;
-		form.addEventListener('submit', function (event) {
-			if (!form.checkValidity()) {
-				event.preventDefault();
-				form.reportValidity();
-			}
-		});
-	})();
-	</script>
+<?php
+defined( 'ABSPATH' ) || exit;
+
+$path = $args['path'] ?? oac_learning_path();
+?>
+<section class="home-section home-section--light home-contact" id="contact">
+  <div class="home-container home-contact__inner">
+    <div class="home-contact__intro">
+      <h2 class="home-section__title home-contact__title">Begin Your Education in <i>Jyotisha</i></h2>
+      <p class="home-contact__lead">Start with the foundations of Vedic astrology and progress towards advanced knowledge and professional practice through our structured learning programmes.</p>
+      <a class="home-button home-contact__button" href="#path">Explore Courses</a>
+      <ul class="home-contact__details">
+        <li class="home-contact__detail"><svg class="home-contact__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg><span><small class="home-contact__label">Email</small><a class="home-contact__link" href="mailto:support@onlineastrologyclasses.com">support@onlineastrologyclasses.com</a></span></li>
+        <li class="home-contact__detail"><svg class="home-contact__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-4-1.1z"></path><path d="M9 9.5c.3 2 2.2 4 4.5 4.6l1-1.2 1.8.8-.4 1.6c-3.5.2-7-3.2-7.2-6.6l1.6-.5.8 1.8z"></path></svg><span><small class="home-contact__label">WhatsApp</small><a class="home-contact__link" href="https://wa.me/918320345627">+91 83203 45627</a></span></li>
+        <li class="home-contact__detail"><svg class="home-contact__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg><span><small class="home-contact__label">Office</small>B-302, Balleshwar Square, S.G. Highway, Ahmedabad 380015</span></li>
+      </ul>
+    </div>
+    <div class="home-contact__card">
+      <h3 class="home-contact__card-title">Ask a question</h3>
+      <p class="home-contact__card-text">Tell us a little about yourself and we will help you choose the right level.</p>
+      <form class="home-form" data-home-form action="mailto:support@onlineastrologyclasses.com" method="post" enctype="text/plain" aria-label="Ask a question">
+        <div class="home-form__grid">
+          <div class="home-form__field"><label class="home-form__label" for="home-form-name">Name</label><input class="home-form__input" id="home-form-name" name="name" autocomplete="name" required aria-describedby="home-form-name-error"><span class="home-form__error" id="home-form-name-error">Enter your name</span></div>
+          <div class="home-form__field"><label class="home-form__label" for="home-form-email">Email</label><input class="home-form__input" id="home-form-email" name="email" type="email" autocomplete="email" required aria-describedby="home-form-email-error"><span class="home-form__error" id="home-form-email-error">Enter an email address like name@example.com</span></div>
+          <div class="home-form__field"><label class="home-form__label" for="home-form-whatsapp">WhatsApp <small class="home-form__optional">optional</small></label><input class="home-form__input" id="home-form-whatsapp" name="whatsapp" type="tel" autocomplete="tel" placeholder="+91 98765 43210"></div>
+          <div class="home-form__field"><label class="home-form__label" for="home-form-country">Country <small class="home-form__optional">optional</small></label><input class="home-form__input" id="home-form-country" name="country" autocomplete="country-name"></div>
+          <fieldset class="home-form__field home-form__field--full"><legend class="home-form__label">Your experience with Jyotisha</legend>
+            <div class="home-form__chips">
+              <?php foreach ( array( 'none' => 'None yet', 'basics' => 'I know the basics', 'self-study' => 'I study on my own', 'practise' => 'I already practise' ) as $value => $label ) : ?>
+                <label class="home-form__chip"><input class="home-form__chip-input" type="radio" name="experience" value="<?php echo esc_attr( $value ); ?>" <?php checked( 'none', $value ); ?>><span class="home-form__chip-label"><?php echo esc_html( $label ); ?></span></label>
+              <?php endforeach; ?>
+            </div>
+          </fieldset>
+          <fieldset class="home-form__field home-form__field--full"><legend class="home-form__label">Your goal</legend>
+            <div class="home-form__chips">
+              <?php foreach ( array( 'personal' => 'For myself and my family', 'professional' => 'Professional practice', 'unsure' => 'Not sure yet' ) as $value => $label ) : ?>
+                <label class="home-form__chip"><input class="home-form__chip-input" type="radio" name="goal" value="<?php echo esc_attr( $value ); ?>" <?php checked( 'personal', $value ); ?>><span class="home-form__chip-label"><?php echo esc_html( $label ); ?></span></label>
+              <?php endforeach; ?>
+            </div>
+          </fieldset>
+          <div class="home-form__field home-form__field--full"><label class="home-form__label" for="home-form-course">Course</label>
+            <select class="home-form__input home-form__input--select" id="home-form-course" name="course"><option value="">Not sure yet</option><?php foreach ( $path as $index => $card ) : ?><option><?php echo esc_html( sprintf( 'Level %d: %s', $index + 1, $card['title'] ) ); ?></option><?php endforeach; ?><option>Complete Path</option><option>For organisations</option></select></div>
+          <div class="home-form__field home-form__field--full"><label class="home-form__label" for="home-form-question">Your question <small class="home-form__optional">optional</small></label><textarea class="home-form__input home-form__input--textarea" id="home-form-question" name="question" rows="4"></textarea></div>
+        </div>
+        <label class="home-form__consent"><input class="home-form__checkbox" type="checkbox" name="consent" required aria-describedby="home-form-consent-error"><span>I agree to the <a class="home-form__consent-link" href="<?php echo esc_url( get_privacy_policy_url() ?: home_url( '/legal/privacy/' ) ); ?>">Privacy Policy</a>.</span></label>
+        <span class="home-form__error home-form__error--consent" id="home-form-consent-error">Please agree to the Privacy Policy to send the form</span>
+        <button class="home-button home-form__send" type="submit">Send</button>
+        <p class="home-form__note">Send opens your email app with your question ready to go.</p>
+      </form>
+    </div>
+  </div>
 </section>

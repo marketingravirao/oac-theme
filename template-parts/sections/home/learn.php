@@ -1,5 +1,7 @@
 <?php
-$learn_items = array(
+defined( 'ABSPATH' ) || exit;
+
+$abilities = array(
 	array( 'Level 1', 'Read a birth chart through its signs, planets, houses and the 27 nakshatras.' ),
 	array( 'Level 2', 'Judge the twelve houses of a horoscope and match two charts for marriage.' ),
 	array( 'Level 3', 'Cast a horoscope and calculate the positions of the planets yourself.' ),
@@ -8,16 +10,16 @@ $learn_items = array(
 	array( 'Level 4', 'Refine a reading with transits, divisional charts, Ashtakavarga and the Jaimini system.' ),
 );
 ?>
-<section class="c-sec c-light" id="learn">
-	<div class="wrap">
-		<div class="c-center">
-			<h2><?php esc_html_e( 'What You Will Learn', 'oac-theme' ); ?></h2>
-			<p class="c-intro"><?php esc_html_e( 'Six abilities, each built on the one before.', 'oac-theme' ); ?></p>
-		</div>
-		<ol class="c-tabs">
-			<?php foreach ( $learn_items as $item ) : ?>
-				<li class="c-tab"><small><?php echo esc_html( $item[0] ); ?></small><p><?php echo esc_html( $item[1] ); ?></p></li>
-			<?php endforeach; ?>
-		</ol>
-	</div>
+<section class="home-section home-section--light home-learn" id="learn">
+  <div class="home-container">
+    <div class="home-heading">
+      <h2 class="home-section__title">What You Will Learn</h2>
+      <p class="home-section__intro">Six abilities, each built on the one before.</p>
+    </div>
+    <ol class="home-learn__tablets">
+      <?php foreach ( $abilities as $ability ) : ?>
+        <li class="home-learn__tablet"><small class="home-learn__level"><?php echo esc_html( $ability[0] ); ?></small><p class="home-learn__text"><?php echo esc_html( $ability[1] ); ?></p></li>
+      <?php endforeach; ?>
+    </ol>
+  </div>
 </section>

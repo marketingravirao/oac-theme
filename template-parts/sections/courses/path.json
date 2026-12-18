@@ -6,7 +6,8 @@
     "title": "Predictive Astrologer",
     "description": "The 27 nakshatras, the signs, planets, ascendants and houses, with horary astrology and birth numbers.",
     "price": "₹9,500",
-    "lessons": "13 lessons"
+    "lessons": "13 lessons",
+    "home_description": "Build a solid foundation in Jyotisha and learn to interpret birth charts for yourself and your family. Explore the signs, planets, houses, nakshatras, horary astrology and Magical Astrology."
   },
   {
     "slug": "professional-astrologer",
@@ -16,7 +17,7 @@
     "description": "Astronomy and the history of Vedic astrology, the houses and their judgement, marriage matching and longevity.",
     "price": "₹12,500",
     "lessons": "11 lessons",
-    "home_description": "Astronomy and the history of Vedic astrology, the houses and their judgement, and marriage matching."
+    "home_description": "Develop deeper skills in horoscope interpretation, understand the patterns behind life events, explore relationship compatibility and study the classical principles of longevity."
   },
   {
     "slug": "master-of-astrology",
@@ -25,7 +26,8 @@
     "title": "Master of Astrology",
     "description": "Panchanga and Muhurta, horoscope casting, Vimshottari Dasha, Shadbala, mundane astrology and the Tajika system.",
     "price": "₹15,000",
-    "lessons": "16 lessons"
+    "lessons": "16 lessons",
+    "home_description": "Learn to calculate horoscopes, assess planetary strength, choose favourable moments and apply classical Dasha techniques to understand the timing of life events."
   },
   {
     "slug": "guru-of-astrology",
@@ -35,6 +37,6 @@
     "description": "Transits (Gochar and Kakshya), divisional charts, Ashtakavarga, medical astrology and Jaimini astrology.",
     "price": "₹25,000",
     "lessons": "11 lessons",
-    "home_description": "Includes advanced modules such as transits (Gochar and Kakshya), divisional charts, Ashtakavarga, medical astrology and Jaimini astrology."
+    "home_description": "Refine your interpretations and develop greater professional expertise through advanced techniques, including transits, divisional charts, Ashtakavarga, medical astrology and the Jaimini system."
   }
 ]

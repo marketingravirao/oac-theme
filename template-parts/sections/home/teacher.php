@@ -1,54 +1,34 @@
-<section class="c-sec c-dark dk" id="teacher">
-	<div class="wrap c-tch">
-		<div>
-			<h2><?php esc_html_e( 'Your Teacher:', 'oac-theme' ); ?><br><?php esc_html_e( 'Dr. Ravi Rao', 'oac-theme' ); ?></h2>
-			<p class="c-intro"><?php esc_html_e( 'Dr. Ravi Rao is a renowned Indian expert in Vedic Astrology and Vaastu Shastra with over 35 years of teaching and practice. He is the founder of the Online Astrology Classes educational programme, combining classical Jyotisha traditions with modern teaching methods.', 'oac-theme' ); ?></p>
-			<a class="lk" href="<?php echo esc_url( home_url( '/about/' ) ); ?>"><?php esc_html_e( 'About Dr. Ravi Rao', 'oac-theme' ); ?></a>
-		</div>
-		<div class="c-lit">
-			<img src="<?php echo esc_url( get_theme_file_uri( '/assets/images/ravi-rao-portrait.jpg' ) ); ?>" alt="<?php esc_attr_e( 'Dr. Ravi Rao', 'oac-theme' ); ?>" loading="lazy">
-			<div class="c-sill"></div>
-		</div>
-		<div class="c-side">
-			<h3><?php esc_html_e( 'Books by Dr. Ravi Rao', 'oac-theme' ); ?></h3>
-			<ul class="c-books">
-				<li><div class="slot">cover</div><div><b>A Nation’s Prophecy</b><small>English, Gujarati</small></div></li>
-				<li><div class="slot">cover</div><div><b>Sports Astrology</b><small>English, Gujarati</small></div></li>
-				<li><div class="slot">cover</div><div><b>Vaastu Shastra for Everyone</b><small>English</small></div></li>
-			</ul>
-		</div>
-	</div>
-	<div class="wrap c-vids">
-		<div class="c-vhead">
-			<div><h3><?php esc_html_e( 'Short videos with Dr. Ravi Rao', 'oac-theme' ); ?></h3><p><?php esc_html_e( 'A few minutes on one idea of Jyotisha at a time.', 'oac-theme' ); ?></p></div>
-		</div>
-		<ul class="c-vtrack" aria-label="<?php esc_attr_e( 'Short videos', 'oac-theme' ); ?>">
-			<?php
-			$videos = array(
-				'An Invitation to Jyotisha',
-				'Your Sign May Not Be What You Think',
-				'The 27 Nakshatras: the Zodiac of the Moon',
-				'Dasha: the Timeline of a Life',
-				'Muhurta: the Power of the Right Moment',
-				'Prashna: an Answer from the Moment of the Question',
-				'The Charts of Nations',
-				'Fate or Free Will?',
-				'How to Learn Jyotisha',
-			);
-			foreach ( $videos as $index => $video ) :
-			?>
-				<li>
-					<button class="c-vcard" type="button" aria-label="<?php echo esc_attr( 'Play: ' . $video ); ?>">
-						<?php if ( 0 === $index ) : ?>
-							<img src="<?php echo esc_url( get_theme_file_uri( '/assets/images/ravi-rao-lecture.jpg' ) ); ?>" alt="" loading="lazy">
-						<?php else : ?>
-							<span class="slot">video <?php echo esc_html( $index + 1 ); ?></span>
-						<?php endif; ?>
-						<i class="c-vplay" aria-hidden="true"><b></b></i>
-					</button>
-					<p><?php echo esc_html( $video ); ?></p>
-				</li>
-			<?php endforeach; ?>
-		</ul>
-	</div>
+<?php
+defined( 'ABSPATH' ) || exit;
+
+$books = array(
+	array( 'book-nations-prophecy.jpg', 'A Nation’s Prophecy', 'Mundane astrology for the course of nations: national charts, the later “births” of a state and its rulers, with case studies from India to the United States.', 'https://www.amazon.in/Nations-Prophecy-Mundane-Astrology/dp/8192304965' ),
+	array( 'book-sports-astrology.jpg', 'Sports Astrology', 'How Jyotisha reads a match from its starting time and the charts of the teams, shown on twenty-one cricket matches.', 'https://www.amazon.in/Sports-Astrology-Inclusive-Methodology-Analysis/dp/B0DTY7TDTY' ),
+	array( 'book-vaastu-everyone.jpg', 'Vaastu Shastra for Everyone', 'The basic principles of Vaastu Shastra, and how to apply them in the home or office you already have.', 'https://www.amazon.in/Vaastu-Shastra-Everyone-Ravi-Raos/dp/8196245521' ),
+);
+?>
+<section class="home-section home-section--light home-teacher" id="teacher">
+  <div class="home-container home-teacher__inner">
+    <div class="home-teacher__text">
+      <h2 class="home-section__title home-teacher__title">Your Teacher:<br>Dr. Ravi Rao</h2>
+      <p class="home-section__intro home-teacher__intro">Dr. Ravi Rao is a Vedic astrologer and an expert in Vaastu Shastra from Ahmedabad, with more than 35 years of teaching and practice. He is the founder of the Online Astrology Classes educational programme, combining classical Jyotisha traditions with modern teaching methods.</p>
+      <a class="home-link home-teacher__link" href="<?php echo esc_url( home_url( '/about/' ) ); ?>">About Dr. Ravi Rao</a>
+    </div>
+    <div class="home-teacher__portrait"><img class="home-teacher__image" loading="lazy" src="<?php echo esc_url( get_theme_file_uri( '/assets/images/ravi-rao-portrait.jpg' ) ); ?>" alt="Dr. Ravi Rao"><div class="home-sill home-teacher__sill"></div></div>
+  </div>
+  <div class="home-container home-books">
+    <h3 class="home-books__title">Books by Dr. Ravi Rao</h3>
+    <ul class="home-books__list">
+      <?php foreach ( $books as $book ) : ?>
+        <li class="home-book">
+          <div class="home-book__cover"><img class="home-book__image" src="<?php echo esc_url( get_theme_file_uri( '/assets/images/' . $book[0] ) ); ?>" width="360" height="480" alt="<?php echo esc_attr( 'Cover of ' . $book[1] ); ?>" loading="lazy"></div>
+          <h4 class="home-book__title"><?php echo esc_html( $book[1] ); ?></h4>
+          <small class="home-book__language">English</small>
+          <p class="home-book__text"><?php echo esc_html( $book[2] ); ?></p>
+          <a class="home-book__buy" href="<?php echo esc_url( $book[3] ); ?>" target="_blank" rel="noopener">Buy on Amazon<span aria-hidden="true"> ↗</span></a>
+        </li>
+      <?php endforeach; ?>
+    </ul>
+    <p class="home-books__note">Outside India and would like to order the books? Please <a class="home-books__note-link" href="#contact">contact us</a>.</p>
+  </div>
 </section>
