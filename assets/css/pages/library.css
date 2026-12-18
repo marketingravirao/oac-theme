@@ -556,7 +556,8 @@ a.library-overview:hover { background: rgba(176, 138, 69, .24); color: var(--cre
 .library-chip--on, .library-chip--on:hover { background: var(--night); border-color: var(--night); color: var(--cream); }
 .library-chip:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 .library-catalogue__count { max-width: 1160px; margin: 18px auto 0; font: 500 13px var(--sans); color: var(--inkm); }
-.library-catalogue__none { max-width: 1160px; margin: 24px auto 0; font-size: 16px; color: var(--inkm); }
+.library-catalogue__none { max-width: 1160px; margin: 8px auto 0; padding: 40px 0 8px; font: italic 400 24px/1.3 var(--serif); color: var(--inkm); text-align: center; }
+.library-grid:empty { display: none; }
 
 /* closing invitation */
 .library-cta { padding: clamp(56px, 6vw, 84px) 0; background: #111833 url(../../images/plaster-dark.png); background-size: 400px; color: var(--cream); border-top: 3px solid var(--brass); }
