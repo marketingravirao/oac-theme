@@ -323,8 +323,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .home-videos__nav-button:disabled { opacity: .35; cursor: default; }
 .home-videos__nav-button svg { width: 20px; height: 20px; }
 .home-videos__track { display: flex; gap: 24px; margin-top: 32px; padding-bottom: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 0; scrollbar-width: thin; scrollbar-color: rgba(215, 180, 108, .5) transparent; }
-/* Three arched cards per view; the arrows move a whole set of three. */
-.home-videos__item { flex: 0 0 calc((100% - 48px) / 3); scroll-snap-align: start; }
+/* Four arched cards per view (three on tablets); the arrows move a whole view. */
+.home-videos__item { flex: 0 0 calc((100% - 72px) / 4); scroll-snap-align: start; }
 .home-videos__card { position: relative; display: block; overflow: hidden; width: 100%; aspect-ratio: 9 / 16; padding: 0; border: 1px solid rgba(215, 180, 108, .5); border-bottom: 3px solid var(--brass); border-radius: 999px 999px 0 0; background: #141B37; cursor: pointer; }
 .home-videos__card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(17, 24, 51, .75), transparent 45%); pointer-events: none; }
 .home-videos__card:disabled { cursor: default; opacity: 1; }
@@ -477,6 +477,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 	.home-mission__art { --s: .82; }
 }
 @media (max-width: 1000px) {
+	.home-videos__item { flex-basis: calc((100% - 48px) / 3); }
 	.home-niches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.home-learn__tablets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.home-complete, .home-certificate__inner { grid-template-columns: 1fr; }

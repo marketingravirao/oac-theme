@@ -25,7 +25,9 @@
 		const card = track.children[1].offsetLeft - track.children[0].offsetLeft;
 		const step = Math.max(1, Math.round((track.clientWidth + card - track.children[0].offsetWidth) / card)) * card;
 		const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-		track.scrollBy({ left: direction * step, behavior: reduced ? 'instant' : 'smooth' });
+		// Land on whole pages, even when the last page is not full.
+		const page = direction > 0 ? Math.floor(track.scrollLeft / step + 0.01) + 1 : Math.ceil(track.scrollLeft / step - 0.01) - 1;
+		track.scrollTo({ left: Math.max(0, page) * step, behavior: reduced ? 'instant' : 'smooth' });
 	};
 	previous.addEventListener('click', () => move(-1));
 	next.addEventListener('click', () => move(1));
