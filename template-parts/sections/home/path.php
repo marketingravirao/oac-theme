@@ -23,7 +23,8 @@ $path = $args['path'] ?? oac_learning_path();
             <div class="home-course-card__level"><span class="home-deva home-course-card__numeral" lang="sa"><?php echo esc_html( $card['numeral'] ); ?></span><em class="home-course-card__level-name"><?php echo esc_html( $card['level'] ); ?></em></div>
             <h3 class="home-course-card__title"><?php echo esc_html( $card['title'] ); ?></h3>
             <p class="home-course-card__text"><?php echo esc_html( $card['home_description'] ?? $card['description'] ); ?></p>
-            <div class="home-course-card__price-row"><b class="home-course-card__price"><?php echo esc_html( oac_study_price( $course ? $course->ID : 0, $card['price'] ) ); ?></b><span class="home-course-card__lessons"><?php echo esc_html( $card['lessons'] ); ?></span></div>
+            <div class="home-course-card__price-row"><b class="home-course-card__price"><?php echo esc_html( oac_study_price( $course ? $course->ID : 0, $card['price'], false ) ); ?></b><span class="home-course-card__lessons"><?php echo esc_html( $card['lessons'] ); ?></span></div>
+            <small class="oac-tax-note"><?php echo esc_html( oac_study_tax( $course ? $course->ID : 0 ) ); ?></small>
             <p class="home-course-card__gst">+18% GST for students in India</p>
             <div class="home-course-card__actions"><a class="home-button" href="<?php echo esc_url( $url . '#enrol' ); ?>">Enrol</a><a class="home-link" href="<?php echo esc_url( $url ); ?>">Course details</a></div>
           </article>

@@ -161,7 +161,8 @@ function oac_course_cost( $id ) {
 			$price .= ' <small>' . esc_html( $discount . '% off' ) . '</small>';
 		}
 	}
-	return '<span class="oac-course-price">' . $price . '</span>';
+	$tax = is_callable( array( '\OAC\Commerce\Catalogue', 'tax_label' ) ) ? \OAC\Commerce\Catalogue::tax_label( $data ) : '';
+	return '<span class="oac-course-price">' . $price . ( $tax ? ' <small class="oac-tax-note">' . esc_html( $tax ) . '</small>' : '' ) . '</span>';
 }
 
 function oac_course_action( $post_id, $label = '' ) {

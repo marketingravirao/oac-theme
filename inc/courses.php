@@ -369,13 +369,17 @@ function oac_course_illustration( $name ) {
 	echo str_replace( array( 'id="', 'url(#', 'href="#' ), array( 'id="' . $prefix, 'url(#' . $prefix, 'href="#' . $prefix ), $svg );
 }
 
-function oac_study_price( $id, $fallback ) {
+function oac_study_price( $id, $fallback, $include_tax = true ) {
 	$product = $id ? oac_course_data( $id ) : array();
 	if ( empty( $product['available'] ) ) {
-		return $fallback;
+		return $fallback . ( $include_tax ? ' ' . oac_study_tax( $id ) : '' );
 	}
 	$minor = $product['amount_minor'];
-	return '₹' . number_format( $minor / 100, $minor % 100 ? 2 : 0 );
+	return trim( '₹' . number_format( $minor / 100, $minor % 100 ? 2 : 0 ) . ( $include_tax ? ' ' . oac_study_tax( $id ) : '' ) );
+}
+
+function oac_study_tax( $id ) {
+	return class_exists( '\OAC\Commerce\Catalogue' ) ? \OAC\Commerce\Catalogue::tax_label() : '+ 18% GST for students based in India';
 }
 
 function oac_learning_path() {

@@ -5,7 +5,8 @@ $course_id = get_the_ID();
 $slug = $args['slug'];
 $course = $args['course'];
 $reference_price = $course['price'];
-$course['price'] = oac_study_price( $course_id, $reference_price );
+$course['price'] = oac_study_price( $course_id, $reference_price, false );
+$course['tax_label'] = oac_study_tax( $course_id );
 ?>
 <div class="oac-study">
 <main id="course-page" class="c-std<?php echo $course['gold'] ? ' gold-lessons' : ''; ?>">
@@ -19,7 +20,7 @@ $course['price'] = oac_study_price( $course_id, $reference_price );
       <p class="ph-creed ph-cbox">We do not simply pass on knowledge of Jyotisha. We teach you to understand it and to apply it: for yourself, for your family, or in professional practice.</p>
       <ul class="marks"><li><?php echo esc_html( $course['video_count'] ); ?></li><li>6 Months of Access</li><li>Multilingual</li></ul>
       <div class="ph-buy">
-        <div class="ph-price"><b><?php echo esc_html( $course['price'] ); ?></b><small>+18% GST for students in India</small></div>
+        <div class="ph-price"><b><?php echo esc_html( $course['price'] ); ?></b><small><?php echo esc_html( $course['tax_label'] ); ?></small></div>
         <a class="pill" href="#enrol">Enrol<span aria-hidden="true">→</span></a>
         <a class="hero-2nd" href="#lessons">See the lessons ↓</a>
       </div>
@@ -171,7 +172,8 @@ $course['price'] = oac_study_price( $course_id, $reference_price );
       <div class="c-num"><span class="deva" lang="sa"><?php echo esc_html( $course['numeral'] ); ?></span><em><?php echo esc_html( $course['level_title'] ); ?></em></div>
       <h3><?php echo esc_html( $course['title'] ); ?></h3>
       <div class="c-pr"><b><?php echo esc_html( $course['price'] ); ?></b><span><?php echo esc_html( $course['lesson_count'] ); ?></span></div>
-      <p class="gst">+18% GST for students in India</p>
+      <small class="oac-tax-note"><?php echo esc_html( $course['tax_label'] ); ?></small>
+      <p class="oac-tax-note">International payments may be subject to additional transaction and currency conversion fees charged by the payment provider or issuing bank.</p>
       <div class="c-act"><?php echo oac_course_action( $course_id, __( 'Enrol now', 'oac-theme' ) ); ?><a class="lk" href="#contact">Ask a question first</a></div>
     </article>
   </div>
