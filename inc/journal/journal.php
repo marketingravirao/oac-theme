@@ -292,3 +292,13 @@ function oac_journal_related( $post, $count = 3 ) {
 function oac_journal_term_name( $term ) {
 	return wp_specialchars_decode( $term->name, ENT_QUOTES );
 }
+
+/** On an article or a category/tag page, the Journal menu item is the current one, as on the Journal itself. */
+function oac_journal_menu_current( $classes, $item ) {
+	if ( ( is_singular( OAC_JOURNAL_TYPE ) || is_tax( array( 'journal_category', 'journal_tag' ) ) )
+		&& 'post_type_archive' === $item->type && OAC_JOURNAL_TYPE === $item->object ) {
+		$classes[] = 'current-menu-item';
+	}
+	return $classes;
+}
+add_filter( 'nav_menu_css_class', 'oac_journal_menu_current', 10, 2 );

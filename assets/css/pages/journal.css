@@ -156,6 +156,7 @@
 /* the text of an article (classic and block content alike) */
 .journal-text { max-width: var(--col); margin: 0 auto; font-size: 18px; line-height: 1.78; color: #2A2F48; }
 .journal-text > * + * { margin-top: 20px; }
+.journal-text :is(p, li, td, dd) { color: inherit; font-size: inherit; line-height: inherit; }
 .journal-text > :first-child { margin-top: 0; }
 .journal-text a { color: var(--red); text-decoration: underline; text-decoration-thickness: 1px; }
 .journal-text a:hover { color: var(--ink); }

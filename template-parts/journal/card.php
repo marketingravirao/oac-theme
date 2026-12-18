@@ -11,7 +11,8 @@ if ( ! $post_object ) {
 	return;
 }
 $featured = ! empty( $args['featured'] );
-$heading = in_array( $args['heading'] ?? 'h3', array( 'h2', 'h3' ), true ) ? $args['heading'] : 'h3';
+$heading = $args['heading'] ?? 'h3';
+$heading = in_array( $heading, array( 'h2', 'h3' ), true ) ? $heading : 'h3';
 $category = oac_journal_primary_category( $post_object );
 $url = get_permalink( $post_object );
 $block = $featured ? 'journal-feature' : 'journal-card';
