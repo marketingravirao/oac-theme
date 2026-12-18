@@ -1,5 +1,5 @@
 (() => {
-	const desktopQuery = window.matchMedia('(min-width: 681px)');
+	const desktopQuery = window.matchMedia('(min-width: 1025px)');
 	const menus = document.querySelectorAll('.main-nav__list');
 
 	menus.forEach((menu) => {

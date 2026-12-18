@@ -41,11 +41,18 @@
 		<a class="brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="<?php esc_attr_e( 'Online Astrology Classes home', 'oac-theme' ); ?>">
 			<img src="<?php echo esc_url( get_theme_file_uri( '/assets/images/oac-logo.png' ) ); ?>" alt="Online Astrology Classes" width="190" height="46">
 		</a>
-			<button class="menu-toggle" type="button" aria-controls="main-menu" aria-expanded="false">
+			<button class="menu-toggle" type="button" aria-controls="mobile-menu" aria-haspopup="dialog" aria-expanded="false">
 				<span class="menu-toggle__label"><?php esc_html_e( 'Open menu', 'oac-theme' ); ?></span>
 				<span class="menu-toggle__icon" aria-hidden="true"><i></i><i></i><i></i></span>
 			</button>
-			<button class="mobile-menu__backdrop" type="button" aria-label="<?php esc_attr_e( 'Close menu', 'oac-theme' ); ?>" tabindex="-1"></button>
+			<dialog class="mobile-menu" id="mobile-menu" aria-labelledby="mobile-menu-title">
+				<div class="mobile-menu__heading">
+					<span id="mobile-menu-title"><?php esc_html_e( 'Menu', 'oac-theme' ); ?></span>
+					<button type="button" class="mobile-menu__close" aria-label="<?php esc_attr_e( 'Close menu', 'oac-theme' ); ?>" autofocus>
+						<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14M19 5L5 19"/></svg>
+					</button>
+				</div>
+			</dialog>
 			<nav class="main-nav" id="main-menu" aria-label="<?php esc_attr_e( 'Main navigation', 'oac-theme' ); ?>">
 			<?php
 			wp_nav_menu(

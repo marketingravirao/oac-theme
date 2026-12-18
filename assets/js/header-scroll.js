@@ -8,7 +8,7 @@
 	let isFixed = false;
 	let hideTimer = 0;
 	let transitionHandler = null;
-	const mobileQuery = window.matchMedia('(max-width: 680px)');
+	const mobileQuery = window.matchMedia('(max-width: 1024px)');
 	const threshold = () => window.innerHeight * 0.7;
 
 	const syncSpacer = () => {
