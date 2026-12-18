@@ -4,10 +4,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 function oac_theme_setup() {
-	load_theme_textdomain( 'oac-theme', get_theme_file_path( '/languages' ) );
 	add_theme_support( 'title-tag' );
 	add_theme_support( 'post-thumbnails' );
 	add_theme_support( 'html5', array( 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script' ) );
+}
+add_action( 'after_setup_theme', 'oac_theme_setup' );
+
+// Translations and translated menu names load on init: since WordPress 6.7, loading them earlier logs a notice.
+function oac_theme_i18n() {
+	load_theme_textdomain( 'oac-theme', get_theme_file_path( '/languages' ) );
 	register_nav_menus(
 		array(
 			'primary'        => __( 'Main Menu', 'oac-theme' ),
@@ -16,7 +21,7 @@ function oac_theme_setup() {
 		)
 	);
 }
-add_action( 'after_setup_theme', 'oac_theme_setup' );
+add_action( 'init', 'oac_theme_i18n', 0 );
 
 // Blog posts and News are one post type now: the Journal (inc/journal/journal.php).
 
