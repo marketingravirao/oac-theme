@@ -1,0 +1,77 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "oac-library/myth",
+	"title": "Myth (opening story)",
+	"category": "oac-library",
+	"icon": "book",
+	"description": "The dark opening section: the niche figure beside a story from the Puranas. Its paragraphs go inside.",
+	"textdomain": "oac-theme",
+	"attributes": {
+		"deva": {
+			"type": "string",
+			"default": ""
+		},
+		"eyebrow": {
+			"type": "string",
+			"default": "From the Puranas"
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"lead": {
+			"type": "string",
+			"default": ""
+		},
+		"imageId": {
+			"type": "number",
+			"default": 0
+		},
+		"imageUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"imageAlt": {
+			"type": "string",
+			"default": ""
+		},
+		"caption": {
+			"type": "string",
+			"default": ""
+		},
+		"whyTitle": {
+			"type": "string",
+			"default": "Why this figure"
+		},
+		"whyText": {
+			"type": "string",
+			"default": ""
+		},
+		"sources": {
+			"type": "string",
+			"default": ""
+		},
+		"storyLabel": {
+			"type": "string",
+			"default": "Myths & Sacred Stories"
+		},
+		"storyUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"storyText": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"className": false,
+		"customClassName": false,
+		"multiple": false
+	},
+	"editorScript": "oac-library-editor",
+	"editorStyle": "oac-library-editor",
+	"render": "file:./render.php"
+}

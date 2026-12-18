@@ -1,0 +1,44 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "oac-library/gallery",
+	"title": "Figure gallery",
+	"category": "oac-library",
+	"icon": "format-gallery",
+	"description": "Several photographs under one figure number.",
+	"textdomain": "oac-theme",
+	"attributes": {
+		"columns": {
+			"type": "number",
+			"default": 2
+		},
+		"note": {
+			"type": "string",
+			"default": ""
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"caption": {
+			"type": "string",
+			"default": ""
+		},
+		"off": {
+			"type": "boolean",
+			"default": false
+		},
+		"items": {
+			"type": "array",
+			"default": []
+		}
+	},
+	"supports": {
+		"html": false,
+		"className": false,
+		"customClassName": false
+	},
+	"editorScript": "oac-library-editor",
+	"editorStyle": "oac-library-editor",
+	"render": "file:./render.php"
+}

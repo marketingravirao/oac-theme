@@ -1,0 +1,171 @@
+/* Editor previews of the Knowledge Library blocks (the site look lives in assets/css/pages/library.css). */
+.oac-lib-edit {
+	margin: 28px 0;
+	padding: 18px 22px;
+	border: 1px solid #b08a45;
+	background: #f6f2ea;
+	color: #111833;
+
+	&--dark {
+		background: #111833;
+		color: #ece8e1;
+
+		.block-editor-rich-text__editable,
+		p {
+			color: #dde1f0;
+		}
+	}
+
+	&--section {
+		padding: 6px 0 0;
+		border: 0;
+		background: none;
+
+		h2 {
+			margin: 0;
+			font-size: 34px;
+		}
+	}
+
+	&--note {
+		box-shadow: 8px 8px 0 #b83f2a;
+	}
+
+	&.is-off {
+		opacity: .45;
+	}
+
+	h2 {
+		font-family: "Instrument Serif", Georgia, serif;
+		font-weight: 400;
+	}
+
+	&__eyebrow,
+	&__label,
+	&__divider {
+		margin: 0 0 8px;
+		font-size: 12px;
+		letter-spacing: .12em;
+		text-transform: uppercase;
+		color: #b08a45;
+	}
+
+	&__divider {
+		text-align: center;
+	}
+
+	&__lead {
+		font-size: 20px;
+		font-style: italic;
+	}
+
+	&__box {
+		margin-top: 16px;
+		padding-top: 12px;
+		border-top: 1px solid rgba(215, 180, 108, .4);
+	}
+
+	&__frame {
+		position: relative;
+		aspect-ratio: 3 / 2;
+		overflow: hidden;
+		background: #111833;
+		color: #d7b46c;
+		margin-bottom: 12px;
+
+		img,
+		svg,
+		video {
+			display: block;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+
+		&--contain img {
+			object-fit: contain;
+		}
+
+		&--natural {
+			aspect-ratio: auto;
+
+			img {
+				height: auto;
+			}
+		}
+
+		&--slot {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-style: italic;
+		}
+	}
+
+	&__gallery {
+		display: grid;
+		gap: 12px;
+		margin: 0 0 12px;
+		padding: 0;
+		list-style: none;
+
+		img {
+			display: block;
+			width: 100%;
+			aspect-ratio: 3 / 2;
+			object-fit: cover;
+		}
+	}
+
+	&__table table {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: 13px;
+
+		th,
+		td {
+			padding: 4px 6px;
+			border-top: 1px solid rgba(176, 138, 69, .3);
+			text-align: left;
+		}
+	}
+
+	&__trio {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 12px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		text-align: center;
+
+		li > * {
+			display: block;
+		}
+	}
+
+	&__note-image {
+		max-width: 260px;
+		margin: 8px 0;
+	}
+}
+
+.oac-lib-media {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+
+	img {
+		width: 100%;
+		max-height: 160px;
+		object-fit: contain;
+		background: #111833;
+	}
+}
+
+.oac-lib-labels {
+	margin-bottom: 12px;
+	padding-bottom: 12px;
+	border-bottom: 1px solid #ddd;
+}

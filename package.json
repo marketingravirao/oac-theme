@@ -1,0 +1,12 @@
+{
+  "name": "oac-theme",
+  "private": true,
+  "description": "Build tooling for the OAC theme's React code (Knowledge Library blocks, editor panel and catalogue).",
+  "scripts": {
+    "build": "wp-scripts build",
+    "start": "wp-scripts start"
+  },
+  "devDependencies": {
+    "@wordpress/scripts": "^31.0.0"
+  }
+}

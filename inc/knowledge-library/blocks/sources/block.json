@@ -1,0 +1,28 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "oac-library/sources",
+	"title": "Sources",
+	"category": "oac-library",
+	"icon": "editor-ul",
+	"description": "The list of sources at the end of the article text.",
+	"textdomain": "oac-theme",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": "Sources"
+		},
+		"footnoted": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"html": false,
+		"className": false,
+		"customClassName": false
+	},
+	"editorScript": "oac-library-editor",
+	"editorStyle": "oac-library-editor",
+	"render": "file:./render.php"
+}

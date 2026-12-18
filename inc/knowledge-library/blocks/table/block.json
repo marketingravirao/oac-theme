@@ -1,0 +1,36 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "oac-library/table",
+	"title": "Reference table",
+	"category": "oac-library",
+	"icon": "editor-table",
+	"description": "A reference table with a heading and a note.",
+	"textdomain": "oac-theme",
+	"attributes": {
+		"label": {
+			"type": "string",
+			"default": ""
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"html": {
+			"type": "string",
+			"default": ""
+		},
+		"note": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"className": false,
+		"customClassName": false
+	},
+	"editorScript": "oac-library-editor",
+	"editorStyle": "oac-library-editor",
+	"render": "file:./render.php"
+}

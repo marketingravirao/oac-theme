@@ -1,0 +1,100 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "oac-library/figure",
+	"title": "Figure",
+	"category": "oac-library",
+	"icon": "format-image",
+	"description": "A numbered figure in the 3:2 frame: diagram, photograph, video or an empty slot.",
+	"textdomain": "oac-theme",
+	"attributes": {
+		"kind": {
+			"type": "string",
+			"default": "photo"
+		},
+		"svg": {
+			"type": "string",
+			"default": ""
+		},
+		"label": {
+			"type": "string",
+			"default": ""
+		},
+		"mediaId": {
+			"type": "number",
+			"default": 0
+		},
+		"url": {
+			"type": "string",
+			"default": ""
+		},
+		"alt": {
+			"type": "string",
+			"default": ""
+		},
+		"posterId": {
+			"type": "number",
+			"default": 0
+		},
+		"poster": {
+			"type": "string",
+			"default": ""
+		},
+		"frame": {
+			"type": "string",
+			"default": "cover"
+		},
+		"zoom": {
+			"type": "boolean",
+			"default": true
+		},
+		"note": {
+			"type": "string",
+			"default": ""
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"caption": {
+			"type": "string",
+			"default": ""
+		},
+		"credit": {
+			"type": "string",
+			"default": ""
+		},
+		"creditFull": {
+			"type": "string",
+			"default": ""
+		},
+		"source": {
+			"type": "string",
+			"default": ""
+		},
+		"licence": {
+			"type": "string",
+			"default": ""
+		},
+		"licenceUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"off": {
+			"type": "boolean",
+			"default": false
+		},
+		"slotText": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"className": false,
+		"customClassName": false
+	},
+	"editorScript": "oac-library-editor",
+	"editorStyle": "oac-library-editor",
+	"render": "file:./render.php"
+}

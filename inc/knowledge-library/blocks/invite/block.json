@@ -1,0 +1,49 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "oac-library/invite",
+	"title": "Invitation to enrol",
+	"category": "oac-library",
+	"icon": "megaphone",
+	"description": "The dark panel after the text. Empty button fields use the article’s course.",
+	"textdomain": "oac-theme",
+	"attributes": {
+		"deva": {
+			"type": "string",
+			"default": "आरम्भ"
+		},
+		"line": {
+			"type": "string",
+			"default": ""
+		},
+		"note": {
+			"type": "string",
+			"default": "Each course gives you six months of access to its video lessons."
+		},
+		"buttonLabel": {
+			"type": "string",
+			"default": ""
+		},
+		"buttonUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"linkLabel": {
+			"type": "string",
+			"default": "See the course contents"
+		},
+		"linkUrl": {
+			"type": "string",
+			"default": "#course"
+		}
+	},
+	"supports": {
+		"html": false,
+		"className": false,
+		"customClassName": false,
+		"multiple": false
+	},
+	"editorScript": "oac-library-editor",
+	"editorStyle": "oac-library-editor",
+	"render": "file:./render.php"
+}

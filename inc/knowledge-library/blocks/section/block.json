@@ -1,0 +1,36 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "oac-library/section",
+	"title": "Article section (H2)",
+	"category": "oac-library",
+	"icon": "heading",
+	"description": "A main heading with its Sanskrit inscription line; also an entry of the contents strip.",
+	"textdomain": "oac-theme",
+	"attributes": {
+		"heading": {
+			"type": "string",
+			"default": ""
+		},
+		"anchor": {
+			"type": "string",
+			"default": ""
+		},
+		"deva": {
+			"type": "string",
+			"default": ""
+		},
+		"tocLabel": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"className": false,
+		"customClassName": false
+	},
+	"editorScript": "oac-library-editor",
+	"editorStyle": "oac-library-editor",
+	"render": "file:./render.php"
+}
