@@ -14,8 +14,6 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 }
 
 function oac_journal_register() {
-	// Taxonomies first: their rules (journal/category/…, journal/tag/…) must come before the post
-	// type's own journal/<slug>/<attachment>/ rule, which would otherwise catch them.
 	register_taxonomy(
 		'journal_category',
 		OAC_JOURNAL_TYPE,
@@ -86,11 +84,25 @@ function oac_journal_register() {
 
 add_action( 'init', 'oac_journal_register' );
 
+/**
+ * Articles have no attachment sub-pages. Without those rules, journal/<x>/<y>/ is free for the
+ * category and tag pages (journal/category/<slug>/, journal/tag/<slug>/), whatever the rule order.
+ */
+function oac_journal_rewrite_rules( $rules ) {
+	foreach ( $rules as $match => $query ) {
+		if ( false !== strpos( $query, 'attachment=' ) ) {
+			unset( $rules[ $match ] );
+		}
+	}
+	return $rules;
+}
+add_filter( 'journal_rewrite_rules', 'oac_journal_rewrite_rules' );
+
 /** New rewrite rules are written once per version of them. */
 function oac_journal_flush_rules() {
-	if ( 'journal-2' !== get_option( 'oac_journal_rewrite' ) ) {
+	if ( 'journal-3' !== get_option( 'oac_journal_rewrite' ) ) {
 		flush_rewrite_rules( false );
-		update_option( 'oac_journal_rewrite', 'journal-2' );
+		update_option( 'oac_journal_rewrite', 'journal-3' );
 	}
 }
 add_action( 'init', 'oac_journal_flush_rules', 99 );
