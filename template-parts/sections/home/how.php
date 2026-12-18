@@ -7,7 +7,7 @@ defined( 'ABSPATH' ) || exit;
     <figure class="home-how__figure">
       <div class="home-how__window">
         <div class="home-how__screen" data-home-demo>
-          <img class="home-how__poster" src="https://image.mux.com/luwAgdv2v0282ekb16sU9jdGBdrSN18yGGm6rhbLVAjI/thumbnail.webp?width=1280" width="1280" height="720" alt="" loading="lazy" decoding="async">
+          <img class="home-how__poster" src="<?php echo esc_url( get_theme_file_uri( '/assets/images/home-page-promo-poster.jpg' ) ); ?>" width="1920" height="1080" alt="" loading="lazy" decoding="async">
           <button class="home-how__play" type="button" aria-label="<?php esc_attr_e( 'Play the demo lesson', 'oac-theme' ); ?>" data-home-demo-play><b class="home-how__play-icon"></b></button>
           <template data-home-demo-player>
             <iframe class="home-how__player"
