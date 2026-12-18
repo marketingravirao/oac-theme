@@ -61,6 +61,8 @@
 		if (!card?.dataset.video) return;
 		// YouTube, Vimeo and Mux links play in their own player; video files in the native one.
 		const isEmbed = card.dataset.videoType === 'embed';
+		// The frame takes the video's shape: landscape for wide videos, portrait for shorts.
+		dialog.classList.toggle('home-videos__dialog--landscape', card.dataset.videoShape === 'landscape');
 		player.hidden = isEmbed;
 		embed.hidden = !isEmbed;
 		if (isEmbed) {
@@ -71,6 +73,9 @@
 			dialog.showModal();
 			player.play().catch(() => {}); // Native controls remain available if autoplay is blocked.
 		}
+	});
+	player.addEventListener('loadedmetadata', () => {
+		dialog.classList.toggle('home-videos__dialog--landscape', player.videoWidth > player.videoHeight);
 	});
 	dialog.querySelector('button').addEventListener('click', () => dialog.close());
 	dialog.addEventListener('close', () => {

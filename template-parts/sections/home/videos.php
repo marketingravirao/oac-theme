@@ -4,13 +4,14 @@ defined( 'ABSPATH' ) || exit;
 /*
  * Short videos with Dr. Ravi Rao: one entry per card, in this order.
  *   'title'  the caption under the card
- *   'video'  the link: a video file (.mp4, .webm, .mov), a YouTube link (youtube.com/watch?v=…,
+ *   'video'  a video uploaded to the Media Library, by its file name (e.g. 01-welcome.mp4);
+ *            or a link: a video file URL (.mp4, .webm, .mov), a YouTube link (youtube.com/watch?v=…,
  *            youtu.be/…, youtube.com/shorts/…), a Vimeo link (vimeo.com/123456789) or a Mux link
  *            (player.mux.com/<id> or stream.mux.com/<id>.m3u8). Empty: the card shows “Coming soon”.
  *   'poster' optional cover picture URL. YouTube and Mux links get their own cover when this is empty.
  */
 $home_videos = array(
-	array( 'title' => 'An Invitation to Jyotisha', 'video' => '', 'poster' => get_theme_file_uri( '/assets/images/ravi-rao-lecture.jpg' ) ),
+	array( 'title' => 'An Invitation to Jyotisha', 'video' => '01-welcome.mp4', 'poster' => get_theme_file_uri( '/assets/images/ravi-rao-lecture.jpg' ) ),
 	array( 'title' => 'Your Sign May Not Be What You Think', 'video' => '', 'poster' => '' ),
 	array( 'title' => 'The 27 Nakshatras: the Zodiac of the Moon', 'video' => '', 'poster' => '' ),
 	array( 'title' => 'Dasha: the Timeline of a Life', 'video' => '', 'poster' => '' ),
@@ -28,15 +29,30 @@ $home_video_source = static function ( $url ) {
 		return array( 'type' => '', 'src' => '', 'poster' => '' );
 	}
 	if ( preg_match( '~(?:youtube\.com/(?:watch\?(?:.*&)?v=|shorts/|embed/|live/)|youtu\.be/)([\w-]{11})~', $url, $m ) ) {
-		return array( 'type' => 'embed', 'src' => 'https://www.youtube-nocookie.com/embed/' . $m[1] . '?autoplay=1&rel=0', 'poster' => 'https://i.ytimg.com/vi/' . $m[1] . '/hqdefault.jpg' );
+		$shape = false !== strpos( $url, '/shorts/' ) ? 'portrait' : 'landscape';
+		return array( 'type' => 'embed', 'src' => 'https://www.youtube-nocookie.com/embed/' . $m[1] . '?autoplay=1&rel=0', 'poster' => 'https://i.ytimg.com/vi/' . $m[1] . '/hqdefault.jpg', 'shape' => $shape );
 	}
 	if ( preg_match( '~vimeo\.com/(?:video/)?(\d+)~', $url, $m ) ) {
-		return array( 'type' => 'embed', 'src' => 'https://player.vimeo.com/video/' . $m[1] . '?autoplay=1', 'poster' => '' );
+		return array( 'type' => 'embed', 'src' => 'https://player.vimeo.com/video/' . $m[1] . '?autoplay=1', 'poster' => '', 'shape' => 'landscape' );
 	}
 	if ( preg_match( '~(?:player|stream)\.mux\.com/([A-Za-z0-9]+)~', $url, $m ) ) {
-		return array( 'type' => 'embed', 'src' => 'https://player.mux.com/' . $m[1] . '?autoplay=true', 'poster' => 'https://image.mux.com/' . $m[1] . '/thumbnail.webp?width=640' );
+		return array( 'type' => 'embed', 'src' => 'https://player.mux.com/' . $m[1] . '?autoplay=true', 'poster' => 'https://image.mux.com/' . $m[1] . '/thumbnail.webp?width=640', 'shape' => 'landscape' );
 	}
-	return array( 'type' => 'file', 'src' => $url, 'poster' => '' );
+	if ( false === strpos( $url, '://' ) ) {
+		// A file name: the video uploaded to the Media Library under that name (the newest one wins).
+		global $wpdb;
+		$id = (int) $wpdb->get_var( $wpdb->prepare(
+			"SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_wp_attached_file' AND ( meta_value = %s OR meta_value LIKE %s ) ORDER BY post_id DESC LIMIT 1",
+			$url,
+			'%/' . $wpdb->esc_like( basename( $url ) )
+		) );
+		$url = $id ? (string) wp_get_attachment_url( $id ) : '';
+		if ( '' === $url ) {
+			return array( 'type' => '', 'src' => '', 'poster' => '' );
+		}
+	}
+	// Video files: the player takes the file's own shape once it has loaded.
+	return array( 'type' => 'file', 'src' => $url, 'poster' => '', 'shape' => '' );
 };
 ?>
 <section class="home-section home-section--dark home-videos" id="videos">
@@ -54,7 +70,7 @@ $home_video_source = static function ( $url ) {
         $poster = ( $item['poster'] ?? '' ) ?: $source['poster'];
         ?>
         <li class="home-videos__item">
-          <button class="home-videos__card" type="button" aria-label="<?php echo esc_attr( ( $video_url ? 'Play: ' : 'Coming soon: ' ) . $title ); ?>" data-video="<?php echo esc_url( $video_url ); ?>" data-video-type="<?php echo esc_attr( $source['type'] ); ?>" <?php disabled( ! $video_url ); ?>>
+          <button class="home-videos__card" type="button" aria-label="<?php echo esc_attr( ( $video_url ? 'Play: ' : 'Coming soon: ' ) . $title ); ?>" data-video="<?php echo esc_url( $video_url ); ?>" data-video-type="<?php echo esc_attr( $source['type'] ); ?>" data-video-shape="<?php echo esc_attr( $source['shape'] ?? '' ); ?>" <?php disabled( ! $video_url ); ?>>
             <?php if ( $poster ) : ?>
               <img class="home-videos__poster" loading="lazy" src="<?php echo esc_url( $poster ); ?>" alt="">
             <?php else : ?>

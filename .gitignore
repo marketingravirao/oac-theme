@@ -1,3 +1,6 @@
 design/**
 node_modules/
 node_modules
+
+# Large videos go to the Media Library, not git (see template-parts/sections/home/videos.php)
+assets/videos/
