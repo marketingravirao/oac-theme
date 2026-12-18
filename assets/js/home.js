@@ -11,6 +11,23 @@
 		player.focus();
 	});
 
+	// Introduction video: plays in place; the gold button gives way to the normal controls.
+	const promo = document.querySelector('[data-home-promo]');
+	if (promo) {
+		const video = promo.querySelector('video');
+		promo.querySelector('[data-home-promo-play]').addEventListener('click', () => {
+			video.controls = true;
+			video.play();
+			promo.classList.add('home-how__screen--playing');
+			video.focus();
+		});
+		video.addEventListener('ended', () => {
+			video.controls = false;
+			promo.classList.remove('home-how__screen--playing');
+			video.load();
+		});
+	}
+
 	// Short videos: slider buttons and the player dialog.
 	const track = document.querySelector('[data-home-videos-track]');
 	if (!track) return;

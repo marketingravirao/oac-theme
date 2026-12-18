@@ -4,23 +4,35 @@ defined( 'ABSPATH' ) || exit;
 <section class="home-section home-section--light home-how" id="how">
   <div class="home-container">
     <div class="home-heading"><h2 class="home-section__title">How the Online Courses Work</h2></div>
+    <?php
+    // The introduction video lives in the Media Library (too large for the theme); its attachment ID is the option oac_home_promo_video.
+    $promo = wp_get_attachment_url( (int) get_option( 'oac_home_promo_video' ) );
+    $poster = get_theme_file_uri( '/assets/images/home-page-promo-poster.jpg' );
+    ?>
     <figure class="home-how__figure">
       <div class="home-how__window">
-        <div class="home-how__screen" data-home-demo>
-          <img class="home-how__poster" src="<?php echo esc_url( get_theme_file_uri( '/assets/images/home-page-promo-poster.jpg' ) ); ?>" width="1920" height="1080" alt="" loading="lazy" decoding="async">
-          <button class="home-how__play" type="button" aria-label="<?php esc_attr_e( 'Play the demo lesson', 'oac-theme' ); ?>" data-home-demo-play><b class="home-how__play-icon"></b></button>
-          <template data-home-demo-player>
-            <iframe class="home-how__player"
-              src="https://player.mux.com/luwAgdv2v0282ekb16sU9jdGBdrSN18yGGm6rhbLVAjI?autoplay=true"
-              title="<?php esc_attr_e( 'Demo lesson from Online Astrology Classes', 'oac-theme' ); ?>"
-              width="1280" height="720"
-              allow="autoplay; fullscreen; picture-in-picture; encrypted-media; accelerometer; gyroscope"
-              allowfullscreen></iframe>
-          </template>
-        </div>
+        <?php if ( $promo ) : ?>
+          <div class="home-how__screen" data-home-promo>
+            <video class="home-how__video" src="<?php echo esc_url( $promo ); ?>" poster="<?php echo esc_url( $poster ); ?>" preload="none" playsinline></video>
+            <button class="home-how__play" type="button" aria-label="<?php esc_attr_e( 'Play the introduction video', 'oac-theme' ); ?>" data-home-promo-play><b class="home-how__play-icon"></b></button>
+          </div>
+        <?php else : ?>
+          <div class="home-how__screen" data-home-demo>
+            <img class="home-how__poster" src="<?php echo esc_url( $poster ); ?>" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+            <button class="home-how__play" type="button" aria-label="<?php esc_attr_e( 'Play the demo lesson', 'oac-theme' ); ?>" data-home-demo-play><b class="home-how__play-icon"></b></button>
+            <template data-home-demo-player>
+              <iframe class="home-how__player"
+                src="https://player.mux.com/luwAgdv2v0282ekb16sU9jdGBdrSN18yGGm6rhbLVAjI?autoplay=true"
+                title="<?php esc_attr_e( 'Demo lesson from Online Astrology Classes', 'oac-theme' ); ?>"
+                width="1280" height="720"
+                allow="autoplay; fullscreen; picture-in-picture; encrypted-media; accelerometer; gyroscope"
+                allowfullscreen></iframe>
+            </template>
+          </div>
+        <?php endif; ?>
       </div>
       <div class="home-sill home-how__sill"></div>
-      <figcaption class="home-how__caption">Demo lesson: a part of a lesson from the course</figcaption>
+      <figcaption class="home-how__caption"><?php echo esc_html( $promo ? 'A short introduction to Online Astrology Classes' : 'Demo lesson: a part of a lesson from the course' ); ?></figcaption>
     </figure>
     <ol class="home-how__steps">
       <?php foreach ( array( '१' => 'Choose a course', '२' => 'Pay online', '३' => 'Log in', '४' => 'Start learning' ) as $numeral => $step ) : ?>
