@@ -23,11 +23,11 @@ while ( have_posts() ) :
 							<li class="journal-crumbs__item"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'oac-theme' ); ?></a></li>
 							<li class="journal-crumbs__item"><a href="<?php echo esc_url( $journal_url ); ?>"><?php esc_html_e( 'Journal', 'oac-theme' ); ?></a></li>
 							<?php if ( $category ) : ?>
-								<li class="journal-crumbs__item"><a href="<?php echo esc_url( get_term_link( $category ) ); ?>"><?php echo esc_html( $category->name ); ?></a></li>
+								<li class="journal-crumbs__item"><a href="<?php echo esc_url( get_term_link( $category ) ); ?>"><?php echo esc_html( oac_journal_term_name( $category ) ); ?></a></li>
 							<?php endif; ?>
 						</ol>
 					</nav>
-					<p class="journal-hero__eyebrow"><span class="journal-deva journal-hero__deva" lang="sa">ज्योतिर्मय</span><em class="journal-hero__gloss"><?php echo $category ? '<a href="' . esc_url( get_term_link( $category ) ) . '">' . esc_html( $category->name ) . '</a>' : esc_html__( 'The Journal', 'oac-theme' ); ?></em></p>
+					<p class="journal-hero__eyebrow"><span class="journal-deva journal-hero__deva" lang="sa">ज्योतिर्मय</span><em class="journal-hero__gloss"><?php echo $category ? '<a href="' . esc_url( get_term_link( $category ) ) . '">' . esc_html( oac_journal_term_name( $category ) ) . '</a>' : esc_html__( 'The Journal', 'oac-theme' ); ?></em></p>
 					<h1 class="journal-hero__title journal-article__title"><?php the_title(); ?></h1>
 					<?php if ( has_excerpt() ) : ?>
 						<p class="journal-hero__lead"><?php echo esc_html( get_the_excerpt() ); ?></p>
@@ -61,7 +61,7 @@ while ( have_posts() ) :
 							<span class="journal-article__tags-label"><?php esc_html_e( 'Topics', 'oac-theme' ); ?></span>
 							<ul class="journal-article__tag-list">
 								<?php foreach ( $tags as $tag ) : ?>
-									<li><a class="journal-chip" href="<?php echo esc_url( get_term_link( $tag ) ); ?>"><?php echo esc_html( $tag->name ); ?></a></li>
+									<li><a class="journal-chip" href="<?php echo esc_url( get_term_link( $tag ) ); ?>"><?php echo esc_html( oac_journal_term_name( $tag ) ); ?></a></li>
 								<?php endforeach; ?>
 							</ul>
 						</div>

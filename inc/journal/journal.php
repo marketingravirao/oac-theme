@@ -266,3 +266,8 @@ function oac_journal_related( $post, $count = 3 ) {
 	}
 	return array_map( 'get_post', $ids );
 }
+
+/** A term name as text: WordPress stores “&” in term names as “&amp;”. */
+function oac_journal_term_name( $term ) {
+	return wp_specialchars_decode( $term->name, ENT_QUOTES );
+}

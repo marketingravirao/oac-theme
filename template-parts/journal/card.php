@@ -38,7 +38,7 @@ $block = $featured ? 'journal-feature' : 'journal-card';
 		</span>
 		<span class="<?php echo esc_attr( $block ); ?>__body">
 			<?php if ( $category ) : ?>
-				<span class="<?php echo esc_attr( $block ); ?>__category"><?php echo esc_html( $category->name ); ?></span>
+				<span class="<?php echo esc_attr( $block ); ?>__category"><?php echo esc_html( oac_journal_term_name( $category ) ); ?></span>
 			<?php endif; ?>
 			<<?php echo $heading; // phpcs:ignore WordPress.Security.EscapeOutput -- fixed tag name ?> class="<?php echo esc_attr( $block ); ?>__title"><?php echo esc_html( get_the_title( $post_object ) ); ?></<?php echo $heading; // phpcs:ignore ?>>
 			<span class="<?php echo esc_attr( $block ); ?>__text"><?php echo esc_html( oac_journal_excerpt( $post_object, $featured ? 40 : 24 ) ); ?></span>

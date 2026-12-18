@@ -15,12 +15,12 @@ $featured = ( ! $term && 1 === $paged && $journal_posts ) ? array_shift( $journa
 $categories = oac_journal_categories();
 
 if ( $term ) {
-	$title = $term->name;
+	$title = oac_journal_term_name( $term );
 	$eyebrow = 'journal_tag' === $term->taxonomy ? __( 'Articles tagged', 'oac-theme' ) : __( 'Category', 'oac-theme' );
 	$intro = $term->description ? $term->description : sprintf(
 		/* translators: %s: category or tag name */
 		__( 'Journal articles on %s.', 'oac-theme' ),
-		$term->name
+		oac_journal_term_name( $term )
 	);
 } else {
 	$title = __( 'The Journal', 'oac-theme' );
@@ -37,7 +37,7 @@ if ( $term ) {
 						<li class="journal-crumbs__item"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'oac-theme' ); ?></a></li>
 						<?php if ( $term ) : ?>
 							<li class="journal-crumbs__item"><a href="<?php echo esc_url( $journal_url ); ?>"><?php esc_html_e( 'Journal', 'oac-theme' ); ?></a></li>
-							<li class="journal-crumbs__item" aria-current="page"><?php echo esc_html( $term->name ); ?></li>
+							<li class="journal-crumbs__item" aria-current="page"><?php echo esc_html( oac_journal_term_name( $term ) ); ?></li>
 						<?php else : ?>
 							<li class="journal-crumbs__item" aria-current="page"><?php esc_html_e( 'Journal', 'oac-theme' ); ?></li>
 						<?php endif; ?>
@@ -64,7 +64,7 @@ if ( $term ) {
 						<li><a class="journal-chip<?php echo $term ? '' : ' journal-chip--on'; ?>" href="<?php echo esc_url( $journal_url ); ?>"<?php echo $term ? '' : ' aria-current="page"'; ?>><?php esc_html_e( 'All articles', 'oac-theme' ); ?></a></li>
 						<?php foreach ( $categories as $category ) : ?>
 							<?php $on = $term && $term->term_id === $category->term_id; ?>
-							<li><a class="journal-chip<?php echo $on ? ' journal-chip--on' : ''; ?>" href="<?php echo esc_url( get_term_link( $category ) ); ?>"<?php echo $on ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $category->name ); ?> <span class="journal-chip__count"><?php echo (int) $category->count; ?></span></a></li>
+							<li><a class="journal-chip<?php echo $on ? ' journal-chip--on' : ''; ?>" href="<?php echo esc_url( get_term_link( $category ) ); ?>"<?php echo $on ? ' aria-current="page"' : ''; ?>><?php echo esc_html( oac_journal_term_name( $category ) ); ?> <span class="journal-chip__count"><?php echo (int) $category->count; ?></span></a></li>
 						<?php endforeach; ?>
 					</ul>
 				</nav>
