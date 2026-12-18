@@ -93,9 +93,29 @@ class OAC_Library_CLI {
 		if ( $found ) {
 			return array( (int) $found[0], wp_get_attachment_url( $found[0] ) );
 		}
+		$is_svg = 'svg' === strtolower( pathinfo( $name, PATHINFO_EXTENSION ) );
+		if ( $is_svg ) {
+			// Only for this upload, and only a drawing without scripts (the design's diagrams).
+			if ( preg_match( '/<script|\son\w+\s*=|javascript:|<foreignObject/i', file_get_contents( $path ) ) ) {
+				WP_CLI::error( $name . ': the SVG contains scripts; not uploaded.' );
+			}
+			$allow = static function ( $mimes ) {
+				$mimes['svg'] = 'image/svg+xml';
+				return $mimes;
+			};
+			$check = static function ( $data, $file, $filename ) {
+				return 'svg' === strtolower( pathinfo( $filename, PATHINFO_EXTENSION ) ) ? array( 'ext' => 'svg', 'type' => 'image/svg+xml', 'proper_filename' => false ) : $data;
+			};
+			add_filter( 'upload_mimes', $allow );
+			add_filter( 'wp_check_filetype_and_ext', $check, 10, 3 );
+		}
 		$tmp = wp_tempnam( $name );
 		copy( $path, $tmp );
 		$id = media_handle_sideload( array( 'name' => $name, 'tmp_name' => $tmp ), 0, preg_replace( '/[-_]+/', ' ', pathinfo( $name, PATHINFO_FILENAME ) ) );
+		if ( $is_svg ) {
+			remove_filter( 'upload_mimes', $allow );
+			remove_filter( 'wp_check_filetype_and_ext', $check, 10 );
+		}
 		if ( is_wp_error( $id ) ) {
 			@unlink( $tmp ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
 			WP_CLI::error( $name . ': ' . $id->get_error_message() );
