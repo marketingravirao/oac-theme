@@ -3,6 +3,14 @@
 	const form = document.querySelector('[data-home-form]');
 	form?.addEventListener('invalid', () => form.classList.add('home-form--tried'), true);
 
+	// Demo lesson: swap the poster for the Mux player when the visitor presses play.
+	const demo = document.querySelector('[data-home-demo]');
+	demo?.querySelector('[data-home-demo-play]')?.addEventListener('click', () => {
+		const player = demo.querySelector('[data-home-demo-player]').content.firstElementChild.cloneNode(true);
+		demo.replaceChildren(player);
+		player.focus();
+	});
+
 	// Short videos: slider buttons and the player dialog.
 	const track = document.querySelector('[data-home-videos-track]');
 	if (!track) return;

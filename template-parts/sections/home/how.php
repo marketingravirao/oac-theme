@@ -6,12 +6,18 @@ defined( 'ABSPATH' ) || exit;
     <div class="home-heading"><h2 class="home-section__title">How the Online Courses Work</h2></div>
     <figure class="home-how__figure">
       <div class="home-how__window">
-        <iframe class="home-how__player"
-          src="https://player.mux.com/luwAgdv2v0282ekb16sU9jdGBdrSN18yGGm6rhbLVAjI"
-          title="<?php esc_attr_e( 'Demo lesson from Online Astrology Classes', 'oac-theme' ); ?>"
-          width="1280" height="720" loading="lazy"
-          allow="autoplay; fullscreen; picture-in-picture; encrypted-media; accelerometer; gyroscope"
-          allowfullscreen></iframe>
+        <div class="home-how__screen" data-home-demo>
+          <img class="home-how__poster" src="https://image.mux.com/luwAgdv2v0282ekb16sU9jdGBdrSN18yGGm6rhbLVAjI/thumbnail.webp?width=1280" width="1280" height="720" alt="" loading="lazy" decoding="async">
+          <button class="home-how__play" type="button" aria-label="<?php esc_attr_e( 'Play the demo lesson', 'oac-theme' ); ?>" data-home-demo-play><b class="home-how__play-icon"></b></button>
+          <template data-home-demo-player>
+            <iframe class="home-how__player"
+              src="https://player.mux.com/luwAgdv2v0282ekb16sU9jdGBdrSN18yGGm6rhbLVAjI?autoplay=true"
+              title="<?php esc_attr_e( 'Demo lesson from Online Astrology Classes', 'oac-theme' ); ?>"
+              width="1280" height="720"
+              allow="autoplay; fullscreen; picture-in-picture; encrypted-media; accelerometer; gyroscope"
+              allowfullscreen></iframe>
+          </template>
+        </div>
       </div>
       <div class="home-sill home-how__sill"></div>
       <figcaption class="home-how__caption">Demo lesson: a part of a lesson from the course</figcaption>

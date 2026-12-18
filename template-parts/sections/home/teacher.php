@@ -14,7 +14,7 @@ $books = array(
       <p class="home-section__intro home-teacher__intro">Dr. Ravi Rao is a Vedic astrologer and an expert in Vaastu Shastra from Ahmedabad, with more than 35 years of teaching and practice. He is the founder of the Online Astrology Classes educational programme, combining classical Jyotisha traditions with modern teaching methods.</p>
       <a class="home-link home-teacher__link" href="<?php echo esc_url( home_url( '/about/' ) ); ?>">About Dr. Ravi Rao</a>
     </div>
-    <div class="home-teacher__portrait"><img class="home-teacher__image" loading="lazy" src="<?php echo esc_url( get_theme_file_uri( '/assets/images/ravi-rao-portrait.jpg' ) ); ?>" alt="Dr. Ravi Rao"><div class="home-sill home-teacher__sill"></div></div>
+    <div class="home-teacher__portrait"><img class="home-teacher__image" loading="lazy" src="<?php echo esc_url( get_theme_file_uri( '/assets/images/ravi-rao-teacher.jpg' ) ); ?>" alt="Dr. Ravi Rao"><div class="home-sill home-teacher__sill"></div></div>
   </div>
   <div class="home-container home-books">
     <h3 class="home-books__title">Books by Dr. Ravi Rao</h3>
