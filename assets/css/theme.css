@@ -1889,6 +1889,7 @@ body.leadconnector-native-page .c-image {
         width: 2.75rem;
         height: 2.75rem;
         border-color: rgba(122,90,38,.35);
+        text-decoration: none;
     }
 }
 
