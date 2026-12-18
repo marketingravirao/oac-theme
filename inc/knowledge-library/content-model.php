@@ -138,6 +138,7 @@ function oac_library_meta_fields() {
 	);
 	return array(
 		'lib_subtitle' => $text,
+		'lib_card_title' => $text,
 		'lib_title_deva' => $text,
 		'lib_lead' => $long,
 		'lib_access' => array( 'type' => 'string', 'default' => 'course', 'sanitize' => static function ( $v ) {

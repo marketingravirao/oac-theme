@@ -170,7 +170,7 @@ function oac_library_card_data( $post ) {
 	}
 	return array(
 		'id' => $post->ID,
-		'title' => get_the_title( $post ),
+		'title' => trim( (string) get_post_meta( $post->ID, 'lib_card_title', true ) ) ?: get_the_title( $post ),
 		'url' => get_permalink( $post ),
 		'excerpt' => wp_strip_all_tags( get_the_excerpt( $post ) ),
 		'image' => oac_library_image_url( get_post_meta( $post->ID, 'lib_niche', true ), 'medium_large' ),

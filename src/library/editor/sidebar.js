@@ -85,6 +85,7 @@ function LibraryPanels() {
 		<>
 			<PluginDocumentSettingPanel name="oac-library-card" title="Library: article and card">
 				<Field { ...f } name="lib_subtitle" label="Subtitle (after the title)" />
+				<Field { ...f } name="lib_card_title" label="Card title on the Library home (empty: the article title)" />
 				<Field { ...f } name="lib_title_deva" label="Title in Devanagari" />
 				<Field { ...f } name="lib_lead" label="Lead under the title" type="textarea" rows={ 4 } />
 				<Field

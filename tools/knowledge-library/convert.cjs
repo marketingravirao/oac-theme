@@ -120,6 +120,7 @@ const cards = {};
 home.querySelectorAll( '.lx-all .lx-card' ).forEach( ( li ) => {
 	const url = li.querySelector( 'a' ).getAttribute( 'href' );
 	cards[ url ] = {
+		title: li.dataset.title || text( li.querySelector( 'h3' ) ),
 		topics: li.dataset.topic.split( /\s+/ ),
 		levels: li.dataset.level.split( /\s+/ ).map( Number ),
 		access: li.dataset.access,
@@ -395,6 +396,7 @@ function convert( folder ) {
 			lib_lead: inline( q( '.ph-sub' )?.innerHTML ),
 			lib_access: card.access || 'course',
 			lib_featured: featured.includes( url ),
+			lib_card_title: card.title && card.title !== text( titleNode ).replace( /:\s*$/, '' ) ? card.title : '',
 			lib_read_minutes: read ? Number( read ) : 0,
 			lib_keywords: card.keywords || '',
 			...header,

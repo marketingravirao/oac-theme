@@ -10,6 +10,11 @@ get_header();
 
 global $wp_query;
 $cards = array_map( 'oac_library_card_data', $wp_query->posts );
+// Featured reading and the stories follow the order they were written in (oldest first).
+$oldest_first = $cards;
+usort( $oldest_first, static function ( $a, $b ) {
+	return $a['date'] <=> $b['date'] ?: $a['id'] <=> $b['id'];
+} );
 $topics = oac_library_topics();
 $student_levels = oac_library_student_levels();
 $courses = oac_library_seed_courses();
@@ -69,7 +74,7 @@ if ( $student_levels ) {
 			</ul>
 
 			<?php
-			$featured = array_values( array_filter( $cards, static function ( $card ) {
+			$featured = array_values( array_filter( $oldest_first, static function ( $card ) {
 				return (bool) get_post_meta( $card['id'], 'lib_featured', true );
 			} ) );
 			if ( $featured ) :
@@ -130,7 +135,7 @@ if ( $student_levels ) {
 	</section>
 
 	<?php
-	$stories = array_values( array_filter( $cards, static function ( $card ) {
+	$stories = array_values( array_filter( $oldest_first, static function ( $card ) {
 		return in_array( 'myths', $card['topics'], true );
 	} ) );
 	if ( $stories ) :
