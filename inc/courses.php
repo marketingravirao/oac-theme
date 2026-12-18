@@ -379,7 +379,8 @@ function oac_study_price( $id, $fallback, $include_tax = true ) {
 }
 
 function oac_study_tax( $id ) {
-	return class_exists( '\OAC\Commerce\Catalogue' ) ? \OAC\Commerce\Catalogue::tax_label() : '+ 18% GST for students based in India';
+	// is_callable, not class_exists: older OAC Commerce versions have Catalogue but no tax_label().
+	return is_callable( array( '\OAC\Commerce\Catalogue', 'tax_label' ) ) ? \OAC\Commerce\Catalogue::tax_label() : '+ 18% GST for students based in India';
 }
 
 function oac_learning_path() {
