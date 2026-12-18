@@ -47,7 +47,7 @@ function oac_library_seed_courses() {
 /** The twenty-seven nakshatras: name, Devanagari, deity. Slugs are the lower-case names, hyphenated. */
 function oac_library_nakshatras() {
 	return array(
-		array( 'Ashvini', 'अश्विनी', 'the Ashvins' ),
+		array( 'Ashwini', 'अश्विनी', 'the Ashvins' ),
 		array( 'Bharani', 'भरणी', 'Yama' ),
 		array( 'Krittika', 'कृत्तिका', 'Agni' ),
 		array( 'Rohini', 'रोहिणी', 'Prajapati' ),

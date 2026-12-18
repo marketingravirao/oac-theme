@@ -161,7 +161,12 @@ function Catalogue( { data } ) {
 					<Card key={ card.id } card={ card } />
 				) ) }
 			</ul>
-			{ ! shown.length && <p className="library-catalogue__none">No article matches yet. Try another word or clear the filters.</p> }
+			{ ! shown.length && (
+				<p className="library-catalogue__none">
+					{ /* A topic with no written articles yet (its card still shows on the Library page). */ }
+					{ topic && ! cards.some( ( c ) => c.topics.includes( topic ) ) ? 'Articles in preparation.' : 'No article matches yet. Try another word or clear the filters.' }
+				</p>
+			) }
 		</>
 	);
 }
