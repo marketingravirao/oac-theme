@@ -131,6 +131,47 @@ home.querySelectorAll( '.lx-all .lx-card' ).forEach( ( li ) => {
 	};
 } );
 const featured = [ ...home.querySelectorAll( '#featured + .lx-grid .lx-card a' ) ].map( ( a ) => a.getAttribute( 'href' ) );
+
+/*
+ * Pages delivered after the home page have no card there. Their card is built from the page
+ * itself (rubric from the breadcrumb, homepage figure from the myth niche) and from what the
+ * other pages say about them in “Read Next” (short text and figure).
+ */
+const readNext = {};
+for ( const folder of fs.readdirSync( ARTICLES ).sort() ) {
+	const file = path.join( ARTICLES, folder, 'index.html' );
+	if ( ! fs.existsSync( file ) ) {
+		continue;
+	}
+	const doc = new JSDOM( fs.readFileSync( file, 'utf8' ) ).window.document;
+	doc.querySelectorAll( '#related .lb-rel' ).forEach( ( el ) => {
+		const url = el.getAttribute( 'href' ) || el.dataset.href || '';
+		const img = el.querySelector( 'img' );
+		if ( url && ! readNext[ url ] && ! el.querySelector( '.nk-sq' ) ) {
+			readNext[ url ] = { text: text( el.querySelector( 'p' ) ), src: img ? path.join( ARTICLES, folder, img.getAttribute( 'src' ) ) : '' };
+		}
+	} );
+}
+let nextOrder = Math.max( -1, ...Object.values( cards ).map( ( c ) => c.order ) ) + 1;
+function cardFromPage( doc, dir, url ) {
+	const rubric = ( doc.querySelector( '.crumbs a[href*="/knowledge-library/#"]' )?.getAttribute( 'href' ) || '' ).split( '#' )[ 1 ];
+	const known = readNext[ url ] || {};
+	const nicheSrc = known.src || ( doc.querySelector( '#myth .lb-niche img' ) ? path.join( dir, doc.querySelector( '#myth .lb-niche img' ).getAttribute( 'src' ) ) : '' );
+	return {
+		topics: rubric ? [ rubric ] : [],
+		levels: [],
+		access: 'course',
+		order: nextOrder++,
+		keywords: '',
+		excerpt: known.text || doc.querySelector( 'meta[name=description]' )?.getAttribute( 'content' ) || '',
+		niche: nicheSrc ? useMedia( path.dirname( nicheSrc ), path.basename( nicheSrc ) ) : null,
+	};
+}
+
+// The design asks for a “Read the full myth” line on pages delivered before that scheme.
+const FULL_MYTH = {
+	'/knowledge-library/disciplines/vimshottari-dasha/': { url: '/knowledge-library/mythology/samudra-manthana/', title: 'The Churning of the Ocean' },
+};
 const stories = {};
 home.querySelectorAll( '.lx-story' ).forEach( ( a ) => {
 	stories[ a.getAttribute( 'href' ) ] = { source: text( a.querySelector( '.lx-stx small' ) ), text: text( a.querySelector( '.lx-stx p' ) ) };
@@ -220,6 +261,9 @@ function bodyBlocks( article, dir, tocLabels ) {
 				const c = credit( fig.querySelector( '.lb-cr' ) );
 				const file = useMedia( dir, img.getAttribute( 'src' ) );
 				Object.assign( attrs, { imageId: ID( file ), imageUrl: URL_( file ), imageAlt: img.getAttribute( 'alt' ) || '', imageCaption: inline( fig.querySelector( 'figcaption' )?.innerHTML ), ...c, creditFull: fullCredit( z.dataset.zcr, c.licence ) } );
+				if ( z.classList.contains( 'nk-natural' ) ) {
+					attrs.imageNatural = true;
+				}
 			}
 			const src = el.querySelector( '.lb-note-src' );
 			if ( src ) {
@@ -232,6 +276,14 @@ function bodyBlocks( article, dir, tocLabels ) {
 		} else if ( cls.contains( 'lb-refs' ) ) {
 			const items = [ ...el.querySelectorAll( 'li' ) ].map( ( li ) => block( 'list-item', {}, `<li>${ inline( li.innerHTML ) }</li>` ) ).join( '\n\n' );
 			out.push( block( 'oac-library/sources', { title: text( el.querySelector( 'h3' ) ), footnoted: cls.contains( 'lb-refs-f' ) || undefined }, block( 'list', {}, `<ul class="wp-block-list">${ items }</ul>` ) ) );
+		} else if ( el.tagName === 'UL' || el.tagName === 'OL' ) {
+			// Lists in the text: Five Facts (numbered panels) and Points of Note (star bullets).
+			const style = { 'nk-five': 'library-five', 'nk-list': 'library-points' };
+			const className = [ ...cls ].map( ( c ) => style[ c ] ).filter( Boolean ).join( ' ' );
+			const tag = el.tagName.toLowerCase();
+			const items = [ ...el.children ].map( ( li ) => block( 'list-item', {}, `<li>${ inline( li.innerHTML ) }</li>` ) ).join( '\n\n' );
+			const attrs = { ordered: tag === 'ol' || undefined, className: className || undefined };
+			out.push( block( 'list', attrs, `<${ tag } class="wp-block-list${ className ? ' ' + className : '' }">${ items }</${ tag }>` ) );
 		} else {
 			console.warn( '  ! unknown body element', el.tagName, el.className );
 		}
@@ -247,9 +299,9 @@ function convert( folder ) {
 	const canonical = q( 'link[rel=canonical]' ).getAttribute( 'href' );
 	const url = new URL( canonical ).pathname;
 	const segments = url.split( '/' ).filter( Boolean );
-	const card = cards[ url ] || {};
+	const card = cards[ url ] || cardFromPage( doc, dir, url );
 	if ( ! cards[ url ] ) {
-		console.warn( '  ! no card on the Library home for', url );
+		console.warn( '  · card built from the page (not on the Library home):', card.topics.join( ' ' ), '#' + card.order );
 	}
 
 	// header
@@ -320,6 +372,9 @@ function convert( folder ) {
 				attrs.storyText = link ? inline( link.innerHTML ) : inline( clone.innerHTML );
 			}
 		} );
+		if ( ! attrs.storyUrl && FULL_MYTH[ url ] ) {
+			Object.assign( attrs, { storyLabel: 'Read the full myth', storyUrl: FULL_MYTH[ url ].url, storyText: FULL_MYTH[ url ].title } );
+		}
 		const paras = [ ...myth.querySelectorAll( '.lb-story > p:not(.lb-lead):not(.lb-src)' ) ].map( ( p ) => paragraph( inline( p.innerHTML ) ) );
 		blocks.push( block( 'oac-library/myth', attrs, paras.join( '\n\n' ) ) );
 	}
@@ -366,7 +421,7 @@ function convert( folder ) {
 	const dirFor = ( el ) => el.getAttribute( 'href' ) || el.dataset.href || '';
 	const related = [ ...doc.querySelectorAll( '#related .lb-rel' ) ].map( ( el ) => {
 		const img = el.querySelector( 'img' );
-		return { url: dirFor( el ), title: text( el.querySelector( 'h3' ) ), deva: text( el.querySelector( '.deva' ) ), text: text( el.querySelector( 'p' ) ), niche: useMedia( dir, img?.getAttribute( 'src' ) ) };
+		return { url: dirFor( el ), title: text( el.querySelector( 'h3' ) ), deva: text( el.querySelector( '.deva' ) ), text: text( el.querySelector( 'p' ) ), niche: useMedia( dir, img?.getAttribute( 'src' ) ), shape: el.querySelector( '.nk-sq' ) ? 'square' : '' };
 	} );
 	const also = [ ...doc.querySelectorAll( '#related .lb-also li > *' ) ].map( ( el ) => ( { url: dirFor( el ), title: text( el.querySelector( 'b' ) ), topic: TOPIC_BY_NAME[ text( el.querySelector( 'small' ) ) ] || '' } ) );
 
@@ -405,7 +460,7 @@ function convert( folder ) {
 			lib_course_intro: text( q( '#course .c-intro' ) ),
 			lib_terms_intro: text( q( '#terms .c-intro' ) ),
 			lib_related_intro: text( q( '#related .c-intro' ) ),
-			lib_story_source: stories[ url ]?.source || '',
+			lib_story_source: stories[ url ]?.source || ( card.topics?.includes( 'myths' ) && /^From /.test( text( q( '#myth .lb-eye em' ) ) ) ? text( q( '#myth .lb-eye em' ) ) : '' ),
 			lib_story_text: stories[ url ]?.text || '',
 			lib_seo_title: text( q( 'title' ) ),
 			lib_seo_description: q( 'meta[name=description]' )?.getAttribute( 'content' ) || '',

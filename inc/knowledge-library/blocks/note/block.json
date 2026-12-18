@@ -36,6 +36,10 @@
 			"type": "string",
 			"default": ""
 		},
+		"imageNatural": {
+			"type": "boolean",
+			"default": false
+		},
 		"credit": {
 			"type": "string",
 			"default": ""

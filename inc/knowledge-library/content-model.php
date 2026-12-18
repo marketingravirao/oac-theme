@@ -175,6 +175,9 @@ function oac_library_meta_fields() {
 		'lib_plaque_deva' => $text,
 		'lib_plaque_text' => $text,
 		'lib_niche' => $int,
+		'lib_niche_shape' => array( 'type' => 'string', 'default' => 'arch', 'sanitize' => static function ( $v ) {
+			return 'square' === $v ? 'square' : 'arch';
+		} ),
 		'lib_lessons' => $text,
 		'lib_course_intro' => $long,
 		'lib_terms_intro' => $long,

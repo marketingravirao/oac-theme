@@ -101,6 +101,16 @@ function LibraryPanels() {
 				/>
 				<Field { ...f } name="lib_featured" label="Featured on the Library home" type="toggle" />
 				<MediaField label="Niche figure (cards, Read Next)" id={ meta.lib_niche } url={ nicheUrl } onSelect={ ( m ) => setMeta( { lib_niche: m.id } ) } onRemove={ () => setMeta( { lib_niche: 0 } ) } />
+				<Field
+					{ ...f }
+					name="lib_niche_shape"
+					label="Figure frame in Read Next"
+					type="select"
+					options={ [
+						{ label: 'Arch (homepage figure)', value: 'arch' },
+						{ label: 'Square (nakshatra illustration)', value: 'square' },
+					] }
+				/>
 				<Field { ...f } name="lib_keywords" label="Search words" help="Extra words the catalogue search should find (key terms are included automatically)." />
 				<Field { ...f } name="lib_read_minutes" label="Minutes to read" type="number" help="0 = counted from the text." />
 				<Field { ...f } name="lib_story_source" label="Story card: source line" help="For Myths & Sacred Stories, e.g. From the Bhagavata Purana." />

@@ -263,6 +263,9 @@ class OAC_Library_CLI {
 		if ( ! empty( $item['niche'] ) && isset( $this->media[ $item['niche'] ] ) ) {
 			update_post_meta( $id, 'lib_niche', $this->media[ $item['niche'] ][0] );
 		}
+		if ( ! empty( $item['shape'] ) ) {
+			update_post_meta( $id, 'lib_niche_shape', $item['shape'] );
+		}
 		if ( ! empty( $item['text'] ) && ! get_post_field( 'post_excerpt', $id ) ) {
 			wp_update_post( wp_slash( array( 'ID' => $id, 'post_excerpt' => $item['text'] ) ) );
 		}

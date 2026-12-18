@@ -9,5 +9,5 @@
 		'wp-editor',
 		'wp-plugins'
 	),
-	'version' => '42c9b938276a215e825a'
+	'version' => '2e0d3b5b7298c9f6df82'
 );

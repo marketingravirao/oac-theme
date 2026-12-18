@@ -333,6 +333,7 @@ registerBlockType( note, {
 						/>
 						<Field values={ a } onChange={ setAttributes } name="imageAlt" label="Description (alt)" type="textarea" />
 						<Field values={ a } onChange={ setAttributes } name="imageCaption" label="Caption" type="textarea" />
+						<Field values={ a } onChange={ setAttributes } name="imageNatural" label="Show the whole picture (natural height, no 3:2 crop)" type="toggle" />
 						<CreditFields values={ a } onChange={ setAttributes } />
 					</PanelBody>
 				</InspectorControls>

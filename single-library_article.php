@@ -203,8 +203,11 @@ while ( have_posts() ) :
 						<div class="library-related">
 							<?php
 							foreach ( $related as $item ) :
-								$inner = oac_library_arch( oac_library_image_url( get_post_meta( $item->ID, 'lib_niche', true ), 'medium_large' ) )
-									. '<div class="library-sill"></div><h3 class="library-related__title">' . esc_html( get_the_title( $item ) ) . '</h3>'
+								$niche = oac_library_image_url( get_post_meta( $item->ID, 'lib_niche', true ), 'medium_large' );
+								$inner = ( 'square' === get_post_meta( $item->ID, 'lib_niche_shape', true )
+									? '<div class="library-square">' . ( $niche ? '<img class="library-square__image" src="' . esc_url( $niche ) . '" alt="" loading="lazy" decoding="async">' : '' ) . '</div>'
+									: oac_library_arch( $niche ) . '<div class="library-sill"></div>' )
+									. '<h3 class="library-related__title">' . esc_html( get_the_title( $item ) ) . '</h3>'
 									. '<span class="library-deva library-related__deva" lang="sa">' . esc_html( get_post_meta( $item->ID, 'lib_title_deva', true ) ) . '</span>'
 									. '<p class="library-related__text">' . esc_html( wp_strip_all_tags( get_the_excerpt( $item ) ) ) . '</p>';
 								if ( oac_library_is_live( $item ) ) :
