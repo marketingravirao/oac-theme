@@ -231,6 +231,14 @@ function oac_library_svg_allowed() {
 	return $tags;
 }
 
+/** Blend modes are used by some diagrams (Vargas); harmless, but not on the core list of safe CSS. */
+function oac_library_safe_css( $properties ) {
+	$properties[] = 'mix-blend-mode';
+	$properties[] = 'paint-order';
+	return $properties;
+}
+add_filter( 'safe_style_css', 'oac_library_safe_css' );
+
 function oac_library_sanitize_svg( $value ) {
 	$value = trim( (string) $value );
 	if ( '' === $value ) {
