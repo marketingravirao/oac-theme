@@ -191,7 +191,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .home-course-card__numeral { font-size: 40px; line-height: 1; color: var(--red); }
 .home-course-card__level-name { display: flex; align-items: center; min-height: 2.5em; font: italic 400 17px/1.2 var(--serif); color: var(--brassD); }
 .home-course-card__title { margin-top: 10px; font-size: clamp(26px, 2.2vw, 31px); line-height: 1.04; }
-.home-course-card__text, .home-course-card__gst { flex: 1; margin-top: 12px; font-size: 15px; line-height: 1.6; color: var(--inkm); }
+.home-course-card__text { flex: 1; margin-top: 12px; font-size: 15px; line-height: 1.6; color: var(--inkm); }
 .home-course-card__price-row { display: flex; justify-content: space-between; align-items: baseline; margin-top: 22px; padding-top: 16px; border-top: 1px solid rgba(176, 138, 69, .5); }
 .home-course-card__price { font: 400 34px/1 var(--serif); }
 .home-course-card__lessons { font-size: 14px; color: var(--inkm); }

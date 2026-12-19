@@ -141,6 +141,8 @@ function oac_library_course_card( $level ) {
 	$card['post'] = $post;
 	$card['url'] = $post ? get_permalink( $post ) : home_url( '/courses/' . $card['slug'] . '/' );
 	$card['price_live'] = oac_study_price( $post ? $post->ID : 0, $card['price'] );
+	// Without the GST label, for layouts that print it on its own line.
+	$card['price_only'] = oac_study_price( $post ? $post->ID : 0, $card['price'], false );
 	return $card;
 }
 

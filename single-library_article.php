@@ -162,8 +162,8 @@ while ( have_posts() ) :
 								<div class="library-folio__level"><span class="library-deva library-folio__numeral" lang="sa"><?php echo esc_html( $course['numeral'] ); ?></span><em class="library-folio__level-name"><?php echo esc_html( $course['level'] ); ?></em></div>
 								<h3 class="library-folio__title"><?php echo esc_html( $course['title'] ); ?></h3>
 								<p class="library-folio__text"><?php echo esc_html( $course['description'] ); ?></p>
-								<div class="library-folio__price-row"><b class="library-folio__price"><?php echo esc_html( $course['price_live'] ); ?></b><span class="library-folio__lessons"><?php echo esc_html( $lessons ? count( $lessons ) . ' lessons' : $course['lessons'] ); ?></span></div>
-								<p class="library-folio__gst">+18% GST for students in India</p>
+								<div class="library-folio__price-row"><b class="library-folio__price"><?php echo esc_html( $course['price_only'] ); ?></b><span class="library-folio__lessons"><?php echo esc_html( $lessons ? count( $lessons ) . ' lessons' : $course['lessons'] ); ?></span></div>
+								<p class="library-folio__gst"><?php echo esc_html( oac_study_tax( 0 ) ); ?></p>
 								<div class="library-folio__actions"><a class="library-button" href="<?php echo esc_url( $course['url'] . '#enrol' ); ?>">Enrol</a><a class="library-link" href="<?php echo esc_url( $course['url'] ); ?>">Course details</a></div>
 							</article>
 							<div class="library-lessons">
