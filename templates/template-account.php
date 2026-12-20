@@ -24,7 +24,7 @@ get_header();
 <main class="oac-account-page<?php echo 'cart' === $view ? ' oac-cart-page' : ''; ?>">
 <div class="site-width">
 	<?php if ( ! $ready ) : ?>
-		<section class="oac-box"><h1>Customer services are unavailable</h1><a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Contact support</a></section>
+		<section class="oac-box"><h1>Customer services are unavailable</h1><a href="<?php echo esc_url( home_url( '/contact-us/' ) ); ?>">Contact support</a></section>
 	<?php elseif ( 'cart' === $view ) : ?>
 		<div class="oac-cart-title">
 			<h1>Your <i>cart</i></h1>
@@ -127,7 +127,7 @@ get_header();
 						<p role="status"></p>
 					</form>
 				<?php endif; ?>
-				<p class="oac-help">Need help? <a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Contact support</a></p>
+				<p class="oac-help">Need help? <a href="<?php echo esc_url( home_url( '/contact-us/' ) ); ?>">Contact support</a></p>
 			</section>
 		</div>
 	<?php endif; ?>

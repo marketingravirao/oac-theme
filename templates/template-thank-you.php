@@ -30,7 +30,7 @@ get_header();
 						<a class="button button--coral" href="<?php echo esc_url( get_post_type_archive_link( 'course' ) ); ?>">
 							<?php esc_html_e( 'Explore more courses', 'oac-theme' ); ?><span aria-hidden="true">→</span>
 						</a>
-						<a class="button button--outline" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">
+						<a class="button button--outline" href="<?php echo esc_url( home_url( '/contact-us/' ) ); ?>">
 							<?php esc_html_e( 'Contact support', 'oac-theme' ); ?>
 						</a>
 					</div>
