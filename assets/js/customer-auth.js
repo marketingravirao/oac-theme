@@ -76,26 +76,33 @@
 		}
 		until = 0;
 		email = address;
+		// Show the code step at once; the mail server can take seconds to accept the email.
+		const firstSend = !send.hidden;
+		modal.querySelector('[data-oac-recipient]').textContent = email;
+		title.textContent = 'Check your inbox';
+		send.hidden = true;
+		verify.hidden = false;
+		verify.reset();
 		setBusy(true);
+		verify.elements.code.disabled = false;
+		verify.elements.code.focus();
 		message('Sending your code…');
 		try {
 			const data = await request('send', { email });
 			if (data.message === 'wait') throw Error('Please wait before requesting another code. You can still use your latest code.');
 			if (data.message !== 'sent') throw Error('We could not send a code. Check your email address or try again later.');
-			modal.querySelector('[data-oac-recipient]').textContent = email;
-			title.textContent = 'Check your inbox';
-			send.hidden = true;
-			verify.hidden = false;
-			verify.reset();
 			until = Date.now() + 60000;
 			clearInterval(timer);
 			timer = setInterval(countdown, 1000);
-			message('If the email is missing, check your spam folder.');
-		} catch (error) {
-			message(error instanceof TypeError ? errorText : error.message, true);
-		} finally {
 			setBusy(false);
-			if (!verify.hidden) verify.elements.code.focus();
+			message('Code sent. If the email is missing, check your spam folder.');
+		} catch (error) {
+			setBusy(false);
+			if (firstSend) {
+				title.textContent = originalTitle;
+				changeEmail();
+			}
+			message(error instanceof TypeError ? errorText : error.message, true);
 		}
 	}
 	send?.addEventListener('submit', sendCode);
