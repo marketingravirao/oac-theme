@@ -103,6 +103,7 @@
 	width: 2.75rem;
 	height: 2.75rem;
 	border: 0;
+	font-size: 24px;
 	border-radius: 50%;
 	background: var(--color-paper-warm, #f2ede4);
 	cursor: pointer;
