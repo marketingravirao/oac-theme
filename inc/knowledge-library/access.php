@@ -91,6 +91,34 @@ function oac_library_can_read( $post ) {
 	return oac_library_is_free( $post ) || current_user_can( 'edit_post', $post->ID ) || oac_library_in_my_courses( $post );
 }
 
+/**
+ * The REST API (/wp-json/wp/v2/library_article) must not hand out what the article page withholds:
+ * for a reader without access, the article text is removed. Title, excerpt and card fields stay,
+ * as on the Library home. Editors (and the block editor) still get everything.
+ */
+function oac_library_rest_guard( $response, $post ) {
+	if ( oac_library_can_read( $post ) ) {
+		return $response;
+	}
+	$data = $response->get_data();
+	if ( isset( $data['content'] ) ) {
+		$data['content'] = array( 'rendered' => '', 'protected' => true, 'block_version' => 0 );
+	}
+	$response->set_data( $data );
+	return $response;
+}
+add_filter( 'rest_prepare_' . OAC_LIBRARY_TYPE, 'oac_library_rest_guard', 10, 2 );
+
+/** Feeds (e.g. /?post_type=library_article&feed=rss2) carry only the excerpt of a paid article. */
+function oac_library_feed_guard( $content ) {
+	$post = get_post();
+	if ( $post && OAC_LIBRARY_TYPE === $post->post_type && ! oac_library_can_read( $post ) ) {
+		return wpautop( esc_html( wp_strip_all_tags( get_the_excerpt( $post ) ) ) );
+	}
+	return $content;
+}
+add_filter( 'the_content_feed', 'oac_library_feed_guard', 99 );
+
 /** Signed-in students with at least one course get the student state on Library pages. */
 function oac_library_body_class( $classes ) {
 	if ( is_post_type_archive( OAC_LIBRARY_TYPE ) || is_singular( OAC_LIBRARY_TYPE ) ) {
