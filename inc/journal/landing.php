@@ -107,31 +107,40 @@ function oac_journal_day_icon_html( $icon ) {
 	return $deva ? '<div class="jr-ic jr-g"><span class="deva" lang="sa">' . esc_html( $deva ) . '</span></div>' : '<div class="jr-ic"></div>';
 }
 
-/* ---------- the Journal issue box (editor) ---------- */
+/* ---------- the Journal post box (editor) ---------- */
 
+/** key => label, help, kind (text, number, lines, html). Every field is optional. */
 function oac_journal_issue_fields() {
 	return array(
-		'jr_kicker' => array( 'Kicker above the title', 'e.g. January 2027 · पौष Pausha. Shown when the post leads The Sky This Month.' ),
-		'jr_button' => array( 'Button text', 'e.g. Read the January issue. Default: Read the issue.' ),
-		'jr_month_image' => array( 'Image ID for The Sky This Month', 'Media Library ID of the picture beside the issue on /journal/. Default: the featured image.' ),
-		'jr_read_minutes' => array( 'Read time (minutes)', 'Leave empty to count it from the text.' ),
-		'jr_days' => array( 'Key dates', 'One line per date: day | month | icon | title | line. Icons: sun, moon, mars, mercury, jupiter, venus, saturn, rahu, ketu, new-moon, full-moon.' ),
+		'jr_h1' => array( 'Title in the header', 'The title with <i>italic</i> words, e.g. Rahu and Ketu <i>Change Signs</i>. Default: the post title.', 'html' ),
+		'jr_h1_sub' => array( 'Second line of the title', 'e.g. The Nodes Enter Capricorn and Cancer.', 'text' ),
+		'jr_lead' => array( 'Lead paragraph in the header', 'Default: the excerpt. The excerpt is the text on the cards.', 'lines' ),
+		'jr_head' => array( 'Heading above the article', 'Devanagari | gloss | heading, e.g. राहु केतु | Rahu and Ketu, the lunar nodes | The Nodes <i>Change Signs</i>.', 'html' ),
+		'jr_band' => array( 'Links in the brass band', 'One line per section: anchor | label, e.g. s1 | Two Points. The anchor is the id of an H2 in the text. Default: every H2 with an id.', 'lines' ),
+		'jr_method' => array( 'Method & Sources', 'HTML of the framed block after the article, e.g. <h3>Sources</h3><ul class="jr-src"><li>…</li></ul>. Empty: no block.', 'html-block' ),
+		'jr_seo_title' => array( 'Search title', 'Title for search engines and sharing, without “| Jyotirmaya”. Default: the post title.', 'text' ),
+		'jr_description' => array( 'Search description', 'Meta description for search engines and sharing. Default: the excerpt.', 'text' ),
+		'jr_read_minutes' => array( 'Read time (minutes)', 'Leave empty to count it from the text.', 'number' ),
+		'jr_month_image' => array( 'Image ID for the header', 'Media Library ID of the picture in the arch, and beside the issue in The Sky This Month. Default: the featured image (used on the cards).', 'number' ),
+		'jr_kicker' => array( 'The Sky This Month: line above the title', 'e.g. January 2027 · पौष Pausha.', 'text' ),
+		'jr_month_text' => array( 'The Sky This Month: text', 'Shown beside the issue on /journal/. Default: the excerpt.', 'lines' ),
+		'jr_button' => array( 'The Sky This Month: button text', 'e.g. Read the January issue. Default: Read the issue.', 'text' ),
+		'jr_days' => array( 'The Sky This Month: key dates', 'One line per date: day | month | icon | title | line. Icons: sun, moon, mars, mercury, jupiter, venus, saturn, rahu, ketu, new-moon, full-moon.', 'lines' ),
 	);
 }
 
 function oac_journal_issue_box() {
-	add_meta_box( 'oac-journal-issue', 'Journal issue', 'oac_journal_issue_box_html', OAC_JOURNAL_TYPE, 'normal', 'default' );
+	add_meta_box( 'oac-journal-issue', 'Journal post', 'oac_journal_issue_box_html', OAC_JOURNAL_TYPE, 'normal', 'default' );
 }
 add_action( 'add_meta_boxes', 'oac_journal_issue_box' );
 
 function oac_journal_issue_box_html( $post ) {
 	wp_nonce_field( 'oac_journal_issue', 'oac_journal_issue_nonce' );
-	echo '<p>Used when this post is the newest in <b>The Sky This Month</b>; read time is used on every card.</p>';
 	foreach ( oac_journal_issue_fields() as $key => $field ) {
 		$value = get_post_meta( $post->ID, $key, true );
 		echo '<p><label for="' . esc_attr( $key ) . '"><b>' . esc_html( $field[0] ) . '</b></label><br>';
-		if ( 'jr_days' === $key ) {
-			echo '<textarea class="widefat" rows="7" id="' . esc_attr( $key ) . '" name="' . esc_attr( $key ) . '">' . esc_textarea( $value ) . '</textarea>';
+		if ( in_array( $field[2], array( 'lines', 'html-block' ), true ) ) {
+			echo '<textarea class="widefat" rows="' . ( 'html-block' === $field[2] ? 8 : 5 ) . '" id="' . esc_attr( $key ) . '" name="' . esc_attr( $key ) . '">' . esc_textarea( $value ) . '</textarea>';
 		} else {
 			echo '<input class="widefat" id="' . esc_attr( $key ) . '" name="' . esc_attr( $key ) . '" value="' . esc_attr( $value ) . '">';
 		}
@@ -144,26 +153,134 @@ function oac_journal_issue_save( $post_id ) {
 		|| ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || ! current_user_can( 'edit_post', $post_id ) ) {
 		return;
 	}
-	foreach ( array_keys( oac_journal_issue_fields() ) as $key ) {
-		$value = isset( $_POST[ $key ] ) ? wp_unslash( $_POST[ $key ] ) : '';
-		if ( in_array( $key, array( 'jr_month_image', 'jr_read_minutes' ), true ) ) {
-			$value = absint( $value ) ?: '';
-		} else {
-			$value = 'jr_days' === $key ? sanitize_textarea_field( $value ) : sanitize_text_field( $value );
-		}
-		'' === $value ? delete_post_meta( $post_id, $key ) : update_post_meta( $post_id, $key, $value );
+	foreach ( oac_journal_issue_fields() as $key => $field ) {
+		$value = oac_journal_sanitize_field( $field[2], isset( $_POST[ $key ] ) ? wp_unslash( $_POST[ $key ] ) : '' );
+		'' === $value ? delete_post_meta( $post_id, $key ) : update_post_meta( $post_id, $key, wp_slash( $value ) );
 	}
 }
 add_action( 'save_post_' . OAC_JOURNAL_TYPE, 'oac_journal_issue_save' );
 
+function oac_journal_sanitize_field( $kind, $value ) {
+	switch ( $kind ) {
+		case 'number':
+			return absint( $value ) ?: '';
+		case 'lines':
+			return sanitize_textarea_field( $value );
+		case 'html':
+			return trim( oac_journal_kses_inline( $value ) );
+		case 'html-block':
+			return trim( wp_kses_post( $value ) );
+		default:
+			return sanitize_text_field( $value );
+	}
+}
+
+/* ---------- post page helpers ---------- */
+
+function oac_journal_kses_inline( $html ) {
+	return wp_kses( (string) $html, array( 'i' => array(), 'em' => array(), 'b' => array(), 'strong' => array(), 'span' => array( 'class' => true, 'lang' => true ) ) );
+}
+
+/** A short field with inline emphasis, ready to print. */
+function oac_journal_inline( $html ) {
+	return oac_journal_kses_inline( $html );
+}
+
+/** Links of the brass band on a post: the jr_band lines, or every H2 of the text that has an id. */
+function oac_journal_band( $post ) {
+	$post = get_post( $post );
+	$band = array();
+	foreach ( preg_split( '/\R/', (string) get_post_meta( $post->ID, 'jr_band', true ) ) as $line ) {
+		$cells = array_map( 'trim', explode( '|', $line, 2 ) );
+		if ( 2 === count( $cells ) && '' !== $cells[0] && '' !== $cells[1] ) {
+			$band[] = array( $cells[1], '#' . ltrim( $cells[0], '#' ) );
+		}
+	}
+	if ( ! $band && preg_match_all( '/<h2[^>]*\sid="([^"]+)"[^>]*>(.*?)<\/h2>/is', $post->post_content, $found, PREG_SET_ORDER ) ) {
+		foreach ( $found as $h2 ) {
+			$band[] = array( wp_strip_all_tags( $h2[2] ), '#' . $h2[1] );
+		}
+	}
+	return $band;
+}
+
+/* ---------- head: title, description, Open Graph, JSON-LD ---------- */
+
+const OAC_JOURNAL_HOME_TITLE = 'Jyotirmaya Journal | The Sky This Month, Festivals and Vedic Astrology';
+const OAC_JOURNAL_HOME_DESCRIPTION = 'The open journal of Online Astrology Classes: the sky of each month in the sidereal zodiac, festivals and muhurta, stories of the nakshatras and answers from Dr. Ravi Rao.';
+
+function oac_journal_seo_title( $post ) {
+	$post = get_post( $post );
+	return ( trim( (string) get_post_meta( $post->ID, 'jr_seo_title', true ) ) ?: wp_strip_all_tags( get_the_title( $post ) ) ) . ' | Jyotirmaya';
+}
+
+function oac_journal_document_title( $title ) {
+	if ( is_post_type_archive( OAC_JOURNAL_TYPE ) && ! is_paged() ) {
+		return OAC_JOURNAL_HOME_TITLE;
+	}
+	if ( is_singular( OAC_JOURNAL_TYPE ) ) {
+		return oac_journal_seo_title( get_queried_object() );
+	}
+	return $title;
+}
+add_filter( 'pre_get_document_title', 'oac_journal_document_title', 20 );
+
+function oac_journal_head() {
+	$single = is_singular( OAC_JOURNAL_TYPE );
+	if ( ! $single && ! is_post_type_archive( OAC_JOURNAL_TYPE ) ) {
+		return;
+	}
+	$post = $single ? get_queried_object() : null;
+	$image = get_theme_file_uri( '/assets/images/journal/og-journal.jpg' );
+	if ( $single ) {
+		$description = get_post_meta( $post->ID, 'jr_description', true ) ?: wp_strip_all_tags( get_the_excerpt( $post ) );
+		$title = oac_journal_seo_title( $post );
+		$url = get_permalink( $post );
+	} else {
+		$description = OAC_JOURNAL_HOME_DESCRIPTION;
+		$title = OAC_JOURNAL_HOME_TITLE;
+		$url = get_post_type_archive_link( OAC_JOURNAL_TYPE );
+	}
+	printf( "<meta name=\"description\" content=\"%s\">\n", esc_attr( $description ) );
+	$og = array(
+		'og:type' => $single ? 'article' : 'website', 'og:site_name' => 'Online Astrology Classes', 'og:title' => $title,
+		'og:description' => $description, 'og:url' => $url, 'og:image' => $image, 'og:locale' => 'en_GB',
+	);
+	foreach ( $og as $property => $content ) {
+		printf( "<meta property=\"%s\" content=\"%s\">\n", esc_attr( $property ), esc_attr( $content ) );
+	}
+	echo "<meta name=\"twitter:card\" content=\"summary_large_image\">\n";
+	if ( $single ) {
+		$data = array(
+			'@context' => 'https://schema.org',
+			'@type' => 'BlogPosting',
+			'headline' => wp_strip_all_tags( get_the_title( $post ) ),
+			'description' => $description,
+			'datePublished' => get_the_date( 'Y-m-d', $post ),
+			'dateModified' => get_the_modified_date( 'Y-m-d', $post ),
+			'author' => array( '@type' => 'Organization', 'name' => 'Online Astrology Classes' ),
+			'publisher' => array( '@type' => 'Organization', 'name' => 'Online Astrology Classes' ),
+			'isPartOf' => array( '@type' => 'Blog', 'name' => 'Jyotirmaya', 'url' => get_post_type_archive_link( OAC_JOURNAL_TYPE ) ),
+			'mainEntityOfPage' => $url,
+			'image' => get_the_post_thumbnail_url( $post, 'full' ) ?: $image,
+		);
+		echo '<script type="application/ld+json">' . wp_json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . "</script>\n";
+	}
+}
+add_action( 'wp_head', 'oac_journal_head', 5 );
+
 /* ---------- assets ---------- */
 
 function oac_journal_landing_assets() {
-	if ( ! is_post_type_archive( OAC_JOURNAL_TYPE ) && ! is_tax( array( 'journal_category', 'journal_tag' ) ) ) {
+	if ( ! is_post_type_archive( OAC_JOURNAL_TYPE ) && ! is_singular( OAC_JOURNAL_TYPE ) && ! is_tax( array( 'journal_category', 'journal_tag' ) ) ) {
 		return;
 	}
 	$css = '/assets/css/pages/journal-home.css';
 	wp_enqueue_style( 'oac-journal-home', get_theme_file_uri( $css ), array( 'oac-theme' ), oac_asset_version( $css ) );
+	if ( is_singular( OAC_JOURNAL_TYPE ) ) {
+		$js = '/assets/js/journal.js';
+		wp_enqueue_script( 'oac-journal', get_theme_file_uri( $js ), array(), oac_asset_version( $js ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	}
 	wp_enqueue_style( 'oac-mockup-fonts', 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap', array(), null );
 }
 add_action( 'wp_enqueue_scripts', 'oac_journal_landing_assets', 21 );

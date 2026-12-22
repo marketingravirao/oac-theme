@@ -159,16 +159,6 @@ function oac_journal_is_page() {
 	return is_post_type_archive( OAC_JOURNAL_TYPE ) || is_singular( OAC_JOURNAL_TYPE ) || is_tax( array( 'journal_category', 'journal_tag' ) );
 }
 
-function oac_journal_assets() {
-	// The landing and rubric pages have their own stylesheet (landing.php).
-	if ( ! is_singular( OAC_JOURNAL_TYPE ) ) {
-		return;
-	}
-	$css = '/assets/css/pages/journal.css';
-	wp_enqueue_style( 'oac-journal', get_theme_file_uri( $css ), array( 'oac-theme' ), oac_asset_version( $css ) );
-}
-add_action( 'wp_enqueue_scripts', 'oac_journal_assets', 20 );
-
 function oac_journal_body_class( $classes ) {
 	if ( oac_journal_is_page() ) {
 		$classes[] = 'journal-body';
@@ -250,18 +240,6 @@ function oac_journal_excerpt( $post = null, $words = 26 ) {
 	$post = get_post( $post );
 	$text = has_excerpt( $post ) ? $post->post_excerpt : $post->post_content;
 	return wp_trim_words( wp_strip_all_tags( strip_shortcodes( $text ) ), $words );
-}
-
-/** Categories that have articles, in name order, for the filter on the Journal. */
-function oac_journal_categories() {
-	$terms = get_terms(
-		array(
-			'taxonomy' => 'journal_category',
-			'hide_empty' => true,
-			'orderby' => 'name',
-		)
-	);
-	return is_wp_error( $terms ) ? array() : $terms;
 }
 
 /** Articles to read next: the same category first, then the newest. */

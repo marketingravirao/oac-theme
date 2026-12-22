@@ -72,7 +72,7 @@ if ( $landing ) :
 					<div class="jr-mtx">
 						<?php if ( $kicker ) : ?><span class="jr-kick"><?php echo oac_journal_deva_html( $kicker ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in the helper ?></span><?php endif; ?>
 						<h3><?php echo oac_journal_title_html( get_the_title( $month ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in the helper ?></h3>
-						<p><?php echo esc_html( oac_journal_excerpt( $month, 60 ) ); ?></p>
+						<p><?php echo esc_html( get_post_meta( $month->ID, 'jr_month_text', true ) ?: oac_journal_excerpt( $month, 60 ) ); ?></p>
 						<span class="jr-by">By Online Astrology Classes · <?php echo esc_html( oac_journal_minutes( $month ) ); ?> min read</span>
 						<span class="btn"><?php echo esc_html( get_post_meta( $month->ID, 'jr_button', true ) ?: 'Read the issue' ); ?></span>
 					</div>

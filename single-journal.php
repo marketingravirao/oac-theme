@@ -1,6 +1,8 @@
 <?php
 /**
- * One Journal article.
+ * One Journal post, design “Jyotirmaya”: hero with the rubric plaque, a brass band of links to the
+ * sections, the article, Method & Sources, Read Next and the courses. The extra fields come from
+ * the Journal post box (inc/journal/landing.php); every one of them has a plain default.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -9,85 +11,98 @@ get_header();
 
 while ( have_posts() ) :
 	the_post();
+	$item = get_post();
+	$meta = static function ( $key ) use ( $item ) {
+		return trim( (string) get_post_meta( $item->ID, $key, true ) );
+	};
 	$journal_url = get_post_type_archive_link( OAC_JOURNAL_TYPE );
-	$category = oac_journal_primary_category();
-	$tags = get_the_terms( get_the_ID(), 'journal_tag' );
-	$related = oac_journal_related( get_the_ID() );
+	$category = oac_journal_primary_category( $item );
+	$rubric = $category ? ( oac_journal_rubrics()[ $category->slug ] ?? null ) : null;
+	$rubric_name = $category ? oac_journal_term_name( $category ) : 'Journal';
+	$deva = $rubric ? $rubric[1] : 'ज्योतिर्मय';
+	$gloss = $rubric ? $rubric[2] : 'Jyotirmaya, full of light';
+	$image_id = (int) $meta( 'jr_month_image' ) ?: get_post_thumbnail_id( $item );
+	$head = array_map( 'trim', explode( '|', $meta( 'jr_head' ) ) );
+	$method = $meta( 'jr_method' );
+	$related = oac_journal_related( $item, 3 );
+
+	$crumbs = array( array( 'Home', home_url( '/' ) ), array( 'Journal', $journal_url ) );
+	if ( $category ) {
+		$crumbs[] = array( $rubric_name, get_term_link( $category ) );
+	}
+
+	$band = oac_journal_band( $item );
+	if ( $method ) {
+		$band[] = array( 'Method & Sources', '#method' );
+	}
+	if ( $related ) {
+		$band[] = array( 'Read Next', '#more' );
+	}
 	?>
-	<main class="journal" id="primary">
-		<article <?php post_class( 'journal-article' ); ?>>
-			<header class="journal-hero journal-hero--article">
-				<div class="journal-container journal-article__head">
-					<nav aria-label="<?php esc_attr_e( 'Breadcrumb', 'oac-theme' ); ?>">
-						<ol class="journal-crumbs">
-							<li class="journal-crumbs__item"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'oac-theme' ); ?></a></li>
-							<li class="journal-crumbs__item"><a href="<?php echo esc_url( $journal_url ); ?>"><?php esc_html_e( 'Journal', 'oac-theme' ); ?></a></li>
-							<?php if ( $category ) : ?>
-								<li class="journal-crumbs__item"><a href="<?php echo esc_url( get_term_link( $category ) ); ?>"><?php echo esc_html( oac_journal_term_name( $category ) ); ?></a></li>
-							<?php endif; ?>
-						</ol>
-					</nav>
-					<p class="journal-hero__eyebrow"><span class="journal-deva journal-hero__deva" lang="sa">ज्योतिर्मय</span><em class="journal-hero__gloss"><?php echo $category ? '<a href="' . esc_url( get_term_link( $category ) ) . '">' . esc_html( oac_journal_term_name( $category ) ) . '</a>' : esc_html__( 'The Journal', 'oac-theme' ); ?></em></p>
-					<h1 class="journal-hero__title journal-article__title"><?php the_title(); ?></h1>
-					<?php if ( has_excerpt() ) : ?>
-						<p class="journal-hero__lead"><?php echo esc_html( get_the_excerpt() ); ?></p>
-					<?php endif; ?>
-					<p class="journal-article__meta">
-						<time datetime="<?php echo esc_attr( get_the_date( DATE_W3C ) ); ?>"><?php echo esc_html( get_the_date() ); ?></time>
-						<span class="journal-article__dot" aria-hidden="true">✦</span>
-						<span><?php echo esc_html( sprintf( /* translators: %d: minutes */ __( '%d min read', 'oac-theme' ), oac_journal_read_minutes() ) ); ?></span>
-					</p>
+	<main id="primary" class="jr-page">
+		<section class="ph lb-ph lx-ph jr-ph jr-post-ph" aria-labelledby="jr-title">
+			<div class="ph-in">
+				<div class="ph-copy">
+					<nav aria-label="Breadcrumb"><ol class="crumbs">
+						<?php foreach ( $crumbs as $crumb ) : ?><li><a href="<?php echo esc_url( $crumb[1] ); ?>"><?php echo esc_html( $crumb[0] ); ?></a></li><?php endforeach; ?>
+					</ol></nav>
+					<div class="ph-lv"><span class="deva" lang="sa"><?php echo esc_html( $deva ); ?></span><em><?php echo esc_html( $gloss ); ?></em></div>
+					<h1 id="jr-title"><?php echo $meta( 'jr_h1' ) ? oac_journal_inline( $meta( 'jr_h1' ) ) : esc_html( get_the_title() ); // phpcs:ignore WordPress.Security.EscapeOutput -- kses in the helper ?><?php if ( $meta( 'jr_h1_sub' ) ) : ?><span class="vh">: </span><span class="lb-h1s"><?php echo esc_html( $meta( 'jr_h1_sub' ) ); ?></span><?php endif; ?></h1>
+					<?php $lead = $meta( 'jr_lead' ) ?: ( has_excerpt() ? get_the_excerpt() : '' ); ?>
+					<?php if ( $lead ) : ?><p class="ph-sub"><?php echo esc_html( $lead ); ?></p><?php endif; ?>
+					<p class="jr-pmeta"><time datetime="<?php echo esc_attr( get_the_date( DATE_W3C ) ); ?>"><?php echo esc_html( get_the_date( 'j F Y' ) ); ?></time> · <?php echo esc_html( oac_journal_minutes( $item ) ); ?> min read · By Online Astrology Classes</p>
 				</div>
-			</header>
-
-			<?php if ( has_post_thumbnail() ) : ?>
-				<figure class="journal-article__cover">
-					<span class="journal-article__frame"><?php the_post_thumbnail( 'large', array( 'class' => 'journal-article__image', 'loading' => 'eager', 'fetchpriority' => 'high', 'alt' => '' ) ); ?></span>
-					<?php $caption = get_the_post_thumbnail_caption(); ?>
-					<?php if ( $caption ) : ?>
-						<figcaption class="journal-article__caption"><?php echo esc_html( $caption ); ?></figcaption>
-					<?php endif; ?>
-				</figure>
+				<div class="ph-fit"<?php echo $image_id ? ' role="img" aria-label="' . esc_attr( get_post_meta( $image_id, '_wp_attachment_image_alt', true ) ?: get_the_title() ) . '"' : ''; ?>>
+					<div class="ph-fig lb-phw">
+						<div class="ph-line"></div>
+						<div class="ph-win"><?php if ( $image_id ) : ?><img class="ph-photo" src="<?php echo esc_url( wp_get_attachment_image_url( $image_id, 'large' ) ); ?>" alt="" style="object-position:50% 40%" fetchpriority="high"><?php endif; ?></div>
+						<div class="ph-plq"><span class="deva" lang="sa"><?php echo esc_html( $deva ); ?></span><b><?php echo esc_html( $rubric_name ); ?></b></div>
+					</div>
+				</div>
+			</div>
+			<?php if ( $band ) : ?>
+				<div class="ph-band ph-band-nav"><nav class="ph-jump" aria-label="On this page"><ul>
+					<?php foreach ( $band as $link ) : ?><li><a href="<?php echo esc_url( $link[1] ); ?>"><?php echo esc_html( $link[0] ); ?></a></li><?php endforeach; ?>
+				</ul></nav></div>
+			<?php else : ?>
+				<div class="ph-band"></div>
 			<?php endif; ?>
+		</section>
 
-			<section class="journal-section journal-section--light journal-article__body">
-				<div class="journal-container">
-					<div class="journal-text">
-						<?php the_content(); ?>
-						<?php wp_link_pages( array( 'before' => '<nav class="journal-text__pages">', 'after' => '</nav>' ) ); ?>
-					</div>
-					<?php if ( $tags && ! is_wp_error( $tags ) ) : ?>
-						<div class="journal-article__tags">
-							<span class="journal-article__tags-label"><?php esc_html_e( 'Topics', 'oac-theme' ); ?></span>
-							<ul class="journal-article__tag-list">
-								<?php foreach ( $tags as $tag ) : ?>
-									<li><a class="journal-chip" href="<?php echo esc_url( get_term_link( $tag ) ); ?>"><?php echo esc_html( oac_journal_term_name( $tag ) ); ?></a></li>
-								<?php endforeach; ?>
-							</ul>
-						</div>
-					<?php endif; ?>
-					<p class="journal-article__back"><a class="journal-link" href="<?php echo esc_url( $journal_url ); ?>"><?php esc_html_e( '← All Journal articles', 'oac-theme' ); ?></a></p>
-				</div>
-			</section>
-		</article>
+		<section class="c-sec c-light lx-sec" id="article" aria-labelledby="ar-h">
+			<div class="wrap lx-fr">
+				<div class="lx-hd"><span class="deva" lang="sa"><?php echo esc_html( $head[0] ?: $deva ); ?></span><small><?php echo esc_html( $head[1] ?? $gloss ); ?></small><h2 id="ar-h"><?php echo ! empty( $head[2] ) ? oac_journal_inline( $head[2] ) : esc_html( $rubric_name ); // phpcs:ignore WordPress.Security.EscapeOutput -- kses in the helper ?></h2></div>
+				<article class="jr-art"><?php the_content(); ?></article>
+			</div>
+		</section>
 
-		<?php if ( $related ) : ?>
-			<section class="journal-section journal-section--light journal-related" aria-labelledby="journal-related-title">
-				<div class="journal-container">
-					<div class="journal-head">
-						<span class="journal-deva journal-head__deva" lang="sa">सम्बन्ध</span>
-						<h2 class="journal-head__title" id="journal-related-title"><?php esc_html_e( 'Keep', 'oac-theme' ); ?> <i><?php esc_html_e( 'reading', 'oac-theme' ); ?></i></h2>
-					</div>
-					<div class="journal-grid">
-						<?php foreach ( $related as $item ) : ?>
-							<?php get_template_part( 'template-parts/journal/card', null, array( 'post' => $item ) ); ?>
-						<?php endforeach; ?>
+		<?php if ( $method ) : ?>
+			<section class="c-sec c-light lx-sec jr-msec" id="method" aria-labelledby="me-h">
+				<div class="wrap lx-fr">
+					<div class="lx-hd"><span class="deva" lang="sa">प्रमाण</span><small>Pramana, means of knowing</small><h2 id="me-h">Method &amp; <i>Sources</i></h2></div>
+					<div class="jr-fold" data-jr-fold>
+						<div class="jr-art jr-meth jr-fold__body" id="jr-method-body"><?php echo wp_kses_post( $method ); ?></div>
+						<button class="jr-fold__toggle" type="button" aria-controls="jr-method-body" aria-expanded="true" hidden>Read more</button>
 					</div>
 				</div>
 			</section>
 		<?php endif; ?>
 
-		<?php get_template_part( 'template-parts/journal/invite' ); ?>
+		<?php if ( $related ) : ?>
+			<section class="c-sec c-light lx-sec" id="more" aria-labelledby="mo-h">
+				<div class="wrap lx-fr">
+					<div class="lx-hd"><span class="deva" lang="sa">आगे पढ़ें</span><small>Read next</small><h2 id="mo-h">Read <i>Next</i></h2></div>
+					<ul class="lx-grid lx-g3 jr-grid">
+						<?php foreach ( $related as $other ) : ?>
+							<?php get_template_part( 'template-parts/journal/jr-card', null, array( 'post' => $other ) ); ?>
+						<?php endforeach; ?>
+					</ul>
+					<div class="jr-more"><a class="btn" href="<?php echo esc_url( $journal_url ); ?>">Back to the Journal</a></div>
+				</div>
+			</section>
+		<?php endif; ?>
+
+		<?php get_template_part( 'template-parts/journal/jr-courses' ); ?>
 	</main>
 	<?php
 endwhile;
