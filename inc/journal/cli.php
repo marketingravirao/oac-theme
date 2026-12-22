@@ -181,6 +181,80 @@ class OAC_Journal_CLI {
 		}
 	}
 
+	/**
+	 * Create the six rubrics of the Jyotirmaya design (journal_category), or bring their names
+	 * and descriptions in line with oac_journal_rubrics(). Safe to run again.
+	 *
+	 * ## OPTIONS
+	 *
+	 * [--dry-run]
+	 * : List what would change without changing anything.
+	 */
+	public function rubrics( $args, $assoc ) {
+		$dry = ! empty( $assoc['dry-run'] );
+		foreach ( oac_journal_rubrics() as $slug => $rubric ) {
+			$term = get_term_by( 'slug', $slug, 'journal_category' );
+			$fields = array( 'name' => $rubric[0], 'slug' => $slug, 'description' => $rubric[3] . '.' );
+			if ( $term && oac_journal_term_name( $term ) === $rubric[0] && $term->description === $fields['description'] ) {
+				WP_CLI::log( 'ok      ' . $slug );
+				continue;
+			}
+			WP_CLI::log( ( $term ? 'update  ' : 'create  ' ) . $slug . ( $dry ? ' (dry run)' : '' ) );
+			if ( $dry ) {
+				continue;
+			}
+			$result = $term ? wp_update_term( $term->term_id, 'journal_category', $fields ) : wp_insert_term( $rubric[0], 'journal_category', $fields );
+			if ( is_wp_error( $result ) ) {
+				WP_CLI::warning( $slug . ': ' . $result->get_error_message() );
+			}
+		}
+		WP_CLI::success( $dry ? 'Dry run done.' : 'Rubrics ready.' );
+	}
+
+	/**
+	 * Take down the twelve Journal posts of the old design (set to draft, not deleted) and delete
+	 * the seven old categories. Their addresses then redirect to /journal/ (301).
+	 *
+	 * ## OPTIONS
+	 *
+	 * [--dry-run]
+	 * : List what would change without changing anything.
+	 */
+	public function retire_old( $args, $assoc ) {
+		$dry = ! empty( $assoc['dry-run'] );
+		$slugs = array(
+			'lunar-observatories-global-network', 'exoplanet-atmosphere-signatures', 'solar-weather-air-travel',
+			'vedic-vastu-building-orientation', 'ark-sky-preservation', 'gravitational-wave-global-observation',
+			'learn-vedic-astrology-online-course-rashis', 'watching-200-astrology-videos-still-couldnt-predict',
+			'destiny-number-numerology-success-timing', 'date-of-birth-numerology-inner-personality',
+			'medical-astrology-why-health-events-are-timed-not-random', 'marriage-matching-horary-astrology',
+		);
+		foreach ( $slugs as $slug ) {
+			$found = get_posts( array( 'post_type' => OAC_JOURNAL_TYPE, 'name' => $slug, 'post_status' => 'publish', 'posts_per_page' => 1 ) );
+			if ( ! $found ) {
+				WP_CLI::log( 'not published  ' . $slug );
+				continue;
+			}
+			WP_CLI::log( 'draft          ' . $slug . ( $dry ? ' (dry run)' : '' ) );
+			if ( ! $dry ) {
+				wp_update_post( array( 'ID' => $found[0]->ID, 'post_status' => 'draft' ) );
+			}
+		}
+		$terms = array( 'astrology-insights', 'astronomy-news', 'international-astronomy', 'observatory-news', 'solar-science', 'space-research', 'vastu-architecture' );
+		foreach ( $terms as $slug ) {
+			$term = get_term_by( 'slug', $slug, 'journal_category' );
+			if ( ! $term ) {
+				WP_CLI::log( 'no category    ' . $slug );
+				continue;
+			}
+			WP_CLI::log( 'delete term    ' . $slug . ( $dry ? ' (dry run)' : '' ) );
+			if ( ! $dry ) {
+				wp_delete_term( $term->term_id, 'journal_category' );
+			}
+		}
+		WP_CLI::success( $dry ? 'Dry run done.' : 'Old Journal content retired.' );
+	}
+
 	/** The old blog page (Settings → Reading → Posts page) is no longer used: draft, and unset. */
 	private function blog_page() {
 		$page = (int) get_option( 'page_for_posts' );

@@ -1,117 +1,181 @@
 <?php
 /**
- * The Journal: all articles, and (through taxonomy-journal_*.php) one category or one tag.
+ * The Journal, design “Jyotirmaya”. One template for:
+ * - /journal/ (page one): hero, The Sky This Month, Latest Posts, the rubrics, School News, courses;
+ * - /journal/page/N/: all posts, nine a page;
+ * - a rubric (/journal/category/<slug>/) or a tag, through taxonomy-journal_*.php.
+ * Blocks without posts are left out, and so are their links in the brass band.
  */
 
 defined( 'ABSPATH' ) || exit;
 
 get_header();
 
+global $wp_query;
 $journal_url = get_post_type_archive_link( OAC_JOURNAL_TYPE );
-$term = ( is_tax( 'journal_category' ) || is_tax( 'journal_tag' ) ) ? get_queried_object() : null;
+$term = is_tax( array( 'journal_category', 'journal_tag' ) ) ? get_queried_object() : null;
 $paged = max( 1, (int) get_query_var( 'paged' ) );
-$journal_posts = $GLOBALS['wp_query']->posts;
-$featured = ( ! $term && 1 === $paged && $journal_posts ) ? array_shift( $journal_posts ) : null;
-$categories = oac_journal_categories();
-
-if ( $term ) {
-	$title = oac_journal_term_name( $term );
-	$eyebrow = 'journal_tag' === $term->taxonomy ? __( 'Articles tagged', 'oac-theme' ) : __( 'Category', 'oac-theme' );
-	$intro = $term->description ? $term->description : sprintf(
-		/* translators: %s: category or tag name */
-		__( 'Journal articles on %s.', 'oac-theme' ),
-		oac_journal_term_name( $term )
-	);
-} else {
-	$title = __( 'The Journal', 'oac-theme' );
-	$eyebrow = __( 'Jyotirmaya, full of light', 'oac-theme' );
-	$intro = __( 'Insights into Vedic astrology, ancient wisdom and practical knowledge, with news from astronomy, the sky and Vastu.', 'oac-theme' );
-}
+$items = $wp_query->posts;
+$landing = ! $term && 1 === $paged;
+$rubrics = oac_journal_rubrics();
 ?>
-<main class="journal" id="primary">
-	<section class="journal-hero" aria-labelledby="journal-title">
-		<div class="journal-container journal-hero__inner">
-			<div class="journal-hero__copy">
-				<nav aria-label="<?php esc_attr_e( 'Breadcrumb', 'oac-theme' ); ?>">
-					<ol class="journal-crumbs">
-						<li class="journal-crumbs__item"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'oac-theme' ); ?></a></li>
-						<?php if ( $term ) : ?>
-							<li class="journal-crumbs__item"><a href="<?php echo esc_url( $journal_url ); ?>"><?php esc_html_e( 'Journal', 'oac-theme' ); ?></a></li>
-							<li class="journal-crumbs__item" aria-current="page"><?php echo esc_html( oac_journal_term_name( $term ) ); ?></li>
-						<?php else : ?>
-							<li class="journal-crumbs__item" aria-current="page"><?php esc_html_e( 'Journal', 'oac-theme' ); ?></li>
+<main id="primary" class="jr-page">
+<?php
+if ( $landing ) :
+	$month = oac_journal_rubric_posts( 'sky-this-month', 1 );
+	$month = $month ? $month[0] : null;
+	$news = oac_journal_rubric_posts( 'school-news', 3 );
+	// The issue shown just above does not lead the Latest Posts too: it moves to second place.
+	if ( $month && count( $items ) > 1 && $items[0]->ID === $month->ID ) {
+		array_splice( $items, 1, 0, array( array_shift( $items ) ) );
+	}
+
+	$band = array();
+	$links = array();
+	if ( $month ) {
+		$band[] = array( 'This Month', '#this-month' );
+		$links[] = array( 'This month’s sky ↓', '#this-month' );
+	}
+	if ( $items ) {
+		$band[] = array( 'Latest', '#latest' );
+		$links[] = array( 'Latest posts ↓', '#latest' );
+	}
+	$band[] = array( 'Rubrics', '#rubrics' );
+	if ( $news ) {
+		$band[] = array( 'School News', '#news' );
+	}
+	$band[] = array( 'Courses', '#courses' );
+
+	get_template_part( 'template-parts/journal/jr-hero', null, array(
+		'crumbs' => array( array( 'Home', home_url( '/' ) ), array( 'Journal', '' ) ),
+		'subtitle' => 'Illuminating Jyotisha',
+		'lead' => 'The sky of each month as Jyotisha reads it: transits and eclipses, festivals and their dates, the stories of the stars and answers from Dr. Ravi Rao.',
+		'lead2' => 'The journal of Online Astrology Classes is open to everyone. Every date is calculated in the sidereal zodiac with the Lahiri ayanamsha and checked against astronomical sources.',
+		'links' => $links,
+		'band' => $band,
+	) );
+
+	if ( $month ) :
+		$image_id = (int) get_post_meta( $month->ID, 'jr_month_image', true ) ?: get_post_thumbnail_id( $month );
+		$kicker = get_post_meta( $month->ID, 'jr_kicker', true );
+		$days = oac_journal_days( $month );
+		?>
+		<section class="c-sec c-light lx-sec" id="this-month" aria-labelledby="tm-h">
+			<div class="wrap lx-fr">
+				<div class="lx-hd"><span class="deva" lang="sa">आकाश</span><small>Akasha, the sky</small><h2 id="tm-h">The Sky This <i>Month</i></h2><p>Each month opens with one issue: what the planets do, when the Moon is new and full, and which days the tradition marks.</p></div>
+				<a class="jr-month" href="<?php echo esc_url( get_permalink( $month ) ); ?>">
+					<div class="jr-mfig jr-sc">
+						<?php if ( $image_id ) : ?>
+							<?php echo wp_get_attachment_image( $image_id, 'large', false, array( 'class' => 'jr-mscene', 'decoding' => 'async' ) ); ?>
 						<?php endif; ?>
+					</div>
+					<div class="jr-mtx">
+						<?php if ( $kicker ) : ?><span class="jr-kick"><?php echo oac_journal_deva_html( $kicker ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in the helper ?></span><?php endif; ?>
+						<h3><?php echo oac_journal_title_html( get_the_title( $month ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in the helper ?></h3>
+						<p><?php echo esc_html( oac_journal_excerpt( $month, 60 ) ); ?></p>
+						<span class="jr-by">By Online Astrology Classes · <?php echo esc_html( oac_journal_minutes( $month ) ); ?> min read</span>
+						<span class="btn"><?php echo esc_html( get_post_meta( $month->ID, 'jr_button', true ) ?: 'Read the issue' ); ?></span>
+					</div>
+				</a>
+				<?php if ( $days ) : ?>
+					<ol class="jr-days" aria-label="<?php echo esc_attr( 'Key dates: ' . get_the_title( $month ) ); ?>">
+						<?php foreach ( $days as $day ) : ?>
+							<li><span class="jr-dn"><?php echo esc_html( $day['day'] ); ?></span><span class="jr-dm"><?php echo esc_html( $day['month'] ); ?></span><?php echo oac_journal_day_icon_html( $day['icon'] ); // phpcs:ignore WordPress.Security.EscapeOutput -- fixed markup ?><b><?php echo esc_html( $day['title'] ); ?></b><small><?php echo esc_html( $day['line'] ); ?></small></li>
+						<?php endforeach; ?>
 					</ol>
-				</nav>
-				<p class="journal-hero__eyebrow"><span class="journal-deva journal-hero__deva" lang="sa">ज्योतिर्मय</span><em class="journal-hero__gloss"><?php echo esc_html( $eyebrow ); ?></em></p>
-				<h1 class="journal-hero__title" id="journal-title"><?php echo esc_html( $title ); ?></h1>
-				<p class="journal-hero__lead"><?php echo esc_html( wp_strip_all_tags( $intro ) ); ?></p>
-			</div>
-			<div class="journal-hero__figure" aria-hidden="true">
-				<span class="journal-hero__line"></span>
-				<span class="journal-hero__window"><img class="journal-hero__niche" src="<?php echo esc_url( get_theme_file_uri( '/assets/images/niche-deepa.webp' ) ); ?>" alt="" width="400" height="533" fetchpriority="high"></span>
-				<span class="journal-hero__sill"></span>
-			</div>
-		</div>
-	</section>
-
-	<section class="journal-section journal-section--light journal-list" id="articles" aria-label="<?php esc_attr_e( 'Articles', 'oac-theme' ); ?>">
-		<div class="journal-container">
-			<?php if ( $categories ) : ?>
-				<nav class="journal-filter" aria-label="<?php esc_attr_e( 'Journal categories', 'oac-theme' ); ?>">
-					<span class="journal-filter__label"><?php esc_html_e( 'Topic', 'oac-theme' ); ?></span>
-					<ul class="journal-filter__list">
-						<li><a class="journal-chip<?php echo $term ? '' : ' journal-chip--on'; ?>" href="<?php echo esc_url( $journal_url ); ?>"<?php echo $term ? '' : ' aria-current="page"'; ?>><?php esc_html_e( 'All articles', 'oac-theme' ); ?></a></li>
-						<?php foreach ( $categories as $category ) : ?>
-							<?php $on = $term && $term->term_id === $category->term_id; ?>
-							<li><a class="journal-chip<?php echo $on ? ' journal-chip--on' : ''; ?>" href="<?php echo esc_url( get_term_link( $category ) ); ?>"<?php echo $on ? ' aria-current="page"' : ''; ?>><?php echo esc_html( oac_journal_term_name( $category ) ); ?> <span class="journal-chip__count"><?php echo (int) $category->count; ?></span></a></li>
-						<?php endforeach; ?>
-					</ul>
-				</nav>
-			<?php endif; ?>
-
-			<?php if ( $featured ) : ?>
-				<div class="journal-list__featured">
-					<?php get_template_part( 'template-parts/journal/card', null, array( 'post' => $featured, 'featured' => true, 'heading' => 'h2' ) ); ?>
-				</div>
-			<?php endif; ?>
-
-			<?php if ( $journal_posts ) : ?>
-				<?php if ( $featured ) : ?>
-					<h2 class="journal-list__heading"><?php esc_html_e( 'More from the', 'oac-theme' ); ?> <i><?php esc_html_e( 'Journal', 'oac-theme' ); ?></i></h2>
+					<p class="jr-calc">Times are Indian Standard Time. Sidereal zodiac, Lahiri ayanamsha. Our own Panchanga calendar is in preparation.</p>
 				<?php endif; ?>
-				<div class="journal-grid">
-					<?php foreach ( $journal_posts as $item ) : ?>
-						<?php get_template_part( 'template-parts/journal/card', null, array( 'post' => $item, 'heading' => $featured ? 'h3' : 'h2' ) ); ?>
-					<?php endforeach; ?>
-				</div>
-			<?php elseif ( ! $featured ) : ?>
-				<p class="journal-list__empty"><?php esc_html_e( 'New articles are on their way. Please look in again soon.', 'oac-theme' ); ?></p>
-			<?php endif; ?>
+			</div>
+		</section>
+	<?php endif; ?>
 
-			<?php
-			$pagination = paginate_links(
-				array(
-					'type' => 'array',
-					'mid_size' => 1,
-					'prev_text' => __( '← Newer', 'oac-theme' ),
-					'next_text' => __( 'Older →', 'oac-theme' ),
-				)
-			);
-			if ( $pagination ) :
-				?>
-				<nav class="journal-pagination" aria-label="<?php esc_attr_e( 'Journal pages', 'oac-theme' ); ?>">
-					<ul class="journal-pagination__list">
-						<?php foreach ( $pagination as $link ) : ?>
-							<li class="journal-pagination__item"><?php echo wp_kses_post( $link ); ?></li>
-						<?php endforeach; ?>
-					</ul>
-				</nav>
+	<?php if ( $items ) : ?>
+		<section class="c-sec c-light lx-sec" id="latest" aria-labelledby="lt-h">
+			<div class="wrap lx-fr">
+				<div class="lx-hd"><span class="deva" lang="sa">नवीन</span><small>Navina, new</small><h2 id="lt-h">Latest <i>Posts</i></h2><p>New posts every week, all open to read.</p></div>
+				<ul class="lx-grid lx-g3 jr-grid">
+					<?php foreach ( $items as $i => $item ) : ?>
+						<?php get_template_part( 'template-parts/journal/jr-card', null, array( 'post' => $item, 'lead' => 0 === $i ) ); ?>
+					<?php endforeach; ?>
+				</ul>
+				<?php if ( $wp_query->max_num_pages > 1 ) : ?>
+					<div class="jr-more"><a class="btn" href="<?php echo esc_url( get_pagenum_link( 2 ) ); ?>">All posts</a></div>
+				<?php endif; ?>
+			</div>
+		</section>
+	<?php endif; ?>
+
+	<?php get_template_part( 'template-parts/journal/jr-rubrics' ); ?>
+
+	<?php if ( $news ) : ?>
+		<section class="c-sec c-light lx-sec" id="news" aria-labelledby="nw-h">
+			<div class="wrap lx-fr">
+				<div class="lx-hd"><span class="deva" lang="sa">समाचार</span><small>Samachara, news</small><h2 id="nw-h">School <i>News</i></h2></div>
+				<ul class="jr-news">
+					<?php foreach ( $news as $item ) : ?>
+						<?php $video = (bool) preg_match( '/<iframe|<video|wp:embed|wp:video|\[video/i', $item->post_content ); ?>
+						<li><time datetime="<?php echo esc_attr( get_the_date( DATE_W3C, $item ) ); ?>"><?php echo esc_html( get_the_date( 'F Y', $item ) ); ?></time><div><h3><?php echo esc_html( get_the_title( $item ) ); ?></h3><p><?php echo esc_html( oac_journal_excerpt( $item, 30 ) ); ?></p></div><a class="lk" href="<?php echo esc_url( get_permalink( $item ) ); ?>"><?php echo $video ? 'Watch the video' : 'Read the news'; ?></a></li>
+					<?php endforeach; ?>
+				</ul>
+			</div>
+		</section>
+	<?php endif; ?>
+
+	<?php get_template_part( 'template-parts/journal/jr-courses' ); ?>
+
+<?php
+else :
+	// A rubric, a tag, or a later page of all posts.
+	$rubric = $term && 'journal_category' === $term->taxonomy ? ( $rubrics[ $term->slug ] ?? null ) : null;
+	if ( $term ) {
+		$title = oac_journal_term_name( $term );
+		$deva = $rubric ? $rubric[1] : 'ज्योतिर्मय';
+		$gloss = $rubric ? $rubric[2] : ( 'journal_tag' === $term->taxonomy ? 'Posts on this topic' : 'Jyotirmaya, full of light' );
+		$lead = $rubric ? $rubric[3] . '.' : wp_strip_all_tags( $term->description );
+		$crumbs = array( array( 'Home', home_url( '/' ) ), array( 'Journal', $journal_url ), array( $title, '' ) );
+	} else {
+		$title = 'All Posts';
+		$deva = 'ज्योतिर्मय';
+		$gloss = 'Jyotirmaya, full of light';
+		$lead = 'Every post of the journal, newest first.';
+		$crumbs = array( array( 'Home', home_url( '/' ) ), array( 'Journal', $journal_url ), array( 'All posts', '' ) );
+	}
+	get_template_part( 'template-parts/journal/jr-hero', null, array(
+		'crumbs' => $crumbs,
+		'deva' => $deva,
+		'gloss' => $gloss,
+		'title' => $title,
+		'lead' => $lead,
+		'band' => array( array( 'Posts', '#posts' ), array( 'Rubrics', '#rubrics' ), array( 'Courses', '#courses' ) ),
+	) );
+	?>
+	<section class="c-sec c-light lx-sec" id="posts" aria-labelledby="ps-h">
+		<div class="wrap lx-fr">
+			<div class="lx-hd"><span class="deva" lang="sa"><?php echo esc_html( $deva ); ?></span><small><?php echo esc_html( $gloss ); ?></small><h2 id="ps-h"><?php echo esc_html( $title ); ?></h2></div>
+			<?php if ( $items ) : ?>
+				<ul class="lx-grid lx-g3 jr-grid">
+					<?php foreach ( $items as $item ) : ?>
+						<?php get_template_part( 'template-parts/journal/jr-card', null, array( 'post' => $item ) ); ?>
+					<?php endforeach; ?>
+				</ul>
+				<?php
+				$pages = paginate_links( array( 'type' => 'array', 'mid_size' => 1, 'prev_text' => '← Newer', 'next_text' => 'Older →' ) );
+				if ( $pages ) :
+					?>
+					<nav class="jr-pages" aria-label="Journal pages"><ul><?php foreach ( $pages as $link ) : ?><li><?php echo wp_kses_post( $link ); ?></li><?php endforeach; ?></ul></nav>
+				<?php endif; ?>
+			<?php else : ?>
+				<div class="jr-empty">
+					<p>Posts in preparation. New posts appear here as they are published.</p>
+					<a class="btn" href="<?php echo esc_url( $journal_url ); ?>">Back to the Journal</a>
+				</div>
 			<?php endif; ?>
 		</div>
 	</section>
 
-	<?php get_template_part( 'template-parts/journal/invite' ); ?>
+	<?php get_template_part( 'template-parts/journal/jr-rubrics' ); ?>
+	<?php get_template_part( 'template-parts/journal/jr-courses' ); ?>
+<?php endif; ?>
 </main>
 <?php
 get_footer();

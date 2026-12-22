@@ -9,6 +9,8 @@ defined( 'ABSPATH' ) || exit;
 
 const OAC_JOURNAL_TYPE = 'journal';
 
+require_once __DIR__ . '/landing.php';
+
 if ( defined( 'WP_CLI' ) && WP_CLI ) {
 	require_once __DIR__ . '/cli.php';
 }
@@ -119,8 +121,8 @@ function oac_journal_hide_new_post( $admin_bar ) {
 add_action( 'admin_bar_menu', 'oac_journal_hide_new_post', 999 );
 
 /**
- * Nine cards a page (three full rows). The first page of the Journal also shows the newest
- * article as the featured one above the grid, so it takes ten and later pages start after them.
+ * Nine cards a page (three full rows). Page one of the Journal shows only the Latest Posts
+ * (OAC_JOURNAL_LATEST, see landing.php), so later pages start after them.
  */
 const OAC_JOURNAL_PER_PAGE = 9;
 
@@ -132,20 +134,22 @@ function oac_journal_query( $query ) {
 		$query->set( 'posts_per_page', OAC_JOURNAL_PER_PAGE );
 	} elseif ( $query->is_post_type_archive( OAC_JOURNAL_TYPE ) ) {
 		$paged = max( 1, (int) $query->get( 'paged' ) );
-		$query->set( 'posts_per_page', 1 === $paged ? OAC_JOURNAL_PER_PAGE + 1 : OAC_JOURNAL_PER_PAGE );
+		// School News has its own block on the landing page and its own rubric page.
+		$query->set( 'tax_query', array( array( 'taxonomy' => 'journal_category', 'field' => 'slug', 'terms' => 'school-news', 'operator' => 'NOT IN' ) ) );
+		$query->set( 'posts_per_page', 1 === $paged ? OAC_JOURNAL_LATEST : OAC_JOURNAL_PER_PAGE );
 		if ( $paged > 1 ) {
-			$query->set( 'offset', OAC_JOURNAL_PER_PAGE + 1 + OAC_JOURNAL_PER_PAGE * ( $paged - 2 ) );
+			$query->set( 'offset', OAC_JOURNAL_LATEST + OAC_JOURNAL_PER_PAGE * ( $paged - 2 ) );
 		}
 	}
 }
 add_action( 'pre_get_posts', 'oac_journal_query' );
 
-/** With the featured article on page one, the page count is 1 + the rest in nines. */
+/** With the Latest Posts on page one, the page count is 1 + the rest in nines. */
 function oac_journal_found_posts( $found, $query ) {
 	if ( is_admin() || ! $query->is_main_query() || ! $query->is_post_type_archive( OAC_JOURNAL_TYPE ) ) {
 		return $found;
 	}
-	$pages = 1 + (int) ceil( max( 0, $found - OAC_JOURNAL_PER_PAGE - 1 ) / OAC_JOURNAL_PER_PAGE );
+	$pages = 1 + (int) ceil( max( 0, $found - OAC_JOURNAL_LATEST ) / OAC_JOURNAL_PER_PAGE );
 	// WordPress divides found_posts by this page's posts_per_page to get the page count.
 	return $pages * (int) $query->get( 'posts_per_page' );
 }
@@ -156,7 +160,8 @@ function oac_journal_is_page() {
 }
 
 function oac_journal_assets() {
-	if ( ! oac_journal_is_page() ) {
+	// The landing and rubric pages have their own stylesheet (landing.php).
+	if ( ! is_singular( OAC_JOURNAL_TYPE ) ) {
 		return;
 	}
 	$css = '/assets/css/pages/journal.css';
@@ -216,6 +221,9 @@ function oac_journal_redirect_legacy() {
 		} elseif ( 0 === strpos( $path, 'blog/' ) || 0 === strpos( $path, 'news/' ) ) {
 			$target = get_post_type_archive_link( OAC_JOURNAL_TYPE );
 		}
+	} elseif ( 0 === strpos( $path, 'journal/' ) ) {
+		// Retired posts and categories of the old Journal (see `wp oac-journal retire-old`).
+		$target = get_post_type_archive_link( OAC_JOURNAL_TYPE );
 	}
 
 	if ( $target && ! is_wp_error( $target ) ) {
