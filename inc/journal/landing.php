@@ -34,6 +34,63 @@ function oac_journal_rubric_url( $slug ) {
 	return $link && ! is_wp_error( $link ) ? $link : home_url( '/journal/category/' . $slug . '/' );
 }
 
+/**
+ * The address of a published Journal post by its slug, or '' while it is not published. The
+ * “Coming soon” items below link to their post as soon as one with their slug is published.
+ */
+function oac_journal_published_url( $slug ) {
+	if ( ! $slug ) {
+		return '';
+	}
+	$found = get_posts( array( 'post_type' => OAC_JOURNAL_TYPE, 'name' => $slug, 'posts_per_page' => 1, 'fields' => 'ids' ) );
+	return $found ? get_permalink( $found[0] ) : '';
+}
+
+/** A picture of the Journal design in the theme (assets/images/journal/). */
+function oac_journal_image( $file ) {
+	return get_theme_file_uri( '/assets/images/journal/' . $file );
+}
+
+/**
+ * Latest Posts: cards of articles in preparation, shown after the published articles until the
+ * block has five cards. slug => rubric, title, text, picture, arch (the picture in a small arch).
+ * A card leaves the list by itself once a post with its slug is published.
+ */
+function oac_journal_coming_soon() {
+	return array(
+		'why-is-my-sign-different' => array( 'Ask Dr. Ravi Rao', 'Why Is My Sign Different in Indian Astrology?', 'Dr. Ravi Rao explains the ayanamsha: why the same birth date gives a different sign in the sidereal zodiac.', 'rao-frame.jpg', false ),
+		'makara-sankranti-2027' => array( 'Festivals & Muhurta', 'Makara Sankranti 2027: Why the Fifteenth, and Why Not the Solstice', 'The Sun enters Makara late on 14 January, after sunset, so the festival falls on the 15th. And the solstice came three weeks earlier: that gap is the ayanamsha.', 'jr-makara.webp', true ),
+		'tropical-or-sidereal' => array( 'Jyotisha Explained', 'Tropical or Sidereal? Two Zodiacs, One Sky', 'Western astrology counts the signs from the equinox, Jyotisha from the stars. A short guide to the difference and why it matters for every chart.', 'jr-gnomon.webp', false ),
+	);
+}
+
+/** Ask Dr. Ravi Rao: the questions, in order. Each is a link once a post with its slug is published. slug => question, topic. */
+function oac_journal_questions() {
+	return array(
+		'why-is-my-sign-different' => array( 'Why is my sign different in Indian astrology?', 'Ayanamsha' ),
+		'what-are-the-nakshatras' => array( 'What are the Nakshatras?', 'Nakshatras' ),
+		'siddhanta-samhita-hora' => array( 'Astrology and the astrologer: Siddhanta, Samhita, Hora', 'Tradition' ),
+		'what-is-muhurta' => array( 'What is Muhurta?', 'Muhurta' ),
+		'what-is-prashna' => array( 'What is Prashna?', 'Prashna' ),
+		'mundane-astrology' => array( 'Mundane astrology: the charts of nations', 'Mundane' ),
+		'fate-and-free-will' => array( 'Fate and free will', 'Philosophy' ),
+		'books-for-students' => array( 'Which books should a student read?', 'Study' ),
+	);
+}
+
+/** The welcome film in the arch of Ask Dr. Ravi Rao. */
+const OAC_JOURNAL_WELCOME_VIDEO = '/wp-content/uploads/2026/12/01-welcome.mp4';
+
+/** Star Stories: slug => Devanagari, gloss, title, text, where in the sky, picture. */
+function oac_journal_star_stories() {
+	return array(
+		'full-moon-ardra-arudra-darshan' => array( 'आर्द्रा', 'Ardra, the moist one', 'Ardra and the Dance of Shiva', 'Rudra’s star and the night of Arudra Darshan.', 'In the sky: Betelgeuse, in Orion', 'jr-star-ardra.webp' ),
+		'pushya-star-of-brihaspati' => array( 'पुष्य', 'Pushya, the nourisher', 'Pushya, Star of Brihaspati', 'Why the nourishing star belongs to the teacher of the gods.', 'In the sky: the stars of Cancer', 'jr-star-pushya.webp' ),
+		'krittika-six-mothers-of-skanda' => array( 'कृत्तिका', 'Krittika, the cutters', 'The Six Mothers of Skanda', 'The Pleiades and the birth of the god of war.', 'In the sky: the Pleiades, in Taurus', 'jr-star-krittika.webp' ),
+		'rohini-the-moons-beloved' => array( 'रोहिणी', 'Rohini, the red one', 'Rohini, the Moon’s Beloved', 'Soma, the daughters of Daksha and the waning Moon.', 'In the sky: Aldebaran, in Taurus', 'jr-star-rohini.webp' ),
+	);
+}
+
 /** Earlier slugs of renamed rubrics: old slug => new slug (`wp oac-journal rubrics` renames them). */
 function oac_journal_renamed_rubrics() {
 	return array( 'school-news' => 'courtyard' );
@@ -129,6 +186,7 @@ function oac_journal_issue_fields() {
 		'jr_seo_title' => array( 'Search title', 'Title for search engines and sharing, without “| Jyotirmaya”. Default: the post title.', 'text' ),
 		'jr_description' => array( 'Search description', 'Meta description for search engines and sharing. Default: the excerpt.', 'text' ),
 		'jr_read_minutes' => array( 'Read time (minutes)', 'Leave empty to count it from the text.', 'number' ),
+		'jr_pin' => array( 'Latest Posts: wide first card', 'Enter 1 to show this article as the wide first card of Latest Posts, ahead of newer articles. Empty: newest first.', 'number' ),
 		'jr_image_position' => array( 'Position of the header image', 'CSS object-position of the picture in the arch, e.g. 50% 60%. Default: 50% 40%.', 'text' ),
 		'jr_og_image' => array( 'Image ID for sharing', 'Media Library ID of a 1200×630 picture for social networks. Default: the Journal image.', 'number' ),
 		'jr_link_label' => array( 'The Courtyard: link text', 'For school news: the link in The Courtyard block, e.g. Watch the video. Default: Read the news.', 'text' ),
@@ -226,6 +284,9 @@ function oac_journal_seo_title( $post ) {
 }
 
 function oac_journal_document_title( $title ) {
+	if ( is_post_type_archive( OAC_JOURNAL_TYPE ) && get_query_var( 'oac_journal_all' ) ) {
+		return 'All Posts | Jyotirmaya';
+	}
 	if ( is_post_type_archive( OAC_JOURNAL_TYPE ) && ! is_paged() ) {
 		return OAC_JOURNAL_HOME_TITLE;
 	}
@@ -253,6 +314,11 @@ function oac_journal_head() {
 		$description = OAC_JOURNAL_HOME_DESCRIPTION;
 		$title = OAC_JOURNAL_HOME_TITLE;
 		$url = get_post_type_archive_link( OAC_JOURNAL_TYPE );
+		if ( get_query_var( 'oac_journal_all' ) ) {
+			$title = 'All Posts | Jyotirmaya';
+			$description = 'Every article of Jyotirmaya, the journal of Online Astrology Classes, newest first.';
+			$url = home_url( '/journal/all/' );
+		}
 	}
 	printf( "<meta name=\"description\" content=\"%s\">\n", esc_attr( $description ) );
 	$og = array(
@@ -290,7 +356,7 @@ function oac_journal_landing_assets() {
 	}
 	$css = '/assets/css/pages/journal-home.css';
 	wp_enqueue_style( 'oac-journal-home', get_theme_file_uri( $css ), array( 'oac-theme' ), oac_asset_version( $css ) );
-	if ( is_singular( OAC_JOURNAL_TYPE ) ) {
+	if ( is_singular( OAC_JOURNAL_TYPE ) || is_post_type_archive( OAC_JOURNAL_TYPE ) ) {
 		$js = '/assets/js/journal.js';
 		wp_enqueue_script( 'oac-journal', get_theme_file_uri( $js ), array(), oac_asset_version( $js ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	}

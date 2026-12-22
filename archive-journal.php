@@ -2,9 +2,9 @@
 /**
  * The Journal, design “Jyotirmaya”. One template for:
  * - /journal/ (page one): hero, The Sky This Month, Latest Posts, the rubrics, The Courtyard (school news), courses;
- * - /journal/page/N/: all posts, nine a page;
+ * - /journal/all/ (and /journal/page/N/): all articles, nine a page;
  * - a rubric (/journal/category/<slug>/) or a tag, through taxonomy-journal_*.php.
- * Blocks without posts are left out, and so are their links in the brass band.
+ * On the landing page every block is shown; items still in preparation say “Coming soon”.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -16,7 +16,8 @@ $journal_url = get_post_type_archive_link( OAC_JOURNAL_TYPE );
 $term = is_tax( array( 'journal_category', 'journal_tag' ) ) ? get_queried_object() : null;
 $paged = max( 1, (int) get_query_var( 'paged' ) );
 $items = $wp_query->posts;
-$landing = ! $term && 1 === $paged;
+$all = (bool) get_query_var( 'oac_journal_all' );
+$landing = ! $term && 1 === $paged && ! $all;
 $rubrics = oac_journal_rubrics();
 ?>
 <main id="primary" class="jr-page">
@@ -25,8 +26,24 @@ if ( $landing ) :
 	$month = oac_journal_rubric_posts( 'sky-this-month', 1 );
 	$month = $month ? $month[0] : null;
 	$news = oac_journal_rubric_posts( OAC_JOURNAL_NEWS, 3 );
-	// Exactly three articles make one row of equal cards; otherwise the first is the wide lead card.
-	$wide_first = 3 !== count( $items );
+	// Latest Posts: the newest articles without this month's issue (it has its own block above),
+	// an article marked “wide first card” (jr_pin) ahead of the rest; then cards of articles in
+	// preparation, up to five cards in all. The first card is the wide one.
+	if ( $month ) {
+		$items = array_values( array_filter( $items, static function ( $item ) use ( $month ) {
+			return $item->ID !== $month->ID;
+		} ) );
+	}
+	usort( $items, static function ( $a, $b ) {
+		return (int) (bool) get_post_meta( $b->ID, 'jr_pin', true ) <=> (int) (bool) get_post_meta( $a->ID, 'jr_pin', true )
+			?: strcmp( $b->post_date, $a->post_date );
+	} );
+	$soon = array();
+	foreach ( oac_journal_coming_soon() as $slug => $card ) {
+		if ( count( $items ) + count( $soon ) < OAC_JOURNAL_LATEST && ! oac_journal_published_url( $slug ) ) {
+			$soon[] = array( 'rubric' => $card[0], 'title' => $card[1], 'text' => $card[2], 'image' => $card[3], 'arch' => $card[4] );
+		}
+	}
 
 	$band = array();
 	$links = array();
@@ -34,11 +51,11 @@ if ( $landing ) :
 		$band[] = array( 'This Month', '#this-month' );
 		$links[] = array( 'This month’s sky ↓', '#this-month' );
 	}
-	if ( $items ) {
-		$band[] = array( 'Latest', '#latest' );
-		$links[] = array( 'Latest posts ↓', '#latest' );
-	}
+	$band[] = array( 'Latest', '#latest' );
+	$links[] = array( 'Latest posts ↓', '#latest' );
 	$band[] = array( 'Rubrics', '#rubrics' );
+	$band[] = array( 'Ask Dr. Ravi Rao', '#ask' );
+	$band[] = array( 'Star Stories', '#stars' );
 	if ( $news ) {
 		$band[] = array( 'The Courtyard', '#courtyard' );
 	}
@@ -87,23 +104,24 @@ if ( $landing ) :
 		</section>
 	<?php endif; ?>
 
-	<?php if ( $items ) : ?>
-		<section class="c-sec c-light lx-sec" id="latest" aria-labelledby="lt-h">
-			<div class="wrap lx-fr">
-				<div class="lx-hd"><span class="deva" lang="sa">नवीन</span><small>Navina, new</small><h2 id="lt-h">Latest <i>Posts</i></h2><p>New posts every week, all open to read.</p></div>
-				<ul class="lx-grid lx-g3 jr-grid">
-					<?php foreach ( $items as $i => $item ) : ?>
-						<?php get_template_part( 'template-parts/journal/jr-card', null, array( 'post' => $item, 'lead' => $wide_first && 0 === $i ) ); ?>
-					<?php endforeach; ?>
-				</ul>
-				<?php if ( $wp_query->max_num_pages > 1 ) : ?>
-					<div class="jr-more"><a class="btn" href="<?php echo esc_url( get_pagenum_link( 2 ) ); ?>">All posts</a></div>
-				<?php endif; ?>
-			</div>
-		</section>
-	<?php endif; ?>
+	<section class="c-sec c-light lx-sec" id="latest" aria-labelledby="lt-h">
+		<div class="wrap lx-fr">
+			<div class="lx-hd"><span class="deva" lang="sa">नवीन</span><small>Navina, new</small><h2 id="lt-h">Latest <i>Posts</i></h2><p>New posts every week, all open to read.</p></div>
+			<ul class="lx-grid lx-g3 jr-grid">
+				<?php foreach ( $items as $i => $item ) : ?>
+					<?php get_template_part( 'template-parts/journal/jr-card', null, array( 'post' => $item, 'lead' => 0 === $i ) ); ?>
+				<?php endforeach; ?>
+				<?php foreach ( $soon as $card ) : ?>
+					<?php get_template_part( 'template-parts/journal/jr-soon-card', null, $card ); ?>
+				<?php endforeach; ?>
+			</ul>
+			<div class="jr-more"><a class="btn" href="<?php echo esc_url( home_url( '/journal/all/' ) ); ?>">All posts</a></div>
+		</div>
+	</section>
 
 	<?php get_template_part( 'template-parts/journal/jr-rubrics' ); ?>
+	<?php get_template_part( 'template-parts/journal/jr-ask' ); ?>
+	<?php get_template_part( 'template-parts/journal/jr-stars' ); ?>
 
 	<?php if ( $news ) : ?>
 		<section class="c-sec c-light lx-sec" id="courtyard" aria-labelledby="nw-h">
@@ -138,7 +156,7 @@ else :
 		$title = 'All Posts';
 		$deva = 'ज्योतिर्मय';
 		$gloss = 'Jyotirmaya, full of light';
-		$lead = 'Every post of the journal, newest first.';
+		$lead = 'Every article of the journal, newest first.';
 		$crumbs = array( array( 'Home', home_url( '/' ) ), array( 'Journal', $journal_url ), array( 'All posts', '' ) );
 	}
 	get_template_part( 'template-parts/journal/jr-hero', null, array(

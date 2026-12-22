@@ -100,11 +100,24 @@ function oac_journal_rewrite_rules( $rules ) {
 }
 add_filter( 'journal_rewrite_rules', 'oac_journal_rewrite_rules' );
 
+/** /journal/all/: every published article, newest first, nine a page (school news left out). */
+function oac_journal_all_rules() {
+	add_rewrite_rule( '^journal/all/?$', 'index.php?post_type=' . OAC_JOURNAL_TYPE . '&oac_journal_all=1', 'top' );
+	add_rewrite_rule( '^journal/all/page/([0-9]+)/?$', 'index.php?post_type=' . OAC_JOURNAL_TYPE . '&oac_journal_all=1&paged=$matches[1]', 'top' );
+}
+add_action( 'init', 'oac_journal_all_rules' );
+
+function oac_journal_query_vars( $vars ) {
+	$vars[] = 'oac_journal_all';
+	return $vars;
+}
+add_filter( 'query_vars', 'oac_journal_query_vars' );
+
 /** New rewrite rules are written once per version of them. */
 function oac_journal_flush_rules() {
-	if ( 'journal-3' !== get_option( 'oac_journal_rewrite' ) ) {
+	if ( 'journal-4' !== get_option( 'oac_journal_rewrite' ) ) {
 		flush_rewrite_rules( false );
-		update_option( 'oac_journal_rewrite', 'journal-3' );
+		update_option( 'oac_journal_rewrite', 'journal-4' );
 	}
 }
 add_action( 'init', 'oac_journal_flush_rules', 99 );
@@ -132,6 +145,9 @@ function oac_journal_query( $query ) {
 	}
 	if ( $query->is_tax( array( 'journal_category', 'journal_tag' ) ) ) {
 		$query->set( 'posts_per_page', OAC_JOURNAL_PER_PAGE );
+	} elseif ( $query->is_post_type_archive( OAC_JOURNAL_TYPE ) && $query->get( 'oac_journal_all' ) ) {
+		$query->set( 'tax_query', oac_journal_no_news() );
+		$query->set( 'posts_per_page', OAC_JOURNAL_PER_PAGE );
 	} elseif ( $query->is_post_type_archive( OAC_JOURNAL_TYPE ) ) {
 		$paged = max( 1, (int) $query->get( 'paged' ) );
 		// School news (The Courtyard) has its own block on the landing page and its own rubric page.
@@ -146,7 +162,7 @@ add_action( 'pre_get_posts', 'oac_journal_query' );
 
 /** With the Latest Posts on page one, the page count is 1 + the rest in nines. */
 function oac_journal_found_posts( $found, $query ) {
-	if ( is_admin() || ! $query->is_main_query() || ! $query->is_post_type_archive( OAC_JOURNAL_TYPE ) ) {
+	if ( is_admin() || ! $query->is_main_query() || ! $query->is_post_type_archive( OAC_JOURNAL_TYPE ) || $query->get( 'oac_journal_all' ) ) {
 		return $found;
 	}
 	$pages = 1 + (int) ceil( max( 0, $found - OAC_JOURNAL_LATEST ) / OAC_JOURNAL_PER_PAGE );
