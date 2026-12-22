@@ -23,12 +23,11 @@ $rubrics = oac_journal_rubrics();
 <main id="primary" class="jr-page">
 <?php
 if ( $landing ) :
-	$month = oac_journal_rubric_posts( 'sky-this-month', 1 );
-	$month = $month ? $month[0] : null;
+	$month = oac_journal_month_issue();
 	$news = oac_journal_rubric_posts( OAC_JOURNAL_NEWS, 3 );
 	// Latest Posts: the newest articles without this month's issue (it has its own block above),
-	// an article marked “wide first card” (jr_pin) ahead of the rest; then cards of articles in
-	// preparation, up to five cards in all. The first card is the wide one.
+	// an article marked “first card” (jr_pin) ahead of the rest; then every card of an article in
+	// preparation. All cards are the same size.
 	if ( $month ) {
 		$items = array_values( array_filter( $items, static function ( $item ) use ( $month ) {
 			return $item->ID !== $month->ID;
@@ -40,7 +39,7 @@ if ( $landing ) :
 	} );
 	$soon = array();
 	foreach ( oac_journal_coming_soon() as $slug => $card ) {
-		if ( count( $items ) + count( $soon ) < OAC_JOURNAL_LATEST && ! oac_journal_published_url( $slug ) ) {
+		if ( ! oac_journal_published_url( $slug ) ) {
 			$soon[] = array( 'rubric' => $card[0], 'title' => $card[1], 'text' => $card[2], 'image' => $card[3], 'arch' => $card[4] );
 		}
 	}
@@ -108,8 +107,8 @@ if ( $landing ) :
 		<div class="wrap lx-fr">
 			<div class="lx-hd"><span class="deva" lang="sa">नवीन</span><small>Navina, new</small><h2 id="lt-h">Latest <i>Posts</i></h2><p>New posts every week, all open to read.</p></div>
 			<ul class="lx-grid lx-g3 jr-grid">
-				<?php foreach ( $items as $i => $item ) : ?>
-					<?php get_template_part( 'template-parts/journal/jr-card', null, array( 'post' => $item, 'lead' => 0 === $i ) ); ?>
+				<?php foreach ( $items as $item ) : ?>
+					<?php get_template_part( 'template-parts/journal/jr-card', null, array( 'post' => $item ) ); ?>
 				<?php endforeach; ?>
 				<?php foreach ( $soon as $card ) : ?>
 					<?php get_template_part( 'template-parts/journal/jr-soon-card', null, $card ); ?>

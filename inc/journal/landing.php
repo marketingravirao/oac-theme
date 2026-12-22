@@ -96,6 +96,24 @@ function oac_journal_renamed_rubrics() {
 	return array( 'school-news' => 'courtyard' );
 }
 
+/**
+ * The issue shown in The Sky This Month on /journal/: the newest post of that rubric with key
+ * dates (jr_days), so that other articles of the rubric do not take its place.
+ */
+function oac_journal_month_issue() {
+	$found = get_posts( array(
+		'post_type' => OAC_JOURNAL_TYPE,
+		'posts_per_page' => 1,
+		'meta_key' => 'jr_days',
+		'meta_compare' => 'EXISTS',
+		'tax_query' => array( array( 'taxonomy' => 'journal_category', 'field' => 'slug', 'terms' => 'sky-this-month' ) ),
+	) );
+	if ( ! $found ) {
+		$found = oac_journal_rubric_posts( 'sky-this-month', 1 );
+	}
+	return $found ? $found[0] : null;
+}
+
 /** Published posts of a rubric, newest first. */
 function oac_journal_rubric_posts( $slug, $count ) {
 	return get_posts( array(
@@ -186,8 +204,10 @@ function oac_journal_issue_fields() {
 		'jr_seo_title' => array( 'Search title', 'Title for search engines and sharing, without “| Jyotirmaya”. Default: the post title.', 'text' ),
 		'jr_description' => array( 'Search description', 'Meta description for search engines and sharing. Default: the excerpt.', 'text' ),
 		'jr_read_minutes' => array( 'Read time (minutes)', 'Leave empty to count it from the text.', 'number' ),
-		'jr_pin' => array( 'Latest Posts: wide first card', 'Enter 1 to show this article as the wide first card of Latest Posts, ahead of newer articles. Empty: newest first.', 'number' ),
+		'jr_pin' => array( 'Latest Posts: first card', 'Enter 1 to show this article first in Latest Posts, ahead of newer articles. Empty: newest first.', 'number' ),
 		'jr_image_position' => array( 'Position of the header image', 'CSS object-position of the picture in the arch, e.g. 50% 60%. Default: 50% 40%.', 'text' ),
+		'jr_card_position' => array( 'Position of the card image', 'CSS object-position of the picture on the cards, e.g. 66% 50%. Default: centred.', 'text' ),
+		'jr_plaque_bottom' => array( 'Plaque: distance from the bottom (px)', 'Moves the blue rubric plaque in the arch up, e.g. 26, to keep part of the picture visible. Default: as designed.', 'number' ),
 		'jr_og_image' => array( 'Image ID for sharing', 'Media Library ID of a 1200×630 picture for social networks. Default: the Journal image.', 'number' ),
 		'jr_link_label' => array( 'The Courtyard: link text', 'For school news: the link in The Courtyard block, e.g. Watch the video. Default: Read the news.', 'text' ),
 		'jr_month_image' => array( 'Image ID for the header', 'Media Library ID of the picture in the arch, and beside the issue in The Sky This Month. Default: the featured image (used on the cards).', 'number' ),

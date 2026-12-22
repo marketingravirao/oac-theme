@@ -13,7 +13,7 @@ $rubric = oac_journal_primary_category( $item );
 $image = get_the_post_thumbnail_url( $item, ! empty( $args['lead'] ) ? 'large' : 'medium_large' ) ?: get_theme_file_uri( '/assets/images/journal/card-sky.jpg' );
 ?>
 <li class="lx-card<?php echo ! empty( $args['lead'] ) ? ' jr-lead' : ''; ?>"><a href="<?php echo esc_url( get_permalink( $item ) ); ?>">
-	<div class="lx-th lx-thp jr-cover"><img src="<?php echo esc_url( $image ); ?>" alt="" loading="lazy" decoding="async"></div>
+	<div class="lx-th lx-thp jr-cover"><img src="<?php echo esc_url( $image ); ?>" alt="" loading="lazy" decoding="async"<?php echo get_post_meta( $item->ID, 'jr_card_position', true ) ? ' style="object-position:' . esc_attr( get_post_meta( $item->ID, 'jr_card_position', true ) ) . '"' : ''; ?>></div>
 	<div class="lx-tx">
 		<?php if ( $rubric ) : ?><small class="lx-top"><?php echo esc_html( oac_journal_term_name( $rubric ) ); ?></small><?php endif; ?>
 		<h3><?php echo esc_html( get_the_title( $item ) ); ?></h3>

@@ -60,7 +60,7 @@ while ( have_posts() ) :
 					<div class="ph-fig lb-phw">
 						<div class="ph-line"></div>
 						<div class="ph-win"><img class="ph-photo" src="<?php echo esc_url( $image_url ); ?>" alt="" style="object-position:<?php echo esc_attr( $meta( 'jr_image_position' ) ?: '50% 40%' ); ?>" fetchpriority="high"></div>
-						<div class="ph-plq"><span class="deva" lang="sa"><?php echo esc_html( $deva ); ?></span><b><?php echo esc_html( $rubric_name ); ?></b></div>
+						<div class="ph-plq"<?php echo $meta( 'jr_plaque_bottom' ) ? ' style="bottom:' . (int) $meta( 'jr_plaque_bottom' ) . 'px"' : ''; ?>><span class="deva" lang="sa"><?php echo esc_html( $deva ); ?></span><b><?php echo esc_html( $rubric_name ); ?></b></div>
 					</div>
 				</div>
 			</div>
