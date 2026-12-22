@@ -219,6 +219,8 @@ class OAC_Journal_CLI {
 	 *
 	 * [--dry-run]
 	 * : List what would change without changing anything.
+	 *
+	 * @subcommand retire-old
 	 */
 	public function retire_old( $args, $assoc ) {
 		$dry = ! empty( $assoc['dry-run'] );
