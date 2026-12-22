@@ -192,14 +192,19 @@ class OAC_Journal_CLI {
 	 */
 	public function rubrics( $args, $assoc ) {
 		$dry = ! empty( $assoc['dry-run'] );
+		$renamed = array_flip( oac_journal_renamed_rubrics() );
 		foreach ( oac_journal_rubrics() as $slug => $rubric ) {
 			$term = get_term_by( 'slug', $slug, 'journal_category' );
+			if ( ! $term && isset( $renamed[ $slug ] ) ) {
+				// A rubric that was renamed: the term under its old slug gets the new name and slug.
+				$term = get_term_by( 'slug', $renamed[ $slug ], 'journal_category' );
+			}
 			$fields = array( 'name' => $rubric[0], 'slug' => $slug, 'description' => $rubric[3] . '.' );
-			if ( $term && oac_journal_term_name( $term ) === $rubric[0] && $term->description === $fields['description'] ) {
+			if ( $term && $slug === $term->slug && oac_journal_term_name( $term ) === $rubric[0] && $term->description === $fields['description'] ) {
 				WP_CLI::log( 'ok      ' . $slug );
 				continue;
 			}
-			WP_CLI::log( ( $term ? 'update  ' : 'create  ' ) . $slug . ( $dry ? ' (dry run)' : '' ) );
+			WP_CLI::log( ( $term ? 'update  ' . ( $slug === $term->slug ? '' : $term->slug . ' → ' ) : 'create  ' ) . $slug . ( $dry ? ' (dry run)' : '' ) );
 			if ( $dry ) {
 				continue;
 			}

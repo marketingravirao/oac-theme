@@ -1,7 +1,7 @@
 <?php
 /**
  * The Journal, design “Jyotirmaya”. One template for:
- * - /journal/ (page one): hero, The Sky This Month, Latest Posts, the rubrics, School News, courses;
+ * - /journal/ (page one): hero, The Sky This Month, Latest Posts, the rubrics, The Courtyard (school news), courses;
  * - /journal/page/N/: all posts, nine a page;
  * - a rubric (/journal/category/<slug>/) or a tag, through taxonomy-journal_*.php.
  * Blocks without posts are left out, and so are their links in the brass band.
@@ -24,11 +24,9 @@ $rubrics = oac_journal_rubrics();
 if ( $landing ) :
 	$month = oac_journal_rubric_posts( 'sky-this-month', 1 );
 	$month = $month ? $month[0] : null;
-	$news = oac_journal_rubric_posts( 'school-news', 3 );
-	// The issue shown just above does not lead the Latest Posts too: it moves to second place.
-	if ( $month && count( $items ) > 1 && $items[0]->ID === $month->ID ) {
-		array_splice( $items, 1, 0, array( array_shift( $items ) ) );
-	}
+	$news = oac_journal_rubric_posts( OAC_JOURNAL_NEWS, 3 );
+	// Exactly three articles make one row of equal cards; otherwise the first is the wide lead card.
+	$wide_first = 3 !== count( $items );
 
 	$band = array();
 	$links = array();
@@ -42,7 +40,7 @@ if ( $landing ) :
 	}
 	$band[] = array( 'Rubrics', '#rubrics' );
 	if ( $news ) {
-		$band[] = array( 'School News', '#news' );
+		$band[] = array( 'The Courtyard', '#courtyard' );
 	}
 	$band[] = array( 'Courses', '#courses' );
 
@@ -95,7 +93,7 @@ if ( $landing ) :
 				<div class="lx-hd"><span class="deva" lang="sa">नवीन</span><small>Navina, new</small><h2 id="lt-h">Latest <i>Posts</i></h2><p>New posts every week, all open to read.</p></div>
 				<ul class="lx-grid lx-g3 jr-grid">
 					<?php foreach ( $items as $i => $item ) : ?>
-						<?php get_template_part( 'template-parts/journal/jr-card', null, array( 'post' => $item, 'lead' => 0 === $i ) ); ?>
+						<?php get_template_part( 'template-parts/journal/jr-card', null, array( 'post' => $item, 'lead' => $wide_first && 0 === $i ) ); ?>
 					<?php endforeach; ?>
 				</ul>
 				<?php if ( $wp_query->max_num_pages > 1 ) : ?>
@@ -108,13 +106,16 @@ if ( $landing ) :
 	<?php get_template_part( 'template-parts/journal/jr-rubrics' ); ?>
 
 	<?php if ( $news ) : ?>
-		<section class="c-sec c-light lx-sec" id="news" aria-labelledby="nw-h">
+		<section class="c-sec c-light lx-sec" id="courtyard" aria-labelledby="nw-h">
 			<div class="wrap lx-fr">
-				<div class="lx-hd"><span class="deva" lang="sa">समाचार</span><small>Samachara, news</small><h2 id="nw-h">School <i>News</i></h2></div>
+				<div class="lx-hd"><span class="deva" lang="sa">प्राङ्गण</span><small>Prangana, courtyard</small><h2 id="nw-h">The <i>Courtyard</i></h2><p>News of the school.</p></div>
 				<ul class="jr-news">
 					<?php foreach ( $news as $item ) : ?>
-						<?php $video = (bool) preg_match( '/<iframe|<video|wp:embed|wp:video|\[video/i', $item->post_content ); ?>
-						<li><time datetime="<?php echo esc_attr( get_the_date( DATE_W3C, $item ) ); ?>"><?php echo esc_html( get_the_date( 'F Y', $item ) ); ?></time><div><h3><?php echo esc_html( get_the_title( $item ) ); ?></h3><p><?php echo esc_html( oac_journal_excerpt( $item, 30 ) ); ?></p></div><a class="lk" href="<?php echo esc_url( get_permalink( $item ) ); ?>"><?php echo $video ? 'Watch the video' : 'Read the news'; ?></a></li>
+						<?php
+						$video = (bool) preg_match( '/<iframe|<video|wp:embed|wp:video|\[video/i', $item->post_content );
+						$label = get_post_meta( $item->ID, 'jr_link_label', true ) ?: ( $video ? 'Watch the video' : 'Read the news' );
+						?>
+						<li><time datetime="<?php echo esc_attr( get_the_date( DATE_W3C, $item ) ); ?>"><?php echo esc_html( get_the_date( 'F Y', $item ) ); ?></time><div><h3><?php echo esc_html( get_the_title( $item ) ); ?></h3><p><?php echo esc_html( oac_journal_excerpt( $item, 30 ) ); ?></p></div><a class="lk" href="<?php echo esc_url( get_permalink( $item ) ); ?>"><?php echo esc_html( $label ); ?></a></li>
 					<?php endforeach; ?>
 				</ul>
 			</div>

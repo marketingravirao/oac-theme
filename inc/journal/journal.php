@@ -134,8 +134,8 @@ function oac_journal_query( $query ) {
 		$query->set( 'posts_per_page', OAC_JOURNAL_PER_PAGE );
 	} elseif ( $query->is_post_type_archive( OAC_JOURNAL_TYPE ) ) {
 		$paged = max( 1, (int) $query->get( 'paged' ) );
-		// School News has its own block on the landing page and its own rubric page.
-		$query->set( 'tax_query', array( array( 'taxonomy' => 'journal_category', 'field' => 'slug', 'terms' => 'school-news', 'operator' => 'NOT IN' ) ) );
+		// School news (The Courtyard) has its own block on the landing page and its own rubric page.
+		$query->set( 'tax_query', oac_journal_no_news() );
 		$query->set( 'posts_per_page', 1 === $paged ? OAC_JOURNAL_LATEST : OAC_JOURNAL_PER_PAGE );
 		if ( $paged > 1 ) {
 			$query->set( 'offset', OAC_JOURNAL_LATEST + OAC_JOURNAL_PER_PAGE * ( $paged - 2 ) );
@@ -242,12 +242,17 @@ function oac_journal_excerpt( $post = null, $words = 26 ) {
 	return wp_trim_words( wp_strip_all_tags( strip_shortcodes( $text ) ), $words );
 }
 
-/** Articles to read next: the same category first, then the newest. */
+/** A tax_query that leaves out school news (The Courtyard). */
+function oac_journal_no_news() {
+	return array( array( 'taxonomy' => 'journal_category', 'field' => 'slug', 'terms' => OAC_JOURNAL_NEWS, 'operator' => 'NOT IN' ) );
+}
+
+/** Articles to read next: the same rubric first, then the newest; never school news. */
 function oac_journal_related( $post, $count = 3 ) {
 	$post = get_post( $post );
 	$ids = array();
 	$category = oac_journal_primary_category( $post );
-	if ( $category ) {
+	if ( $category && OAC_JOURNAL_NEWS !== $category->slug ) {
 		$ids = get_posts(
 			array(
 				'post_type' => OAC_JOURNAL_TYPE,
@@ -267,6 +272,7 @@ function oac_journal_related( $post, $count = 3 ) {
 					'posts_per_page' => $count - count( $ids ),
 					'post__not_in' => array_merge( array( $post->ID ), $ids ),
 					'fields' => 'ids',
+					'tax_query' => oac_journal_no_news(),
 				)
 			)
 		);

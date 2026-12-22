@@ -1,24 +1,19 @@
 /**
- * Journal posts: a long Method & Sources block opens folded, with a "Read more" button.
- * Without JavaScript the block is shown in full.
+ * Journal posts: Method & Sources sits closed in <details id="method"> under "Read more".
+ * The brass band link "Method & Sources" (and any #method address) opens it.
+ * Without JavaScript the button still opens the block.
  */
 (() => {
-	const FOLDED = 260;
-	document.querySelectorAll('[data-jr-fold]').forEach((fold) => {
-		const body = fold.querySelector('.jr-fold__body');
-		const toggle = fold.querySelector('.jr-fold__toggle');
-		if (!body || !toggle || body.scrollHeight <= FOLDED + 80) return;
-		const set = (open) => {
-			fold.classList.toggle('jr-fold--closed', !open);
-			toggle.setAttribute('aria-expanded', String(open));
-			toggle.textContent = open ? 'Show less' : 'Read more';
-		};
-		set(false);
-		toggle.hidden = false;
-		toggle.addEventListener('click', () => {
-			const open = fold.classList.contains('jr-fold--closed');
-			set(open);
-			if (!open) fold.scrollIntoView({ block: 'nearest' });
+	const block = document.getElementById('method');
+	if (!block || block.tagName !== 'DETAILS') return;
+	const openFromHash = () => {
+		if (location.hash === '#method') block.open = true;
+	};
+	document.querySelectorAll('a[href="#method"]').forEach((link) => {
+		link.addEventListener('click', () => {
+			block.open = true;
 		});
 	});
+	window.addEventListener('hashchange', openFromHash);
+	openFromHash();
 })();

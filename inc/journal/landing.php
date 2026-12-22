@@ -10,6 +10,9 @@ defined( 'ABSPATH' ) || exit;
 /** Latest Posts on page one of /journal/; later pages show nine each. */
 const OAC_JOURNAL_LATEST = 5;
 
+/** The rubric of school news (“The Courtyard”): never in Latest Posts or Read Next. */
+const OAC_JOURNAL_NEWS = 'courtyard';
+
 /**
  * The six rubrics, in the order of the tiles: slug => name, Devanagari, gloss, tile text.
  * `wp oac-journal rubrics` creates the terms from this list.
@@ -19,9 +22,9 @@ function oac_journal_rubrics() {
 		'sky-this-month' => array( 'The Sky This Month', 'आकाश', 'Akasha, the sky', 'Transits, eclipses and the dates of each month' ),
 		'festivals-muhurta' => array( 'Festivals & Muhurta', 'उत्सव', 'Utsava, festival', 'How festival dates are found, and the choice of time' ),
 		'ask-dr-ravi-rao' => array( 'Ask Dr. Ravi Rao', 'प्रश्नोत्तर', 'Prashnottara, question and answer', 'Short answers on video from our teacher' ),
-		'star-stories' => array( 'Star Stories', 'नक्षत्र कथा', 'Nakshatra Katha, story of a star', 'The myths of the stars, and where to find them' ),
+		'star-stories' => array( 'Star Stories', 'नक्षत्र कथा', 'Nakshatra Katha, the story of a star', 'The myths of the stars, and where to find them' ),
 		'jyotisha-explained' => array( 'Jyotisha Explained', 'व्याख्या', 'Vyakhya, explanation', 'Key ideas of Jyotisha in plain words' ),
-		'school-news' => array( 'School News', 'समाचार', 'Samachara, news', 'Courses, languages, certificates and events' ),
+		'courtyard' => array( 'The Courtyard', 'प्राङ्गण', 'Prangana, courtyard', 'News of the school: courses, languages and events' ),
 	);
 }
 
@@ -29,6 +32,11 @@ function oac_journal_rubric_url( $slug ) {
 	$term = get_term_by( 'slug', $slug, 'journal_category' );
 	$link = $term ? get_term_link( $term ) : '';
 	return $link && ! is_wp_error( $link ) ? $link : home_url( '/journal/category/' . $slug . '/' );
+}
+
+/** Earlier slugs of renamed rubrics: old slug => new slug (`wp oac-journal rubrics` renames them). */
+function oac_journal_renamed_rubrics() {
+	return array( 'school-news' => 'courtyard' );
 }
 
 /** Published posts of a rubric, newest first. */
@@ -121,6 +129,9 @@ function oac_journal_issue_fields() {
 		'jr_seo_title' => array( 'Search title', 'Title for search engines and sharing, without “| Jyotirmaya”. Default: the post title.', 'text' ),
 		'jr_description' => array( 'Search description', 'Meta description for search engines and sharing. Default: the excerpt.', 'text' ),
 		'jr_read_minutes' => array( 'Read time (minutes)', 'Leave empty to count it from the text.', 'number' ),
+		'jr_image_position' => array( 'Position of the header image', 'CSS object-position of the picture in the arch, e.g. 50% 60%. Default: 50% 40%.', 'text' ),
+		'jr_og_image' => array( 'Image ID for sharing', 'Media Library ID of a 1200×630 picture for social networks. Default: the Journal image.', 'number' ),
+		'jr_link_label' => array( 'The Courtyard: link text', 'For school news: the link in The Courtyard block, e.g. Watch the video. Default: Read the news.', 'text' ),
 		'jr_month_image' => array( 'Image ID for the header', 'Media Library ID of the picture in the arch, and beside the issue in The Sky This Month. Default: the featured image (used on the cards).', 'number' ),
 		'jr_kicker' => array( 'The Sky This Month: line above the title', 'e.g. January 2027 · पौष Pausha.', 'text' ),
 		'jr_month_text' => array( 'The Sky This Month: text', 'Shown beside the issue on /journal/. Default: the excerpt.', 'lines' ),
@@ -233,6 +244,8 @@ function oac_journal_head() {
 	$post = $single ? get_queried_object() : null;
 	$image = get_theme_file_uri( '/assets/images/journal/og-journal.jpg' );
 	if ( $single ) {
+		$own = (int) get_post_meta( $post->ID, 'jr_og_image', true );
+		$image = ( $own ? wp_get_attachment_image_url( $own, 'full' ) : '' ) ?: $image;
 		$description = get_post_meta( $post->ID, 'jr_description', true ) ?: wp_strip_all_tags( get_the_excerpt( $post ) );
 		$title = oac_journal_seo_title( $post );
 		$url = get_permalink( $post );
