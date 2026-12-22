@@ -204,6 +204,7 @@ function oac_journal_issue_fields() {
 		'jr_seo_title' => array( 'Search title', 'Title for search engines and sharing, without “| Jyotirmaya”. Default: the post title.', 'text' ),
 		'jr_description' => array( 'Search description', 'Meta description for search engines and sharing. Default: the excerpt.', 'text' ),
 		'jr_read_minutes' => array( 'Read time (minutes)', 'Leave empty to count it from the text.', 'number' ),
+		'jr_next' => array( 'Read Next', 'Optional: the addresses (slugs) of up to three articles, one per line, in order, e.g. sky-of-january-2027. Unpublished ones are skipped and the rest is filled automatically.', 'lines' ),
 		'jr_pin' => array( 'Latest Posts: first card', 'Enter 1 to show this article first in Latest Posts, ahead of newer articles. Empty: newest first.', 'number' ),
 		'jr_image_position' => array( 'Position of the header image', 'CSS object-position of the picture in the arch, e.g. 50% 60%. Default: 50% 40%.', 'text' ),
 		'jr_card_position' => array( 'Position of the card image', 'CSS object-position of the picture on the cards, e.g. 66% 50%. Default: centred.', 'text' ),
