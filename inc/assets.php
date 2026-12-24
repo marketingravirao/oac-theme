@@ -55,7 +55,7 @@ function oac_enqueue_assets() {
 		wp_enqueue_style( 'oac-mockup-fonts', 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap', array(), null );
 	}
 	if ( $is_about ) {
-		$about_css = '/assets/css/pages/about.css';
+		$about_css = '/assets/css/pages/about-page.css';
 		wp_enqueue_style( 'oac-about', get_theme_file_uri( $about_css ), array( 'oac-theme' ), oac_asset_version( $about_css ) );
 	}
 	if ( $is_contact ) {
@@ -109,12 +109,12 @@ function oac_enqueue_assets() {
 		wp_enqueue_script( 'oac-policy-accordion', get_theme_file_uri( $policies_script ), array(), oac_asset_version( $policies_script ), true );
 		wp_script_add_data( 'oac-policy-accordion', 'strategy', 'defer' );
 	}
-	if ( $is_home || $is_about || $is_courses ) {
+	if ( $is_home || $is_courses ) {
 		$faq_script = '/assets/js/faq-accordion.js';
 		wp_enqueue_script( 'oac-faq-accordion', get_theme_file_uri( $faq_script ), array(), oac_asset_version( $faq_script ), true );
 		wp_script_add_data( 'oac-faq-accordion', 'strategy', 'defer' );
 	}
-	if ( ! $is_home && ! $is_about && ! $is_contact && ! $is_affiliates && ! $is_thank_you && ! $is_courses && ! $is_blogs ) {
+	if ( ! $is_home && ! $is_contact && ! $is_affiliates && ! $is_thank_you && ! $is_courses && ! $is_blogs ) {
 		return;
 	}
 
