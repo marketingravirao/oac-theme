@@ -145,7 +145,7 @@ $courses = oac_library_seed_courses();
 		<div class="c-jy-mid lx-vmid"><div class="wrap lx-fr">
 			<?php echo oac_lx_head( 'ग्रन्थ', 'Grantha, a written work', 'All <i>Articles</i>', 'all-h' ); // phpcs:ignore ?>
 			<div class="lx-tools">
-				<label class="lx-search"><span class="vh">Search articles and Sanskrit terms</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg><input type="search" placeholder="Search by title or term: Lagna, Rahu, Tithi…" autocomplete="off"></label>
+				<label class="lx-search"><span class="vh">Search articles and Sanskrit terms</span><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg><input type="search" placeholder="Search by title or term: Lagna, Rahu, Tithi…" autocomplete="off"></label>
 				<label class="lx-sort"><span>Sort</span><select><option value="new">Newest first</option><option value="az">A to Z</option></select></label>
 			</div>
 			<div class="lx-filters" role="group" aria-label="Filter the articles">
