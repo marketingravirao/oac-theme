@@ -38,7 +38,7 @@ get_header();
 						<?php esc_html_e( 'Need help?', 'oac-theme' ); ?>
 						<a href="mailto:support@onlineastrologyclasses.com">support@onlineastrologyclasses.com</a>
 						<span aria-hidden="true">·</span>
-						<a href="tel:+918320345627">+91 83203 45627</a>
+						<a href="tel:+918799310000">+91 87993 10000</a>
 					</p>
 				</footer>
 			</div>

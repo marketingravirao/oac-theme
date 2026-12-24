@@ -44,7 +44,7 @@ $path = $args['path'] ?? oac_learning_path();
       <div class="c-thr dk" id="complete-path">
         <div><h3>Complete Path</h3><p class="mut">All four levels, 15% off</p><b class="big">₹52,700</b><small class="oac-tax-note"><?php echo esc_html( oac_study_tax( 0 ) ); ?></small><a class="btn" href="#contact">Enrol in Complete Path</a></div>
         <div><h4>Where to start</h4><p class="mut">For personal and family study, begin with Level 1. To prepare for professional practice, take the Complete Path.</p></div>
-        <div><p class="mut">Not sure where to start? We will help you choose the right level.</p><a class="lk" href="https://wa.me/918320345627">Help me choose on WhatsApp</a><p class="mut" style="margin-top:16px">For organisations: enrol your team at a discount of 20% (up to 20 employees) or 30% (over 20 employees).</p><a class="lk" href="<?php echo esc_url( home_url( '/for-organisations/' ) ); ?>">For Organisations</a></div>
+        <div><p class="mut">Not sure where to start? We will help you choose the right level.</p><a class="lk" href="https://wa.me/918799310000">Help me choose on WhatsApp</a><p class="mut" style="margin-top:16px">For organisations: enrol your team at a discount of 20% (up to 20 employees) or 30% (over 20 employees).</p><a class="lk" href="<?php echo esc_url( home_url( '/for-organisations/' ) ); ?>">For Organisations</a></div>
       </div>
     </div>
   </div>

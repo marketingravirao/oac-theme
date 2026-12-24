@@ -78,9 +78,9 @@ function oac_contact_methods() {
 		array(
 			'number'  => '01',
 			'label'   => __( 'Call us', 'oac-theme' ),
-			'value'   => '+91 83203 45627',
+			'value'   => '+91 87993 10000',
 			'detail'  => __( 'Speak with our team about courses and learning paths.', 'oac-theme' ),
-			'url'     => 'tel:+918320345627',
+			'url'     => 'tel:+918799310000',
 			'target'  => '',
 		),
 		array(

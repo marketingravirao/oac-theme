@@ -95,7 +95,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <div class="ab-txt ab-src">
 <p>Not sure where to begin? Tell us what you already know and what you hope to do with it, and we will help you choose a course.</p>
 <p>Online Astrology Classes is based in Ahmedabad, in the Indian state of Gujarat, and you can study from anywhere.</p></div>
-<ul class="ab-cts"><li><small>Email</small><a href="mailto:support@onlineastrologyclasses.com">support@onlineastrologyclasses.com</a></li><li><small>WhatsApp</small><a href="https://wa.me/918320345627">+91 83203 45627</a></li><li><small>Address</small><span>B-302, Balleshwar Square, S.G. Highway, Ahmedabad 380015</span></li></ul>
+<ul class="ab-cts"><li><small>Email</small><a href="mailto:support@onlineastrologyclasses.com">support@onlineastrologyclasses.com</a></li><li><small>WhatsApp</small><a href="https://wa.me/918799310000">+91 87993 10000</a></li><li><small>Address</small><span>B-302, Balleshwar Square, S.G. Highway, Ahmedabad 380015</span></li></ul>
 <div class="ab-act"><a class="btn" href="<?php echo esc_url( home_url( '/our-courses/' ) ); ?>">Explore Courses</a><a class="btn" href="<?php echo esc_url( home_url( '/contact-us/' ) ); ?>">Ask a Question</a></div>
 </div></section>
 </main>

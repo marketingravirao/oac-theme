@@ -43,7 +43,7 @@ $path = $args['path'] ?? oac_learning_path();
           <?php endif; ?>
         </div>
         <div class="home-complete__column"><h4 class="home-complete__subtitle">Where to start</h4><p class="home-complete__note">Begin with Level 1: it needs no prior knowledge. Each next level takes you deeper, whether you study for yourself and your family or prepare to practise. To follow all four, take the Complete Path.</p></div>
-        <div class="home-complete__column"><p class="home-complete__note">Not sure where to start? We will help you choose the right level.</p><a class="home-link home-complete__link" href="https://wa.me/918320345627">Help me choose on WhatsApp</a><p class="home-complete__note home-complete__note--spaced">For organisations: enrol your team at a discount of 20% (up to 20 employees) or 30% (over 20 employees).</p><a class="home-link home-complete__link" href="<?php echo esc_url( home_url( '/for-organisations/' ) ); ?>">For Organisations</a></div>
+        <div class="home-complete__column"><p class="home-complete__note">Not sure where to start? We will help you choose the right level.</p><a class="home-link home-complete__link" href="https://wa.me/918799310000">Help me choose on WhatsApp</a><p class="home-complete__note home-complete__note--spaced">For organisations: enrol your team at a discount of 20% (up to 20 employees) or 30% (over 20 employees).</p><a class="home-link home-complete__link" href="<?php echo esc_url( home_url( '/for-organisations/' ) ); ?>">For Organisations</a></div>
       </div>
     </div>
   </div>

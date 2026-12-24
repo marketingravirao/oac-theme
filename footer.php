@@ -38,9 +38,9 @@
 				<span class="footer__contact-icon" aria-hidden="true"><i class="fa-regular fa-envelope"></i></span>
 				<span><small><?php esc_html_e( 'Email us', 'oac-theme' ); ?></small>support@onlineastrologyclasses.com</span>
 			</a>
-			<a class="footer__contact-item" href="tel:+918320345627">
+			<a class="footer__contact-item" href="tel:+918799310000">
 				<span class="footer__contact-icon" aria-hidden="true"><i class="fa-solid fa-phone"></i></span>
-				<span><small><?php esc_html_e( 'Call us', 'oac-theme' ); ?></small>+91 83203 45627</span>
+				<span><small><?php esc_html_e( 'Call us', 'oac-theme' ); ?></small>+91 87993 10000</span>
 			</a>
 			<p class="footer__contact-item footer__contact-address">
 				<span class="footer__contact-icon" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>

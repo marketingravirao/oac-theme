@@ -21,9 +21,9 @@
 				<i class="fa-solid fa-envelope" aria-hidden="true"></i>
 				<span><?php esc_html_e( 'support@onlineastrologyclasses.com', 'oac-theme' ); ?></span>
 			</a>
-			<a class="contact-bar__link" href="tel:+918320345627">
+			<a class="contact-bar__link" href="tel:+918799310000">
 				<i class="fa-solid fa-phone" aria-hidden="true"></i>
-				<span><?php esc_html_e( 'Call us: +91 83203 45627', 'oac-theme' ); ?></span>
+				<span><?php esc_html_e( 'Call us: +91 87993 10000', 'oac-theme' ); ?></span>
 			</a>
 		</div>
 		<div class="contact-bar__social" role="group" aria-label="<?php esc_attr_e( 'Follow us on social media', 'oac-theme' ); ?>">
@@ -69,7 +69,7 @@
 					<div class="contact-bar__inner">
 						<div class="contact-bar__contact">
 							<a class="contact-bar__link" href="mailto:support@onlineastrologyclasses.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i><span><?php esc_html_e( 'support@onlineastrologyclasses.com', 'oac-theme' ); ?></span></a>
-							<a class="contact-bar__link" href="tel:+918320345627"><i class="fa-solid fa-phone" aria-hidden="true"></i><span><?php esc_html_e( 'Call us: +91 83203 45627', 'oac-theme' ); ?></span></a>
+							<a class="contact-bar__link" href="tel:+918799310000"><i class="fa-solid fa-phone" aria-hidden="true"></i><span><?php esc_html_e( 'Call us: +91 87993 10000', 'oac-theme' ); ?></span></a>
 						</div>
 						<div class="contact-bar__social" role="group" aria-label="<?php esc_attr_e( 'Follow us on social media', 'oac-theme' ); ?>">
 							<span class="contact-bar__social-label"><?php esc_html_e( 'Follow us:', 'oac-theme' ); ?></span>
