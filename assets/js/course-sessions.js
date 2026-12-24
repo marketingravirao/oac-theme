@@ -94,6 +94,15 @@
 			renderCalendar();
 			calendarNode.querySelector('[data-ls-title]').focus();
 		};
+		const nowDate = new Date(now());
+		const thisMonth = { y: nowDate.getFullYear(), m: nowDate.getMonth() };
+		const toToday = () => {
+			month = thisMonth;
+			if (days[todayKey]) select(todayKey);
+			else if (selected) select(null);
+			else renderCalendar();
+			calendarNode.querySelector('[data-ls-title]').focus();
+		};
 		const weekdays = Array.from({ length: 7 }, (_, i) => fmt(new Date(2024, 0, 1 + i), { weekday: 'short' }));
 		const cells = [];
 		for (let i = 0; i < lead; i++) cells.push(el('li', { class: 'ls-day ls-pad', 'aria-hidden': 'true' }));
@@ -120,6 +129,15 @@
 				el('button', { type: 'button', class: 'ls-arrow', 'aria-label': 'Previous month', disabled: index(month) <= index(min), onclick: () => go(-1) }, '‹'),
 				el('h3', { 'data-ls-title': true, tabindex: '-1', 'aria-live': 'polite' }, title),
 				el('button', { type: 'button', class: 'ls-arrow', 'aria-label': 'Next month', disabled: index(month) >= index(max), onclick: () => go(1) }, '›'),
+			),
+			el('div', { class: 'ls-cal-today' },
+				el('button', {
+					type: 'button',
+					class: 'ls-today',
+					'aria-label': 'Go to today, ' + fmt(nowDate, { weekday: 'long', day: 'numeric', month: 'long' }),
+					disabled: index(month) === index(thisMonth) && (selected === todayKey || (!selected && !days[todayKey])),
+					onclick: toToday,
+				}, 'Today'),
 			),
 			el('ol', { class: 'ls-week', 'aria-hidden': 'true' }, weekdays.map((w) => el('li', { text: w }))),
 			el('ol', { class: 'ls-days', 'aria-label': title }, cells),

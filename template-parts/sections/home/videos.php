@@ -2,7 +2,8 @@
 defined( 'ABSPATH' ) || exit;
 
 /*
- * Short videos with Dr. Ravi Rao: one entry per card, in this order.
+ * Short videos with Dr. Ravi Rao: one entry per card, shown in this order (the number in a file name does not set it).
+ * Keep the cards with a video first, then the “Coming soon” ones.
  *   'title'  the caption under the card
  *   'video'  a video uploaded to the Media Library, by its file name (e.g. 01-welcome.mp4);
  *            or a link: a video file URL (.mp4, .webm, .mov), a YouTube link (youtube.com/watch?v=…,
@@ -13,13 +14,13 @@ defined( 'ABSPATH' ) || exit;
  */
 $home_videos = array(
 	array( 'title' => 'An Invitation to Jyotisha', 'video' => '01-welcome.mp4', 'poster' => get_theme_file_uri( '/assets/images/video-cover-welcome-2412.jpg' ), 'poster_alt' => 'Dr. Ravi Rao', 'poster_position' => '50% 0' ),
-	array( 'title' => 'Your Sign May Not Be What You Think', 'video' => '', 'poster' => '' ),
 	array( 'title' => 'The 27 Nakshatras: the Zodiac of the Moon', 'video' => '03-nakshatras-v5.mp4', 'poster' => get_theme_file_uri( '/assets/images/video-cover-nakshatras.jpg' ), 'poster_alt' => 'Why does Jyotisha give the Moon so much weight?' ),
-	array( 'title' => 'Dasha: the Timeline of a Life', 'video' => '', 'poster' => '' ),
 	array( 'title' => 'Muhurta: the Power of the Right Moment', 'video' => '05-muhurta-v5.mp4', 'poster' => get_theme_file_uri( '/assets/images/video-cover-muhurta.jpg' ), 'poster_alt' => 'Why does the moment we begin something matter?' ),
 	array( 'title' => 'Prashna: an Answer from the Moment of the Question', 'video' => '06-prashna-v4.mp4', 'poster' => get_theme_file_uri( '/assets/images/video-cover-prashna.jpg' ), 'poster_alt' => 'Can a question be answered without a birth chart?' ),
-	array( 'title' => 'The Charts of Nations', 'video' => '', 'poster' => '' ),
 	array( 'title' => 'Fate or Free Will?', 'video' => '08-fate-or-free-will-v4.mp4', 'poster' => get_theme_file_uri( '/assets/images/video-cover-fate.jpg' ), 'poster_alt' => 'If the chart shows our future, is everything predetermined?' ),
+	array( 'title' => 'Your Sign May Not Be What You Think', 'video' => '', 'poster' => '' ),
+	array( 'title' => 'Dasha: the Timeline of a Life', 'video' => '', 'poster' => '' ),
+	array( 'title' => 'The Charts of Nations', 'video' => '', 'poster' => '' ),
 	array( 'title' => 'How to Learn Jyotisha', 'video' => '', 'poster' => '' ),
 );
 
