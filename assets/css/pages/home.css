@@ -477,6 +477,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .home-form__consent-link { color: var(--ink); }
 .home-form__send { width: 100%; min-height: 50px; margin-top: 22px; font-size: 16px; }
 .home-form__note { margin-top: 14px; font-size: 13.5px; color: var(--inkm); text-align: center; }
+.home-form__status { margin-top: 14px; font-size: 14.5px; color: #A3311F; text-align: center; }
+.home-form__status:empty { display: none; }
+.home-form__done { padding: 40px 0; text-align: center; }
+.home-form__done:focus { outline: 0; }
+.home-form__done h3 { font-size: 40px; }
+.home-form__done p { max-width: 420px; margin: 12px auto 0; font-size: 16px; line-height: 1.6; color: var(--inkm); }
 
 /* =========================================================================
    Breakpoints

@@ -1,7 +1,5 @@
 (() => {
-	// Contact form: show field errors only after the first submit attempt.
-	const form = document.querySelector('[data-home-form]');
-	form?.addEventListener('invalid', () => form.classList.add('home-form--tried'), true);
+	// The contact form is handled by enquiry.js.
 
 	// Demo lesson: swap the poster for the Mux player when the visitor presses play.
 	const demo = document.querySelector('[data-home-demo]');

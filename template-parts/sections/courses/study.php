@@ -215,7 +215,8 @@ if ( 4 === count( $complete['ids'] ) ) {
     <div class="fm-card">
       <h3>Ask a question</h3>
       <p class="fm-sub">Tell us a little about yourself and we will help you choose the right level.</p>
-      <form class="fm" action="mailto:support@onlineastrologyclasses.com" method="post" enctype="text/plain" aria-label="Ask a question">
+      <?php $choices = oac_enquiry_choices(); ?>
+      <?php oac_enquiry_form_open( 'fm', 'tried' ); ?>
         <div class="fm-grid">
           <div class="fm-f"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><span class="fm-err" id="e-name">Enter your name</span></div>
           <div class="fm-f"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><span class="fm-err" id="e-email">Enter an email address like name@example.com</span></div>
@@ -223,28 +224,29 @@ if ( 4 === count( $complete['ids'] ) ) {
           <div class="fm-f"><label for="f-country">Country <small>optional</small></label><input id="f-country" name="country" autocomplete="country-name"></div>
           <fieldset class="fm-f full"><legend>Your experience with Jyotisha</legend>
             <div class="fm-chips">
-              <label><input type="radio" name="experience" value="none" checked><span>None yet</span></label>
-              <label><input type="radio" name="experience" value="basics"><span>I know the basics</span></label>
-              <label><input type="radio" name="experience" value="self-study"><span>I study on my own</span></label>
-              <label><input type="radio" name="experience" value="practise"><span>I already practise</span></label>
+              <?php foreach ( $choices['experience'] as $value => $label ) : ?>
+                <label><input type="radio" name="experience" value="<?php echo esc_attr( $value ); ?>" <?php checked( 'none', $value ); ?>><span><?php echo esc_html( $label ); ?></span></label>
+              <?php endforeach; ?>
             </div>
           </fieldset>
           <fieldset class="fm-f full"><legend>Your goal</legend>
             <div class="fm-chips">
-              <label><input type="radio" name="goal" value="personal" checked><span>For myself and my family</span></label>
-              <label><input type="radio" name="goal" value="professional"><span>Professional practice</span></label>
-              <label><input type="radio" name="goal" value="unsure"><span>Not sure yet</span></label>
+              <?php foreach ( $choices['goal'] as $value => $label ) : ?>
+                <label><input type="radio" name="goal" value="<?php echo esc_attr( $value ); ?>" <?php checked( 'personal', $value ); ?>><span><?php echo esc_html( $label ); ?></span></label>
+              <?php endforeach; ?>
             </div>
           </fieldset>
           <div class="fm-f full"><label for="f-course">Course</label>
-            <select id="f-course" name="course"><option value="">Not sure yet</option><option<?php selected( $course['level'], 1 ); ?>>Level 1: Predictive Astrologer</option><option<?php selected( $course['level'], 2 ); ?>>Level 2: Professional Astrologer</option><option<?php selected( $course['level'], 3 ); ?>>Level 3: Master of Astrology</option><option<?php selected( $course['level'], 4 ); ?>>Level 4: Guru of Astrology</option><option>Complete Path</option><option>For organisations</option></select></div>
+            <select id="f-course" name="course"><option value="">Not sure yet</option><?php foreach ( oac_learning_path() as $index => $card ) : ?><option<?php selected( (int) $course['level'], $index + 1 ); ?>><?php echo esc_html( sprintf( 'Level %d: %s', $index + 1, $card['title'] ) ); ?></option><?php endforeach; ?><option>Complete Path</option><option>For organisations</option></select></div>
           <div class="fm-f full"><label for="f-q">Your question <small>optional</small></label><textarea id="f-q" name="question" rows="4"></textarea></div>
         </div>
-        <label class="fm-ok"><input type="checkbox" name="consent" required aria-describedby="e-ok"><span>I agree to the <a href="<?php echo esc_url( home_url( '/legal/privacy/' ) ); ?>">Privacy Policy</a>.</span></label>
+        <label class="fm-ok"><input type="checkbox" name="consent" required aria-describedby="e-ok"><span>I agree to the <a href="<?php echo esc_url( get_privacy_policy_url() ?: home_url( '/legal/privacy/' ) ); ?>">Privacy Policy</a>.</span></label>
         <span class="fm-err" id="e-ok">Please agree to the Privacy Policy to send the form</span>
         <button class="btn fm-send" type="submit">Send</button>
-        <p class="fm-note">Send opens your email app. Send the draft there to reach our team.</p>
+        <?php oac_enquiry_status( 'fm-status' ); ?>
+        <p class="fm-note"><?php echo esc_html( oac_enquiry_note() ); ?></p>
       </form>
+      <?php oac_enquiry_done( 'fm-done' ); ?>
 
     </div>
   </div>

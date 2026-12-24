@@ -2,6 +2,7 @@
 defined( 'ABSPATH' ) || exit;
 
 $path = $args['path'] ?? oac_learning_path();
+$choices = oac_enquiry_choices();
 ?>
 <section class="home-section home-section--light home-contact" id="contact">
   <div class="home-container home-contact__inner">
@@ -18,7 +19,7 @@ $path = $args['path'] ?? oac_learning_path();
     <div class="home-contact__card">
       <h3 class="home-contact__card-title">Ask a question</h3>
       <p class="home-contact__card-text">Tell us a little about yourself and we will help you choose the right level.</p>
-      <form class="home-form" data-home-form action="mailto:support@onlineastrologyclasses.com" method="post" enctype="text/plain" aria-label="Ask a question">
+      <?php oac_enquiry_form_open( 'home-form', 'home-form--tried' ); ?>
         <div class="home-form__grid">
           <div class="home-form__field"><label class="home-form__label" for="home-form-name">Name</label><input class="home-form__input" id="home-form-name" name="name" autocomplete="name" required aria-describedby="home-form-name-error"><span class="home-form__error" id="home-form-name-error">Enter your name</span></div>
           <div class="home-form__field"><label class="home-form__label" for="home-form-email">Email</label><input class="home-form__input" id="home-form-email" name="email" type="email" autocomplete="email" required aria-describedby="home-form-email-error"><span class="home-form__error" id="home-form-email-error">Enter an email address like name@example.com</span></div>
@@ -26,14 +27,14 @@ $path = $args['path'] ?? oac_learning_path();
           <div class="home-form__field"><label class="home-form__label" for="home-form-country">Country <small class="home-form__optional">optional</small></label><input class="home-form__input" id="home-form-country" name="country" autocomplete="country-name"></div>
           <fieldset class="home-form__field home-form__field--full"><legend class="home-form__label">Your experience with Jyotisha</legend>
             <div class="home-form__chips">
-              <?php foreach ( array( 'none' => 'None yet', 'basics' => 'I know the basics', 'self-study' => 'I study on my own', 'practise' => 'I already practise' ) as $value => $label ) : ?>
+              <?php foreach ( $choices['experience'] as $value => $label ) : ?>
                 <label class="home-form__chip"><input class="home-form__chip-input" type="radio" name="experience" value="<?php echo esc_attr( $value ); ?>" <?php checked( 'none', $value ); ?>><span class="home-form__chip-label"><?php echo esc_html( $label ); ?></span></label>
               <?php endforeach; ?>
             </div>
           </fieldset>
           <fieldset class="home-form__field home-form__field--full"><legend class="home-form__label">Your goal</legend>
             <div class="home-form__chips">
-              <?php foreach ( array( 'personal' => 'For myself and my family', 'professional' => 'Professional practice', 'unsure' => 'Not sure yet' ) as $value => $label ) : ?>
+              <?php foreach ( $choices['goal'] as $value => $label ) : ?>
                 <label class="home-form__chip"><input class="home-form__chip-input" type="radio" name="goal" value="<?php echo esc_attr( $value ); ?>" <?php checked( 'personal', $value ); ?>><span class="home-form__chip-label"><?php echo esc_html( $label ); ?></span></label>
               <?php endforeach; ?>
             </div>
@@ -45,8 +46,10 @@ $path = $args['path'] ?? oac_learning_path();
         <label class="home-form__consent"><input class="home-form__checkbox" type="checkbox" name="consent" required aria-describedby="home-form-consent-error"><span>I agree to the <a class="home-form__consent-link" href="<?php echo esc_url( get_privacy_policy_url() ?: home_url( '/legal/privacy/' ) ); ?>">Privacy Policy</a>.</span></label>
         <span class="home-form__error home-form__error--consent" id="home-form-consent-error">Please agree to the Privacy Policy to send the form</span>
         <button class="home-button home-form__send" type="submit">Send</button>
-        <p class="home-form__note">Send opens your email app with your question ready to go.</p>
+        <?php oac_enquiry_status( 'home-form__status' ); ?>
+        <p class="home-form__note"><?php echo esc_html( oac_enquiry_note() ); ?></p>
       </form>
+      <?php oac_enquiry_done( 'home-form__done' ); ?>
     </div>
   </div>
 </section>

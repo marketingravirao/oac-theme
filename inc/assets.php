@@ -52,6 +52,7 @@ function oac_enqueue_assets() {
 	if ( $is_home ) {
 		$home_css = '/assets/css/pages/home.css';
 		wp_enqueue_style( 'oac-home', get_theme_file_uri( $home_css ), array( 'oac-theme' ), oac_asset_version( $home_css ) );
+		oac_enqueue_enquiry_script();
 		wp_enqueue_style( 'oac-mockup-fonts', 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap', array(), null );
 	}
 	if ( $is_about ) {
@@ -83,6 +84,7 @@ function oac_enqueue_assets() {
 	} elseif ( is_singular( 'course' ) && oac_study_slug( get_queried_object_id() ) ) {
 		$study_css = '/assets/css/pages/course-study.css';
 		wp_enqueue_style( 'oac-course-study', get_theme_file_uri( $study_css ), array( 'oac-theme' ), oac_asset_version( $study_css ) );
+		oac_enqueue_enquiry_script();
 	} elseif ( $is_courses ) {
 		$courses_css = '/assets/css/pages/courses.css';
 		wp_enqueue_style( 'oac-courses', get_theme_file_uri( $courses_css ), array( 'oac-theme' ), oac_asset_version( $courses_css ) );
@@ -141,3 +143,10 @@ function oac_enqueue_assets() {
 	}
 }
 add_action( 'wp_enqueue_scripts', 'oac_enqueue_assets' );
+
+// The "Ask a question" form on the home page and the course pages (inc/enquiry.php).
+function oac_enqueue_enquiry_script() {
+	$script = '/assets/js/enquiry.js';
+	wp_enqueue_script( 'oac-enquiry', get_theme_file_uri( $script ), array(), oac_asset_version( $script ), true );
+	wp_script_add_data( 'oac-enquiry', 'strategy', 'defer' );
+}

@@ -79,6 +79,9 @@
 .oac-study .dk .fm-card .btn{background:var(--night);color:var(--cream)}
 .oac-study .dk .fm-card .btn:hover{background:var(--navy2)}
 .oac-study .fm-note{margin-top:14px;font-size:13.5px;color:var(--inkm);text-align:center}
+.oac-study .fm-status{margin-top:14px;font-size:14.5px;color:#A3311F;text-align:center}
+.oac-study .fm-status:empty{display:none}
+.oac-study .fm-done:focus{outline:0}
 .oac-study .fm-done{padding:40px 0;text-align:center}
 .oac-study .fm-done h3{font-size:40px}
 .oac-study .fm-done p{margin:12px auto 0;color:var(--inkm)}
