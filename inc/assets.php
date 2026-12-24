@@ -146,7 +146,17 @@ add_action( 'wp_enqueue_scripts', 'oac_enqueue_assets' );
 
 // The "Ask a question" form on the home page and the course pages (inc/enquiry.php).
 function oac_enqueue_enquiry_script() {
+	// Phone field with a country picker (assets/vendor/intl-tel-input/README.md).
+	$iti = '/assets/vendor/intl-tel-input';
+	$iti_version = '29.5.13';
+	wp_enqueue_style( 'oac-intl-tel-input', get_theme_file_uri( $iti . '/css/intlTelInput.min.css' ), array(), $iti_version );
+	wp_enqueue_script( 'oac-intl-tel-input', get_theme_file_uri( $iti . '/js/intlTelInput.min.js' ), array(), $iti_version, true );
+	wp_script_add_data( 'oac-intl-tel-input', 'strategy', 'defer' );
+
 	$script = '/assets/js/enquiry.js';
-	wp_enqueue_script( 'oac-enquiry', get_theme_file_uri( $script ), array(), oac_asset_version( $script ), true );
+	wp_enqueue_script( 'oac-enquiry', get_theme_file_uri( $script ), array( 'oac-intl-tel-input' ), oac_asset_version( $script ), true );
 	wp_script_add_data( 'oac-enquiry', 'strategy', 'defer' );
+	wp_add_inline_script( 'oac-enquiry', 'window.oacEnquiry=' . wp_json_encode( array(
+		'phoneUtils' => get_theme_file_uri( $iti . '/js/utils.js' ) . '?ver=' . $iti_version,
+	) ) . ';', 'before' );
 }

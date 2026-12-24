@@ -220,8 +220,8 @@ if ( 4 === count( $complete['ids'] ) ) {
         <div class="fm-grid">
           <div class="fm-f"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><span class="fm-err" id="e-name">Enter your name</span></div>
           <div class="fm-f"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><span class="fm-err" id="e-email">Enter an email address like name@example.com</span></div>
-          <div class="fm-f"><label for="f-wa">WhatsApp <small>optional</small></label><input id="f-wa" name="whatsapp" type="tel" autocomplete="tel" placeholder="+91 98765 43210"></div>
-          <div class="fm-f"><label for="f-country">Country <small>optional</small></label><input id="f-country" name="country" autocomplete="country-name"></div>
+          <div class="fm-f"><label for="f-wa">WhatsApp <small>optional</small></label><input id="f-wa" name="whatsapp" type="tel" autocomplete="tel" placeholder="+91 98765 43210" data-enquiry-phone aria-describedby="e-wa"><span class="fm-err" id="e-wa">Enter a valid number for the selected country, or leave it empty</span></div>
+          <div class="fm-f"><label for="f-country">Country <small>optional</small></label><input id="f-country" name="country" autocomplete="country-name" data-enquiry-country></div>
           <fieldset class="fm-f full"><legend>Your experience with Jyotisha</legend>
             <div class="fm-chips">
               <?php foreach ( $choices['experience'] as $value => $label ) : ?>

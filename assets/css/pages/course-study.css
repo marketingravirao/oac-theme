@@ -82,6 +82,12 @@
 .oac-study .fm-status{margin-top:14px;font-size:14.5px;color:#A3311F;text-align:center}
 .oac-study .fm-status:empty{display:none}
 .oac-study .fm-done:focus{outline:0}
+/* WhatsApp field with its country picker (intl-tel-input): the picker wraps the input. */
+.oac-study .fm-f .iti{display:block;width:100%;margin-top:8px}
+.oac-study .fm-f .iti input[type=tel]{margin-top:0}
+.oac-study .fm.tried .iti:has(input:invalid)~.fm-err{display:block}
+.oac-study .fm-f .iti__selected-country{border-radius:8px 0 0 8px}
+.oac-study .fm-f .iti .iti__search-input{margin:0;min-height:40px;border:0;border-bottom:1px solid rgba(17,24,51,.15);border-radius:0;box-shadow:none;background:#fff}
 .oac-study .fm-done{padding:40px 0;text-align:center}
 .oac-study .fm-done h3{font-size:40px}
 .oac-study .fm-done p{margin:12px auto 0;color:var(--inkm)}

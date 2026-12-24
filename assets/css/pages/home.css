@@ -481,6 +481,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .home-form__status:empty { display: none; }
 .home-form__done { padding: 40px 0; text-align: center; }
 .home-form__done:focus { outline: 0; }
+/* WhatsApp field with its country picker (intl-tel-input): the picker wraps the input. */
+.home-form .iti { display: block; width: 100%; margin-top: 8px; }
+.home-form .iti .home-form__input { margin-top: 0; }
+.home-form--tried .iti:has(.home-form__input:invalid) ~ .home-form__error { display: block; }
+.home-form .iti__selected-country { border-radius: 8px 0 0 8px; }
 .home-form__done h3 { font-size: 40px; }
 .home-form__done p { max-width: 420px; margin: 12px auto 0; font-size: 16px; line-height: 1.6; color: var(--inkm); }
 
