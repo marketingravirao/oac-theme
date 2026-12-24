@@ -14,12 +14,12 @@ defined( 'ABSPATH' ) || exit;
 $home_videos = array(
 	array( 'title' => 'An Invitation to Jyotisha', 'video' => '01-welcome.mp4', 'poster' => get_theme_file_uri( '/assets/images/video-cover-welcome-2412.jpg' ), 'poster_alt' => 'Dr. Ravi Rao', 'poster_position' => '50% 0' ),
 	array( 'title' => 'Your Sign May Not Be What You Think', 'video' => '', 'poster' => '' ),
-	array( 'title' => 'The 27 Nakshatras: the Zodiac of the Moon', 'video' => '', 'poster' => '' ),
+	array( 'title' => 'The 27 Nakshatras: the Zodiac of the Moon', 'video' => '03-nakshatras-v5.mp4', 'poster' => get_theme_file_uri( '/assets/images/video-cover-nakshatras.jpg' ), 'poster_alt' => 'Why does Jyotisha give the Moon so much weight?' ),
 	array( 'title' => 'Dasha: the Timeline of a Life', 'video' => '', 'poster' => '' ),
-	array( 'title' => 'Muhurta: the Power of the Right Moment', 'video' => '', 'poster' => '' ),
-	array( 'title' => 'Prashna: an Answer from the Moment of the Question', 'video' => '', 'poster' => '' ),
+	array( 'title' => 'Muhurta: the Power of the Right Moment', 'video' => '05-muhurta-v5.mp4', 'poster' => get_theme_file_uri( '/assets/images/video-cover-muhurta.jpg' ), 'poster_alt' => 'Why does the moment we begin something matter?' ),
+	array( 'title' => 'Prashna: an Answer from the Moment of the Question', 'video' => '06-prashna-v4.mp4', 'poster' => get_theme_file_uri( '/assets/images/video-cover-prashna.jpg' ), 'poster_alt' => 'Can a question be answered without a birth chart?' ),
 	array( 'title' => 'The Charts of Nations', 'video' => '', 'poster' => '' ),
-	array( 'title' => 'Fate or Free Will?', 'video' => '', 'poster' => '' ),
+	array( 'title' => 'Fate or Free Will?', 'video' => '08-fate-or-free-will-v4.mp4', 'poster' => get_theme_file_uri( '/assets/images/video-cover-fate.jpg' ), 'poster_alt' => 'If the chart shows our future, is everything predetermined?' ),
 	array( 'title' => 'How to Learn Jyotisha', 'video' => '', 'poster' => '' ),
 );
 
