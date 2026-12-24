@@ -33,6 +33,23 @@ defined( 'ABSPATH' ) || exit;
               <text x="108" y="108">MUMBAI</text><text x="262" y="48" text-anchor="middle">LONDON</text><text x="418" y="102" text-anchor="end">MOSCOW</text><text x="82" y="300">AHMEDABAD</text><text x="440" y="304" text-anchor="end">MADRID</text><text x="342" y="390">PARIS</text>
               <text x="260" y="248" text-anchor="middle" fill="#fff">DR. RAVI RAO</text>
             </g>
+            <defs>
+              <clipPath id="home-mission-flag-clip"><rect width="15" height="10" rx="1.6"></rect></clipPath>
+              <symbol id="home-mission-flag-in" viewBox="0 0 15 10"><g clip-path="url(#home-mission-flag-clip)"><rect width="15" height="3.34" fill="#FF9933"></rect><rect y="3.33" width="15" height="3.34" fill="#fff"></rect><rect y="6.66" width="15" height="3.34" fill="#138808"></rect><circle cx="7.5" cy="5" r="1.25" fill="none" stroke="#000080" stroke-width=".45"></circle></g></symbol>
+              <symbol id="home-mission-flag-gb" viewBox="0 0 15 10"><g clip-path="url(#home-mission-flag-clip)"><rect width="15" height="10" fill="#012169"></rect><path d="M0,0 L15,10 M15,0 L0,10" stroke="#fff" stroke-width="2"></path><path d="M0,0 L15,10 M15,0 L0,10" stroke="#C8102E" stroke-width=".7"></path><path d="M7.5,0 V10 M0,5 H15" stroke="#fff" stroke-width="3"></path><path d="M7.5,0 V10 M0,5 H15" stroke="#C8102E" stroke-width="1.6"></path></g></symbol>
+              <symbol id="home-mission-flag-ru" viewBox="0 0 15 10"><g clip-path="url(#home-mission-flag-clip)"><rect width="15" height="3.34" fill="#fff"></rect><rect y="3.33" width="15" height="3.34" fill="#0039A6"></rect><rect y="6.66" width="15" height="3.34" fill="#D52B1E"></rect></g></symbol>
+              <symbol id="home-mission-flag-es" viewBox="0 0 15 10"><g clip-path="url(#home-mission-flag-clip)"><rect width="15" height="10" fill="#AA151B"></rect><rect y="2.5" width="15" height="5" fill="#F1BF00"></rect></g></symbol>
+              <symbol id="home-mission-flag-fr" viewBox="0 0 15 10"><g clip-path="url(#home-mission-flag-clip)"><rect width="5" height="10" fill="#002395"></rect><rect x="5" width="5" height="10" fill="#fff"></rect><rect x="10" width="5" height="10" fill="#ED2939"></rect></g></symbol>
+            </defs>
+            <!-- Flags above each city name, on the side the name is aligned to. -->
+            <g class="home-mission__flags">
+              <use href="#home-mission-flag-in" x="108" y="88" width="15" height="10"></use>
+              <use href="#home-mission-flag-gb" x="254.5" y="28" width="15" height="10"></use>
+              <use href="#home-mission-flag-ru" x="403" y="82" width="15" height="10"></use>
+              <use href="#home-mission-flag-in" x="82" y="280" width="15" height="10"></use>
+              <use href="#home-mission-flag-es" x="425" y="284" width="15" height="10"></use>
+              <use href="#home-mission-flag-fr" x="342" y="370" width="15" height="10"></use>
+            </g>
           </svg>
           <div class="home-mission__badge"><span class="home-mission__badge-dot home-motion home-motion--twinkle"></span>ONLINE CLASSES</div>
           <div class="home-mission__caption"><b class="home-mission__caption-title">A class, as the sky sees it</b><small class="home-mission__caption-meta">FIG. 3 · ONE SKY, MANY LANGUAGES</small></div>

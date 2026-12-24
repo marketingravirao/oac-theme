@@ -35,7 +35,7 @@ defined( 'ABSPATH' ) || exit;
       <figcaption class="home-how__caption"><?php echo esc_html( $promo ? 'A short introduction to Online Astrology Classes' : 'Demo lesson: a part of a lesson from the course' ); ?></figcaption>
     </figure>
     <ol class="home-how__steps">
-      <?php foreach ( array( '१' => 'Choose a course', '२' => 'Pay online', '३' => 'Log in', '४' => 'Start learning' ) as $numeral => $step ) : ?>
+      <?php foreach ( array( '1' => 'Choose a course', '2' => 'Pay online', '3' => 'Log in', '4' => 'Start learning' ) as $numeral => $step ) : ?>
         <li class="home-how__step"><span class="home-deva home-how__step-numeral"><?php echo esc_html( $numeral ); ?></span><span class="home-how__step-label"><?php echo esc_html( $step ); ?></span></li>
       <?php endforeach; ?>
     </ol>
