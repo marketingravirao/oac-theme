@@ -62,7 +62,8 @@ $home_video_source = static function ( $url ) {
       <div><h3 class="home-videos__title">Short videos with Dr. Ravi Rao</h3><p class="home-videos__text">A few minutes on one idea of Jyotisha at a time.</p></div>
       <div class="home-videos__nav"><button type="button" class="home-videos__nav-button" data-home-videos-prev aria-label="Previous videos" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><button type="button" class="home-videos__nav-button" data-home-videos-next aria-label="Next videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button></div>
     </div>
-    <ul class="home-videos__track" data-home-videos-track aria-label="Short videos">
+    <div class="home-videos__viewport" role="group" aria-roledescription="carousel" aria-label="Short videos">
+    <ul class="home-videos__track" data-home-videos-track>
       <?php
       foreach ( $home_videos as $index => $item ) :
         $title = $item['title'];
@@ -83,6 +84,9 @@ $home_video_source = static function ( $url ) {
         </li>
       <?php endforeach; ?>
     </ul>
+    </div>
+    <div class="home-videos__dots" data-home-videos-dots hidden></div>
+    <p class="home-videos__status" data-home-videos-status aria-live="polite"></p>
     <dialog class="home-videos__dialog" data-home-videos-dialog aria-label="Video player">
       <button class="home-videos__close" type="button" aria-label="Close video">×</button>
       <video class="home-videos__player" controls playsinline preload="none"></video>
