@@ -68,6 +68,7 @@ $whatsapp = 'https://wa.me/918799310000';
 <li><a href="#where">Where to Begin</a></li>
 <li><a href="#complete-path">Complete Path</a></li>
 <li><a href="#included">What You Receive</a></li>
+<li><a href="#live-sessions">Live Sessions</a></li>
 <li><a href="#course-faq">Questions</a></li>
 <li><a href="#contact">Contact</a></li></ul></nav></div></section>
 <section class="c-sec c-dark dk" id="course-list">
@@ -189,7 +190,8 @@ $whatsapp = 'https://wa.me/918799310000';
 <h3>Pathway to a University Diploma</h3>
 <p>A diploma from Jyotish-Yoga Sastra University is available on individual request, separately from our course certificates. Contact us and we will explain the requirements.</p></div><a class="btn" href="<?php echo esc_url( home_url( '/contact-us/' ) ); ?>">Ask about the diploma</a></div>
 <div class="oc-act"><a class="btn" href="#course-list">Choose a course</a><a class="lk" href="<?php echo esc_url( home_url( '/knowledge-library/' ) ); ?>">Explore the Knowledge Library</a></div></div></section>
-<section class="c-sec c-light" id="course-faq">
+<?php get_template_part( 'template-parts/sections/courses/sessions' ); ?>
+<section class="c-sec c-dark dk" id="course-faq">
 <div class="wrap lx-fr">
 <div class="lx-hd"><span class="deva" lang="sa">प्रश्न</span><em class="oc-en">Prashna · questions</em>
 <h2>Before You <i>Enrol</i></h2></div>

@@ -76,10 +76,13 @@ function oac_enqueue_assets() {
 		wp_enqueue_style( 'oac-thank-you', get_theme_file_uri( $thank_you_css ), array( 'oac-theme' ), oac_asset_version( $thank_you_css ) );
 	}
 	if ( is_post_type_archive( 'course' ) ) {
-		// Our Courses: its own stylesheet only, after theme.css. It needs no page script, so it is
+		// Our Courses: its own stylesheet after theme.css, and the Live Sessions calendar script. It is
 		// taken out of $is_courses, which loads faq-accordion.js and the GSAP scripts below.
 		$our_courses_css = '/assets/css/pages/our-courses.css';
 		wp_enqueue_style( 'oac-our-courses', get_theme_file_uri( $our_courses_css ), array( 'oac-theme' ), oac_asset_version( $our_courses_css ) );
+		$sessions_script = '/assets/js/course-sessions.js';
+		wp_enqueue_script( 'oac-course-sessions', get_theme_file_uri( $sessions_script ), array(), oac_asset_version( $sessions_script ), true );
+		wp_script_add_data( 'oac-course-sessions', 'strategy', 'defer' );
 		$is_courses = false;
 	} elseif ( is_singular( 'course' ) && oac_study_slug( get_queried_object_id() ) ) {
 		$study_css = '/assets/css/pages/course-study.css';

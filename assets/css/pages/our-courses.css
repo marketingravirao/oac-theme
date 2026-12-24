@@ -141,3 +141,87 @@
 @media(max-width:960px){.oac-courses.oc .ph-copy{max-width:680px;padding-bottom:20px}.oac-courses .oc-hall{align-self:center;width:min(510px,calc(100% - 24px))}.oac-courses .oc-w{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.oac-courses.oc .lx-fr{--ft:92px}.oac-courses.oc .lx-fr::before{left:10px!important;right:10px!important}.oac-courses.oc .c-folios,.oac-courses .oc-get{grid-template-columns:minmax(0,1fr)}.oac-courses.oc .lx-fr>.c-folios{width:auto;margin:0 6px}.oac-courses.oc .lx-hd h2{padding:0 12px}.oac-courses.oc .lx-hd p{padding:0 16px}.oac-courses .oc-get li{padding:26px 24px}}
 @media(max-width:560px){.oac-courses .oc-w{grid-template-columns:1fr}.oac-courses .oc-w h3{min-height:0}.oac-courses .oc-hall{padding:74px 10px 0}.oac-courses .oc-act .btn{width:100%}}
+/* Live Sessions (template-parts/sections/courses/sessions.php, assets/js/course-sessions.js) */
+.oac-courses .ls{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(20px,2.6vw,34px);align-items:start}
+.oac-courses .ls-cal[hidden]{display:none}
+.oac-courses .ls-cal,.oac-courses .ls-item,.oac-courses .ls-empty{background:#F2EDE4 url(../../images/our-courses/plaster-light.png);background-size:400px;border:1px solid var(--brass);outline:1px solid var(--brass);outline-offset:-7px;box-shadow:0 26px 40px -32px rgba(60,40,10,.6)}
+.oac-courses .ls-cal{padding:26px 24px 22px;position:sticky;top:100px}
+.oac-courses .ls-cal-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.oac-courses .ls-cal-head h3{flex:1;text-align:center;font-size:30px;line-height:1.1}
+.oac-courses .ls-cal-head h3:focus{outline:0}
+.oac-courses .ls-arrow{display:flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0 0 3px;border:1px solid var(--brass);border-radius:2px;background:transparent;color:var(--brassD);font:400 26px/1 var(--serif);cursor:pointer;transition:background .2s,color .2s}
+.oac-courses .ls-arrow:hover:not(:disabled){background:var(--night);color:var(--cream)}
+.oac-courses .ls-arrow:disabled{opacity:.35;cursor:default}
+.oac-courses .ls-week,.oac-courses .ls-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.oac-courses .ls-week{margin-top:20px;padding-bottom:8px;border-bottom:1px solid rgba(176,138,69,.5)}
+.oac-courses .ls-week li{text-align:center;font:600 11.5px/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--inkm)}
+.oac-courses .ls-days{margin-top:10px}
+.oac-courses .ls-day{position:relative;aspect-ratio:1;display:flex;font-size:15px;color:var(--ink)}
+.oac-courses .ls-day>span,.oac-courses .ls-day>button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:2px}
+.oac-courses .ls-day.is-past>span{color:rgba(17,24,51,.38)}
+.oac-courses .ls-day.is-today>span,.oac-courses .ls-day.is-today>button{box-shadow:inset 0 0 0 1px var(--red)}
+.oac-courses .ls-day>button{width:100%;padding:0;border:0;background:rgba(176,138,69,.16);color:var(--ink);font:600 15px/1 var(--sans);cursor:pointer;transition:background .2s,color .2s}
+.oac-courses .ls-day>button i{font-style:normal;font-size:10px;line-height:1;color:var(--brassD)}
+.oac-courses .ls-day>button:hover{background:rgba(176,138,69,.32)}
+.oac-courses .ls-day.is-past>button{background:rgba(176,138,69,.08);color:rgba(17,24,51,.55)}
+.oac-courses .ls-day.is-cancelled>button i{color:var(--red)}
+.oac-courses .ls-day.is-selected>button{background:var(--night);color:var(--cream)}
+.oac-courses .ls-day.is-selected>button i{color:var(--brassL)}
+.oac-courses .ls-cal-foot{margin-top:16px;padding-top:14px;border-top:1px solid rgba(176,138,69,.5);font-size:13.5px;line-height:1.55;color:var(--inkm)}
+.oac-courses .ls-list-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;margin-bottom:16px}
+.oac-courses .ls-list-h{font-size:clamp(28px,2.6vw,34px)}
+.oac-courses .ls-all{padding:0;border:0;background:none;color:var(--ink);cursor:pointer}
+.oac-courses .ls-items{display:grid;gap:16px}
+.oac-courses .ls-item{display:grid;grid-template-columns:92px minmax(0,1fr);gap:22px;padding:22px 24px 24px 22px}
+.oac-courses .ls-item.is-live{border-width:2px;border-color:var(--red)}
+.oac-courses .ls-item.is-cancelled .ls-body>:not(.ls-tags):not(.ls-acts){opacity:.55}
+.oac-courses .ls-item.is-cancelled h4{text-decoration:line-through;text-decoration-thickness:1px}
+.oac-courses .ls-date{display:flex;flex-direction:column;align-items:center;justify-content:center;align-self:start;min-height:108px;padding:10px 4px 12px;background:#111833 url(../../images/our-courses/plaster-dark.png);background-size:400px;color:var(--cream);border-radius:46px 46px 0 0;box-shadow:0 0 0 1px var(--brass),inset 0 0 0 4px #111833,inset 0 0 0 5px rgba(215,180,108,.6)}
+.oac-courses .ls-date b{font:400 42px/1 var(--serif)}
+.oac-courses .ls-date span{margin-top:4px;font:600 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--brassL)}
+.oac-courses .ls-date em{margin-top:6px;font:italic 400 15px/1 var(--serif);color:var(--creamm)}
+.oac-courses .ls-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.oac-courses .ls-kind{font:italic 400 18px/1.2 var(--serif);color:var(--brassD)}
+.oac-courses .ls-flag{padding:3px 9px;border:1px solid var(--red);font:600 11.5px/1.2 var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--red)}
+.oac-courses .ls-flag-live{background:var(--red);color:#fff}
+.oac-courses .ls-item h4{margin:6px 0 0;font:400 clamp(24px,2vw,29px)/1.1 var(--serif)}
+.oac-courses .ls-when{margin-top:8px;font-size:15.5px;line-height:1.5;color:var(--ink)}
+.oac-courses .ls-when time{font-weight:600}
+.oac-courses .ls-when span{color:var(--inkm)}
+.oac-courses .ls-facts{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:10px;font-size:14px;color:var(--inkm)}
+.oac-courses .ls-facts li+li::before{content:"✦";margin-right:16px;font-size:9px;vertical-align:2px;color:var(--brass)}
+.oac-courses .ls-host{margin-top:6px;font:italic 400 18px var(--serif);color:var(--brassD)}
+.oac-courses .ls-desc{margin-top:12px;font-size:15.5px;line-height:1.65;color:var(--inkm)}
+.oac-courses .ls-desc p+p{margin-top:8px}
+.oac-courses .ls-acts{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 22px;margin-top:18px;padding-top:16px;border-top:1px solid rgba(176,138,69,.5)}
+.oac-courses .ls-status{flex:1 1 260px;font-size:14.5px;line-height:1.5;color:var(--inkm)}
+.oac-courses .ls-status .lk,.oac-courses .ls-retry{font-size:14.5px}
+.oac-courses .ls-retry{padding:0;border:0;background:none;color:var(--ink);cursor:pointer}
+.oac-courses .ls-off{color:var(--red);font-weight:600}
+.oac-courses .ls-join{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.oac-courses .ls-ids{font-size:14px;color:var(--inkm)}
+.oac-courses .ls-ids b{color:var(--ink);font-weight:600;letter-spacing:.02em}
+.oac-courses .ls-add{position:relative}
+.oac-courses .ls-add summary{list-style:none;cursor:pointer}
+.oac-courses .ls-add summary::-webkit-details-marker{display:none}
+.oac-courses .ls-add summary::after{content:"▾";margin-left:6px;font-size:11px;text-decoration:none;display:inline-block}
+.oac-courses .ls-add-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:5;display:grid;min-width:250px;padding:6px;background:#F8F4EC;border:1px solid var(--brass);box-shadow:0 18px 30px -16px rgba(40,26,6,.45)}
+.oac-courses .ls-add-menu a{padding:10px 12px;font-size:14.5px;text-decoration:none}
+.oac-courses .ls-add-menu a:hover{background:rgba(176,138,69,.16)}
+.oac-courses .ls-more{margin-top:14px;font:italic 400 19px var(--serif);color:var(--brassD)}
+.oac-courses .ls-empty{padding:34px 32px;text-align:center}
+.oac-courses .ls-empty h3{font-size:30px}
+.oac-courses .ls-empty p{max-width:480px;margin:10px auto 16px;color:var(--inkm)}
+.oac-courses .ls-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:clamp(30px,3.4vw,44px)!important;counter-reset:ls}
+.oac-courses .ls-steps li{counter-increment:ls;position:relative;padding:18px 0 0;border-top:1px solid rgba(122,90,38,.45);font-size:15px;line-height:1.6;color:var(--inkm)}
+.oac-courses .ls-steps li::before{content:counter(ls);position:absolute;top:-13px;left:0;padding-right:10px;font:400 26px/1 var(--serif);color:var(--red);background:#E9E3D9 url(../../images/our-courses/plaster-light.png);background-size:400px}
+.oac-courses .ls-steps b{display:block;margin-bottom:4px;font:400 23px/1.2 var(--serif);color:var(--ink)}
+.oac-courses .ls-note{margin-top:26px!important;text-align:center;font-size:15px;color:var(--inkm)}
+.oac-courses .ls-note .lk{margin-left:6px}
+/* Questions now follows Live Sessions on a dark ground. */
+.oac-courses .dk .oc-q details,.oac-courses .dk .oc-q details:first-child{border-color:rgba(215,180,108,.35)}
+.oac-courses .dk .oc-q summary{color:var(--cream)}
+.oac-courses .dk .oc-q summary::after{color:var(--brassL)}
+.oac-courses .dk .oc-q p{color:var(--creamm)}
+@media(max-width:1000px){.oac-courses .ls{grid-template-columns:minmax(0,1fr)}.oac-courses .ls-cal{position:static;max-width:460px;width:100%;margin:0 auto}.oac-courses .ls-steps{grid-template-columns:1fr 1fr;row-gap:30px}}
+@media(max-width:600px){.oac-courses .ls-item{grid-template-columns:minmax(0,1fr);gap:14px;padding:20px}.oac-courses .ls-date{flex-direction:row;gap:10px;min-height:0;padding:10px 16px;border-radius:2px;align-self:stretch;justify-content:flex-start}.oac-courses .ls-date b{font-size:30px}.oac-courses .ls-date span,.oac-courses .ls-date em{margin-top:0}.oac-courses .ls-cal{padding:22px 16px 18px}.oac-courses .ls-steps{grid-template-columns:1fr}.oac-courses .ls-add-menu{left:0;right:auto}.oac-courses .ls-acts{flex-direction:column;align-items:flex-start}}
