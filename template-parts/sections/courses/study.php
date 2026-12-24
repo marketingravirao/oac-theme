@@ -213,8 +213,8 @@ if ( 4 === count( $complete['ids'] ) ) {
       </ul>
     </div>
     <div class="fm-card">
-      <h3>Ask a question</h3>
-      <p class="fm-sub">Tell us a little about yourself and we will help you choose the right level.</p>
+      <h3 <?php oac_enquiry_intro_attributes(); ?>>Ask a question</h3>
+      <p class="fm-sub" <?php oac_enquiry_intro_attributes(); ?>>Tell us a little about yourself and we will help you choose the right level.</p>
       <?php $choices = oac_enquiry_choices(); ?>
       <?php oac_enquiry_form_open( 'fm', 'tried' ); ?>
         <div class="fm-grid">

@@ -1919,3 +1919,23 @@ body.leadconnector-native-page .c-image {
 /* Enquiry forms (inc/enquiry.php): the field only bots fill in. */
 .oac-enquiry-trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 [data-enquiry-form][hidden], [data-enquiry-done][hidden] { display: none; }
+
+/* Enquiry forms: sending, and the swap to the thank-you message (assets/js/enquiry.js; timings match it). */
+.oac-enquiry-sending { cursor: progress; opacity: 1 !important; }
+.oac-enquiry-spinner { display: inline-block; width: 16px; height: 16px; margin-right: 10px; vertical-align: -3px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: oac-enquiry-spin .7s linear infinite; }
+@keyframes oac-enquiry-spin { to { transform: rotate(360deg); } }
+.oac-enquiry-leaving { opacity: 0; transform: translateY(-6px); transition: opacity .25s ease, transform .25s ease; }
+.oac-enquiry-resizing { transition: height .4s cubic-bezier(.2, .7, .2, 1); }
+.oac-enquiry-done { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.oac-enquiry-done[hidden] { display: none; }
+.oac-enquiry-done:focus { outline: 0; }
+.oac-enquiry-done__icon { margin-bottom: 18px; color: #7A5A26; }
+.oac-enquiry-arriving { animation: oac-enquiry-arrive .45s ease .05s both; }
+.oac-enquiry-arriving .oac-enquiry-done__tick { stroke-dasharray: 30; stroke-dashoffset: 30; animation: oac-enquiry-tick .5s ease .35s forwards; }
+@keyframes oac-enquiry-arrive { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes oac-enquiry-tick { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+	.oac-enquiry-spinner { animation-duration: 1.6s; }
+	.oac-enquiry-leaving, .oac-enquiry-resizing { transition: none; }
+	.oac-enquiry-arriving, .oac-enquiry-arriving .oac-enquiry-done__tick { animation: none; stroke-dashoffset: 0; }
+}

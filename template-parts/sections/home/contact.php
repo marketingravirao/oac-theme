@@ -17,8 +17,8 @@ $choices = oac_enquiry_choices();
       </ul>
     </div>
     <div class="home-contact__card">
-      <h3 class="home-contact__card-title">Ask a question</h3>
-      <p class="home-contact__card-text">Tell us a little about yourself and we will help you choose the right level.</p>
+      <h3 class="home-contact__card-title" <?php oac_enquiry_intro_attributes(); ?>>Ask a question</h3>
+      <p class="home-contact__card-text" <?php oac_enquiry_intro_attributes(); ?>>Tell us a little about yourself and we will help you choose the right level.</p>
       <?php oac_enquiry_form_open( 'home-form', 'home-form--tried' ); ?>
         <div class="home-form__grid">
           <div class="home-form__field"><label class="home-form__label" for="home-form-name">Name</label><input class="home-form__input" id="home-form-name" name="name" autocomplete="name" required aria-describedby="home-form-name-error"><span class="home-form__error" id="home-form-name-error">Enter your name</span></div>

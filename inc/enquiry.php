@@ -77,15 +77,22 @@ function oac_enquiry_status( $class ) {
 	printf( '<p class="%s" data-enquiry-status role="status" aria-live="polite">%s</p>', esc_attr( $class ), esc_html( $message ) );
 }
 
-/** The panel that replaces the form once it is sent. */
+/** Marks the card's heading and subtitle, which give way to the thank-you message once sent. */
+function oac_enquiry_intro_attributes() {
+	echo 'data-enquiry-intro' . ( 'sent' === oac_enquiry_result() ? ' hidden' : '' );
+}
+
+/** The panel that replaces the form, heading and subtitle once it is sent. */
 function oac_enquiry_done( $class ) {
 	$hidden = 'sent' === oac_enquiry_result() ? '' : ' hidden';
+	$icon = '<svg class="oac-enquiry-done__icon" viewBox="0 0 48 48" width="56" height="56" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path class="oac-enquiry-done__tick" d="M15 24.5l6.5 6.5L33.5 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
 	printf(
-		'<div class="%1$s" data-enquiry-done tabindex="-1"%2$s><h3>%3$s</h3><p>%4$s</p></div>',
+		'<div class="%1$s oac-enquiry-done" data-enquiry-done tabindex="-1"%2$s>%5$s<h3>%3$s</h3><p>%4$s</p></div>',
 		esc_attr( $class ),
 		$hidden, // phpcs:ignore WordPress.Security.EscapeOutput -- fixed string.
 		esc_html__( 'Thank you', 'oac-theme' ),
-		esc_html__( 'Your question has reached our team. We will reply by email, or on WhatsApp if you gave us your number.', 'oac-theme' )
+		esc_html__( 'Your question has reached our team. We will reply by email, or on WhatsApp if you gave us your number.', 'oac-theme' ),
+		$icon // phpcs:ignore WordPress.Security.EscapeOutput -- fixed markup.
 	);
 }
 

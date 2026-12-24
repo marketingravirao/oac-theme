@@ -6,6 +6,13 @@
 	const fallback = 'We could not send your message. Please check your connection and try again, or write to support@onlineastrologyclasses.com.';
 	const library = window.intlTelInput;
 	const firstCountry = 'in';
+	// Timings (ms): the shortest time the button shows "Sending…", the fade of the form, and the
+	// card easing to its new height. Matched in theme.css.
+	const MIN_SENDING = 600;
+	const FADE = 250;
+	const RESIZE = 400;
+	const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+	const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 	// WhatsApp: flag and dial code in front of the number, formatted and checked for that country.
 	function phoneField(form) {
@@ -101,10 +108,50 @@
 		} catch {
 			// The fields stay plain text boxes.
 		}
+		const card = form.parentElement;
 		const button = form.querySelector('[type="submit"]');
+		const label = button.innerHTML;
 		const status = form.querySelector('[data-enquiry-status]');
-		const done = form.parentElement.querySelector('[data-enquiry-done]');
+		const done = card.querySelector('[data-enquiry-done]');
+		const intro = [...card.querySelectorAll('[data-enquiry-intro]')];
 		let busy = false;
+
+		const sending = (on) => {
+			busy = on;
+			button.disabled = on;
+			button.classList.toggle('oac-enquiry-sending', on);
+			button.setAttribute('aria-busy', on ? 'true' : 'false');
+			button.innerHTML = on ? '<span class="oac-enquiry-spinner" aria-hidden="true"></span>Sending…' : label;
+		};
+
+		// Fade the form, heading and subtitle out, then ease the card to the thank-you message's
+		// height while the page keeps the card in view, so nothing below it jumps.
+		async function showDone() {
+			const quick = reduced();
+			const before = card.offsetHeight;
+			card.style.height = before + 'px';
+			[form, ...intro].forEach((el) => el.classList.add('oac-enquiry-leaving'));
+			await wait(quick ? 0 : FADE);
+			form.hidden = true;
+			intro.forEach((el) => (el.hidden = true));
+			done.hidden = false;
+			card.style.height = '';
+			const after = card.offsetHeight;
+			card.style.height = before + 'px';
+			void card.offsetHeight; // Start the height change from the old height.
+			card.classList.add('oac-enquiry-resizing');
+			card.style.height = after + 'px';
+			done.classList.add('oac-enquiry-arriving');
+			// Centre the card at its final height (it is still easing from the old one).
+			const top = card.getBoundingClientRect().top + window.scrollY;
+			window.scrollTo({ top: Math.max(0, top - Math.max(0, (window.innerHeight - after) / 2)), behavior: quick ? 'auto' : 'smooth' });
+			await wait(quick ? 0 : RESIZE);
+			card.classList.remove('oac-enquiry-resizing');
+			card.style.height = '';
+			[form, ...intro].forEach((el) => el.classList.remove('oac-enquiry-leaving'));
+			done.focus({ preventScroll: true }); // Screen readers move to the message; the page stays put.
+		}
+
 		form.addEventListener('submit', async (event) => {
 			event.preventDefault();
 			if (busy) return;
@@ -115,33 +162,32 @@
 					return;
 				}
 			}
-			busy = true;
-			button.disabled = true;
-			status.textContent = 'Sending…';
+			const started = Date.now();
+			sending(true);
+			status.textContent = '';
 			const data = new FormData(form);
 			data.set('oac_ajax', '1');
 			if (phone) data.set('whatsapp', phone.value());
+			let reply = null;
 			try {
 				// Not form.action: the hidden field named "action" shadows that property.
 				const response = await fetch(form.getAttribute('action'), { method: 'POST', body: data, credentials: 'same-origin' });
-				const reply = await response.json().catch(() => null);
-				if (reply?.success) {
-					form.reset();
-					phone?.reset();
-					country?.reset();
-					form.hidden = true;
-					status.textContent = '';
-					done.hidden = false;
-					done.focus();
-					return;
-				}
-				status.textContent = reply?.data?.message || fallback;
+				reply = await response.json().catch(() => null);
 			} catch {
-				status.textContent = fallback;
-			} finally {
-				busy = false;
-				button.disabled = false;
+				reply = null;
 			}
+			// Keep the spinner up long enough to read as "sending", not a flicker.
+			await wait(Math.max(0, MIN_SENDING - (Date.now() - started)));
+			if (reply?.success) {
+				form.reset();
+				phone?.reset();
+				country?.reset();
+				await showDone();
+				sending(false);
+				return;
+			}
+			sending(false);
+			status.textContent = reply?.data?.message || fallback;
 		});
 	});
 })();
