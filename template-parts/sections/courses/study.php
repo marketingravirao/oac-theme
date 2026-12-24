@@ -237,7 +237,7 @@ if ( 4 === count( $complete['ids'] ) ) {
             </div>
           </fieldset>
           <div class="fm-f full"><label for="f-course">Course</label>
-            <select id="f-course" name="course"><option value="">Not sure yet</option><?php foreach ( oac_learning_path() as $index => $card ) : ?><option<?php selected( (int) $course['level'], $index + 1 ); ?>><?php echo esc_html( sprintf( 'Level %d: %s', $index + 1, $card['title'] ) ); ?></option><?php endforeach; ?><option>Complete Path</option><option>For organisations</option></select></div>
+            <select id="f-course" name="course"><option value="">Other</option><?php foreach ( oac_learning_path() as $index => $card ) : ?><option<?php selected( (int) $course['level'], $index + 1 ); ?>><?php echo esc_html( sprintf( 'Level %d: %s', $index + 1, $card['title'] ) ); ?></option><?php endforeach; ?><option>Complete Path</option><option>For organisations</option></select></div>
           <div class="fm-f full"><label for="f-q">Your question <small>optional</small></label><textarea id="f-q" name="question" rows="4"></textarea></div>
         </div>
         <label class="fm-ok"><input type="checkbox" name="consent" required aria-describedby="e-ok"><span>I agree to the <a href="<?php echo esc_url( get_privacy_policy_url() ?: home_url( '/legal/privacy/' ) ); ?>">Privacy Policy</a>.</span></label>

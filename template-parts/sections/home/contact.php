@@ -40,7 +40,7 @@ $choices = oac_enquiry_choices();
             </div>
           </fieldset>
           <div class="home-form__field home-form__field--full"><label class="home-form__label" for="home-form-course">Course</label>
-            <select class="home-form__input home-form__input--select" id="home-form-course" name="course"><option value="">Not sure yet</option><?php foreach ( $path as $index => $card ) : ?><option><?php echo esc_html( sprintf( 'Level %d: %s', $index + 1, $card['title'] ) ); ?></option><?php endforeach; ?><option>Complete Path</option><option>For organisations</option></select></div>
+            <select class="home-form__input home-form__input--select" id="home-form-course" name="course"><option value="">Other</option><?php foreach ( $path as $index => $card ) : ?><option><?php echo esc_html( sprintf( 'Level %d: %s', $index + 1, $card['title'] ) ); ?></option><?php endforeach; ?><option>Complete Path</option><option>For organisations</option></select></div>
           <div class="home-form__field home-form__field--full"><label class="home-form__label" for="home-form-question">Your question <small class="home-form__optional">optional</small></label><textarea class="home-form__input home-form__input--textarea" id="home-form-question" name="question" rows="4"></textarea></div>
         </div>
         <label class="home-form__consent"><input class="home-form__checkbox" type="checkbox" name="consent" required aria-describedby="home-form-consent-error"><span>I agree to the <a class="home-form__consent-link" href="<?php echo esc_url( get_privacy_policy_url() ?: home_url( '/legal/privacy/' ) ); ?>">Privacy Policy</a>.</span></label>
