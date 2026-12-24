@@ -330,7 +330,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .home-videos__card:disabled { cursor: default; opacity: 1; }
 .home-videos__poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 42% 30%; }
 .home-videos__placeholder { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 18px; background: linear-gradient(170deg, #1F2D5C, #111833); color: rgba(236, 232, 225, .45); font: 500 12px/1.3 var(--sans); text-align: center; }
-.home-videos__play { position: absolute; left: 50%; top: 50%; z-index: 1; display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #F3DFA8, #B08A45 60%, #7A5A26); box-shadow: 0 0 0 8px rgba(215, 180, 108, .18); transition: transform .25s; }
+.home-videos__play { position: absolute; left: 50%; top: 82%; z-index: 1; display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #F3DFA8, #B08A45 60%, #7A5A26); box-shadow: 0 0 0 8px rgba(215, 180, 108, .18); transition: transform .25s; }
 .home-videos__play-icon { width: 0; height: 0; margin-left: 5px; border-left: 15px solid #111833; border-top: 9px solid transparent; border-bottom: 9px solid transparent; }
 .home-videos__card:hover .home-videos__play { transform: scale(1.08); }
 .home-videos__caption { margin-top: 14px; font: 400 20px/1.2 var(--serif); color: var(--cream); }

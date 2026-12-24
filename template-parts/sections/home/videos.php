@@ -9,9 +9,10 @@ defined( 'ABSPATH' ) || exit;
  *            youtu.be/…, youtube.com/shorts/…), a Vimeo link (vimeo.com/123456789) or a Mux link
  *            (player.mux.com/<id> or stream.mux.com/<id>.m3u8). Empty: the card shows “Coming soon”.
  *   'poster' optional cover picture URL. YouTube and Mux links get their own cover when this is empty.
+ *   'poster_alt' optional text for the cover; 'poster_position' optional crop point (CSS object-position, e.g. 50% 0 keeps the top).
  */
 $home_videos = array(
-	array( 'title' => 'An Invitation to Jyotisha', 'video' => '01-welcome.mp4', 'poster' => get_theme_file_uri( '/assets/images/ravi-rao-lecture.jpg' ) ),
+	array( 'title' => 'An Invitation to Jyotisha', 'video' => '01-welcome.mp4', 'poster' => get_theme_file_uri( '/assets/images/video-cover-welcome-2412.jpg' ), 'poster_alt' => 'Dr. Ravi Rao', 'poster_position' => '50% 0' ),
 	array( 'title' => 'Your Sign May Not Be What You Think', 'video' => '', 'poster' => '' ),
 	array( 'title' => 'The 27 Nakshatras: the Zodiac of the Moon', 'video' => '', 'poster' => '' ),
 	array( 'title' => 'Dasha: the Timeline of a Life', 'video' => '', 'poster' => '' ),
@@ -72,7 +73,7 @@ $home_video_source = static function ( $url ) {
         <li class="home-videos__item">
           <button class="home-videos__card" type="button" aria-label="<?php echo esc_attr( ( $video_url ? 'Play: ' : 'Coming soon: ' ) . $title ); ?>" data-video="<?php echo esc_url( $video_url ); ?>" data-video-type="<?php echo esc_attr( $source['type'] ); ?>" data-video-shape="<?php echo esc_attr( $source['shape'] ?? '' ); ?>" <?php disabled( ! $video_url ); ?>>
             <?php if ( $poster ) : ?>
-              <img class="home-videos__poster" loading="lazy" src="<?php echo esc_url( $poster ); ?>" alt="">
+              <img class="home-videos__poster" loading="lazy" src="<?php echo esc_url( $poster ); ?>" alt="<?php echo esc_attr( $item['poster_alt'] ?? '' ); ?>"<?php echo ! empty( $item['poster_position'] ) ? ' style="object-position:' . esc_attr( $item['poster_position'] ) . '"' : ''; ?>>
             <?php else : ?>
               <span class="home-videos__placeholder">video <?php echo (int) $index + 1; ?></span>
             <?php endif; ?>
