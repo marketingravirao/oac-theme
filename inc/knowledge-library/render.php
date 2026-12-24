@@ -164,7 +164,7 @@ function oac_library_level_line( $post ) {
 	return implode( ', ', $parts );
 }
 
-/** Everything a card on the Library home needs, also given to the React catalogue. */
+/** Everything an article card on the Library home and topic pages needs. */
 function oac_library_card_data( $post ) {
 	$post = get_post( $post );
 	$topics = oac_library_topics_of( $post );
@@ -189,34 +189,6 @@ function oac_library_card_data( $post ) {
 		'terms' => $keywords,
 		'date' => get_post_time( 'U', true, $post ),
 	);
-}
-
-/** Server-rendered article card (same markup the React catalogue renders). */
-function oac_library_card_html( $card ) {
-	ob_start();
-	?>
-	<li class="library-card<?php echo $card['mine'] ? ' library-card--mine' : ''; ?>">
-		<a class="library-card__link" href="<?php echo esc_url( $card['url'] ); ?>">
-			<div class="library-card__thumb"><?php echo oac_library_arch( $card['image'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
-			<div class="library-card__body">
-				<small class="library-card__topic"><?php echo esc_html( $card['topicName'] ); ?></small>
-				<h3 class="library-card__title"><?php echo esc_html( $card['title'] ); ?></h3>
-				<p class="library-card__text"><?php echo esc_html( $card['excerpt'] ); ?></p>
-				<div class="library-card__meta"><span class="library-card__level"><?php echo esc_html( $card['levelLine'] ); ?></span><?php echo oac_library_badge( $card ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
-			</div>
-		</a>
-	</li>
-	<?php
-	return ob_get_clean();
-}
-
-function oac_library_badge( $card ) {
-	if ( 'free' === $card['access'] ) {
-		return '<span class="library-badge library-badge--free">Free to Read</span>';
-	}
-	return $card['mine']
-		? '<span class="library-badge library-badge--mine">In your course</span>'
-		: '<span class="library-badge library-badge--locked">Included with the course</span>';
 }
 
 /* ---------- figures ---------- */
