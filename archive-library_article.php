@@ -1,204 +1,165 @@
 <?php
 /**
- * Knowledge Library home (/knowledge-library/).
- * Header, how the Library works, topics, featured reading, the nakshatra collection,
- * myths, the full catalogue (search, filters and sort run in React: src/library/catalogue) and the courses.
+ * Knowledge Library home (/knowledge-library/), design v9 (24 Dec 2026).
+ * Header, How It Works, Explore (the nine topics, each opens its rubric page), Featured Reading,
+ * the Nakshatra Collection, Myths & Sacred Stories, All Articles (search, sort, filters:
+ * assets/js/library-home.js) and the courses. Only published articles have cards.
  */
 defined( 'ABSPATH' ) || exit;
 
 get_header();
 
 global $wp_query;
-$cards = array_map( 'oac_library_card_data', $wp_query->posts );
+$cards = array_map( 'oac_library_card_data', $wp_query->posts ); // newest first
 // Featured reading and the stories follow the order they were written in (oldest first).
-$oldest_first = $cards;
-usort( $oldest_first, static function ( $a, $b ) {
-	return $a['date'] <=> $b['date'] ?: $a['id'] <=> $b['id'];
-} );
+$oldest_first = array_reverse( $cards );
 $topics = oac_library_topics();
-$student_levels = oac_library_student_levels();
 $courses = oac_library_seed_courses();
-
-$access = '';
-if ( $student_levels ) {
-	$names = array_map( static function ( $level ) use ( $courses ) {
-		return $courses[ $level ][1] ?? '';
-	}, $student_levels );
-	$access = '<div class="library-access"><span class="library-access__dot" aria-hidden="true"></span><span>Your access: <b>' . esc_html( implode( ', ', $names ) ) . '</b></span><a class="library-link library-access__link" href="#all">Your articles</a></div>';
-}
 ?>
-<main id="main" class="library library--home">
+<main <?php echo oac_lx_main_attrs(); // phpcs:ignore WordPress.Security.EscapeOutput ?>>
 	<?php
-	get_template_part( 'template-parts/library/hero', null, array(
+	echo oac_lx_hero( array( // phpcs:ignore WordPress.Security.EscapeOutput
 		'crumbs' => array( array( 'Home', home_url( '/' ) ), array( 'Knowledge Library', '' ) ),
 		'deva' => 'ज्ञान',
-		'eyebrow' => 'Jnana, knowledge',
+		'gloss' => 'Jnana, knowledge',
 		'title' => 'Knowledge Library',
 		'subtitle' => 'Explore the depth and diversity of Jyotisha',
 		'lead' => 'Discover the sky behind the calculations, the sacred stories behind the symbols, the classical texts behind the teachings, and the principles behind the art of prediction.',
 		'lead2' => 'The Knowledge Library brings together classical wisdom, Sanskrit terminology, sacred narratives and practical astrological knowledge. A growing educational resource for students, practitioners and everyone seeking a deeper understanding of Jyotisha.',
-		'access' => $access,
-		'links' => array( array( 'Explore the topics ↓', '#explore' ), array( 'All articles ↓', '#all' ) ),
-		'window' => 'photo',
-		'image' => oac_library_asset( 'library/header-pleiades-hyades.jpg' ),
-		'image_position' => '50% 56%',
-		'labels' => array(
-			array( 'deva' => 'कृत्तिका', 'text' => 'Krittika', 'left' => '48%', 'top' => '15%' ),
-			array( 'deva' => 'रोहिणी', 'text' => 'Rohini', 'left' => '24%', 'top' => '88%' ),
-		),
+		'access' => oac_lx_access_line(),
+		'go' => array( array( 'Explore the topics ↓', '#explore' ), array( 'All articles ↓', '#all' ) ),
+		'labels' => array( array( 'कृत्तिका', 'Krittika', '48%', '15%' ), array( 'रोहिणी', 'Rohini', '24%', '88%' ) ),
 		'credit' => 'Giuseppe Donatiello · <a href="https://commons.wikimedia.org/wiki/File:Iades_and_Pleiades_(32446251210).jpg" rel="noopener">CC0</a>',
 		'plaque_deva' => 'ज्योतिष',
 		'plaque_text' => 'Jyotisha, the science of the heavenly lights',
 		'label' => 'The night sky in Taurus: the blue cluster of the Pleiades at the top right and the red star Aldebaran among the Hyades at the bottom left.',
+		'jump' => array(
+			array( 'How It Works', '#how' ), array( 'Explore', '#explore' ), array( 'Featured', '#featured' ), array( 'Nakshatras', '#nakshatra-collection' ),
+			array( 'Sacred Stories', '#sacred-stories' ), array( 'All Articles', '#all' ), array( 'Courses', '#courses' ),
+		),
 	) );
 	?>
 
-	<section class="library-how" aria-label="How the Library works">
-		<div class="library-container library-how__inner">
-			<h2 class="library-how__title">How the Library <i>Works</i></h2>
-			<ul class="library-how__list">
-				<li class="library-how__item"><b class="library-how__name">Included with Your Course</b><p class="library-how__text">Access the Knowledge Library as part of your course enrolment, with six months of access and no separate subscription required.</p></li>
-				<li class="library-how__item"><b class="library-how__name">Knowledge That Complements Your Studies</b><p class="library-how__text">Each course unlocks a collection of articles related to its curriculum, helping you deepen your understanding beyond the lessons.</p></li>
-				<li class="library-how__item"><b class="library-how__name">Open to Everyone</b><p class="library-how__text">Explore selected articles in full and preview the entire collection before enrolling.</p></li>
+	<section class="c-sec c-light lx-sec lx-how2" id="how" aria-labelledby="how-h">
+		<div class="c-jy-mid lx-vmid"><div class="wrap lx-fr">
+			<?php echo oac_lx_head( 'विधि', 'Vidhi, the way it works', 'How the Library <i>Works</i>', 'how-h' ); // phpcs:ignore ?>
+			<ul class="lx-how-l lx-how3">
+				<li><span class="lx-hn">1</span><b>Included with Your Course</b><p>Access the Knowledge Library as part of your course enrolment, with six months of access and no separate subscription required.</p></li>
+				<li><span class="lx-hn">2</span><b>Knowledge That Complements Your Studies</b><p>Each course unlocks a collection of articles related to its curriculum, helping you deepen your understanding beyond the lessons.</p></li>
+				<li><span class="lx-hn">3</span><b>Open to Everyone</b><p>Explore selected articles in full and preview the entire collection before enrolling.</p></li>
 			</ul>
-		</div>
+		</div></div>
 	</section>
 
-	<section class="library-section library-section--light library-section--compact" id="explore" aria-labelledby="explore-title">
-		<div class="library-container">
-			<div class="library-head"><span class="library-deva library-head__deva" lang="sa">विषय</span><small class="library-head__gloss">Vishaya, subject</small><h2 class="library-head__title" id="explore-title">Explore the <i>Library</i></h2></div>
-			<ul class="library-tiles">
-				<?php foreach ( $topics as $topic ) : ?>
-					<li class="library-tiles__item"><a class="library-tile" href="#<?php echo esc_attr( $topic->slug ); ?>" data-library-topic="<?php echo esc_attr( $topic->slug ); ?>"><span class="library-tile__deva-line"><span class="library-deva library-tile__deva" lang="sa"><?php echo esc_html( get_term_meta( $topic->term_id, 'lib_deva', true ) ); ?></span><em class="library-tile__gloss"><?php echo esc_html( get_term_meta( $topic->term_id, 'lib_gloss', true ) ); ?></em></span><b class="library-tile__name"><?php echo esc_html( html_entity_decode( $topic->name ) ); ?></b><span class="library-tile__sub"><?php echo esc_html( $topic->description ); ?></span></a></li>
-				<?php endforeach; ?>
-			</ul>
+	<?php echo oac_lx_topics( 'explore', 'exp-h', 'Explore the <i>Library</i>', 'Nine paths into Jyotisha, from the principles of the chart and the sky behind it to the sacred stories, the classical texts and the language of the tradition.' ); // phpcs:ignore ?>
 
-			<?php
-			$featured = array_values( array_filter( $oldest_first, static function ( $card ) {
-				return (bool) get_post_meta( $card['id'], 'lib_featured', true );
-			} ) );
-			if ( $featured ) :
-				?>
-				<div class="library-head library-head--spaced" id="featured"><span class="library-deva library-head__deva" lang="sa">आरम्भ</span><small class="library-head__gloss">Arambha, beginning</small><h2 class="library-head__title">Featured <i>Reading</i></h2><p class="library-head__intro"><?php echo esc_html( count( array_filter( $featured, static function ( $c ) { return 'free' === $c['access']; } ) ) === count( $featured ) ? 'Articles free to read in full: a good place to begin.' : 'A good place to begin.' ); ?></p></div>
-				<ul class="library-grid">
-					<?php
-					foreach ( array_slice( $featured, 0, 3 ) as $card ) {
-						echo oac_library_card_html( $card ); // phpcs:ignore WordPress.Security.EscapeOutput
-					}
-					?>
-				</ul>
-			<?php endif; ?>
-		</div>
-	</section>
+	<?php
+	$featured = array_values( array_filter( $oldest_first, static function ( $card ) {
+		return (bool) get_post_meta( $card['id'], 'lib_featured', true );
+	} ) );
+	if ( $featured ) :
+		$all_free = count( array_filter( $featured, static function ( $c ) {
+			return 'free' === $c['access'];
+		} ) ) === count( $featured );
+		$featured = array_slice( $featured, 0, 3 );
+		?>
+		<section class="c-sec c-light lx-sec" id="featured-sec" aria-labelledby="feat-h">
+			<div class="c-jy-mid lx-vmid"><div class="wrap lx-fr">
+				<?php echo oac_lx_head( 'आरम्भ', 'Arambha, beginning', 'Featured <i>Reading</i>', 'feat-h', $all_free ? ( 3 === count( $featured ) ? 'Three articles free to read in full: a good place to begin.' : 'Articles free to read in full: a good place to begin.' ) : 'A good place to begin.', 'featured' ); // phpcs:ignore ?>
+				<ul class="lx-grid lx-g3"><?php foreach ( $featured as $card ) { echo oac_lx_card( $card ); } // phpcs:ignore ?></ul>
+			</div></div>
+		</section>
+	<?php endif; ?>
 
 	<?php
 	$overview = get_page_by_path( 'the-27-nakshatras', OBJECT, OAC_LIBRARY_TYPE );
 	$live_children = array();
 	if ( $overview ) {
 		foreach ( get_children( array( 'post_parent' => $overview->ID, 'post_type' => OAC_LIBRARY_TYPE, 'post_status' => 'publish' ) ) as $child ) {
-			$live_children[ $child->post_name ] = $child;
+			if ( ! post_password_required( $child ) ) {
+				$live_children[ $child->post_name ] = $child;
+			}
 		}
 	}
+	$soon = oac_library_nakshatras_soon();
 	?>
-	<section class="library-section library-section--dark library-section--compact" id="nakshatra-collection" aria-labelledby="nakshatra-title">
-		<div class="library-container">
-			<div class="library-head library-head--row">
-				<div><span class="library-deva library-head__deva" lang="sa">नक्षत्र</span><small class="library-head__gloss">Nakshatra, lunar mansion</small><h2 class="library-head__title" id="nakshatra-title">The Nakshatra <i>Collection</i></h2></div>
-				<div>
-					<p class="library-head__intro">The twenty-seven mansions of the Moon, each with its stars, its deity and its story. Begin with the overview; the mansions open one by one as their articles are published.</p>
-					<?php
-					$overview_inner = '<span class="library-deva library-overview__deva" lang="sa">नक्षत्र</span><span><b class="library-overview__title">The 27 Nakshatras</b><small class="library-overview__meta">The overview' . ( $overview ? ' · ' . esc_html( oac_library_level_line( $overview ) ) : '' ) . '</small></span>';
-					echo $overview && oac_library_is_live( $overview ) ? '<a class="library-overview" href="' . esc_url( get_permalink( $overview ) ) . '">' . $overview_inner . '</a>' : '<div class="library-overview library-overview--off">' . $overview_inner . '</div>'; // phpcs:ignore
-					?>
-				</div>
-			</div>
-			<ol class="library-nakshatras">
+	<section class="c-sec c-dark dk lx-sec" id="nakshatra-collection" aria-labelledby="nak-h">
+		<div class="c-jy-mid lx-vmid"><div class="wrap lx-fr">
+			<?php echo oac_lx_head( 'नक्षत्र', 'Nakshatra, lunar mansion', 'The Nakshatra <i>Collection</i>', 'nak-h', 'The twenty-seven mansions of the Moon, each with its stars, its deity and its story. Begin with the overview; the mansions open one by one as their articles are published.' ); // phpcs:ignore ?>
+			<?php if ( $overview && oac_library_is_live( $overview ) ) : ?>
+				<div class="lx-ovw"><a class="lx-ov" href="<?php echo esc_url( get_permalink( $overview ) ); ?>"><span class="deva" lang="sa">नक्षत्र</span><span><b>The 27 Nakshatras</b><small>The overview · <?php echo esc_html( oac_library_level_line( $overview ) ); ?></small></span></a></div>
+			<?php endif; ?>
+			<ol class="lx-nak">
 				<?php
 				foreach ( oac_library_nakshatras() as $i => $nakshatra ) :
 					list( $name, $deva, $deity ) = $nakshatra;
 					$slug = sanitize_title( $name );
 					$image_file = 'library/nak-' . $slug . '.webp';
 					$picture = is_readable( get_theme_file_path( '/assets/images/' . $image_file ) )
-						? '<div class="library-nakshatra__picture library-nakshatra__picture--image"><img src="' . esc_url( oac_library_asset( $image_file ) ) . '" alt="' . esc_attr( $name . ': the illustration of the nakshatra' ) . '" loading="lazy" decoding="async"></div>'
-						: '<div class="library-nakshatra__picture"><span class="library-deva" lang="sa">' . esc_html( $deva ) . '</span></div>';
-					$inner = $picture . '<b class="library-nakshatra__name">' . esc_html( $name ) . '</b><small class="library-nakshatra__deity">' . (int) ( $i + 1 ) . ' · ' . esc_html( $deity ) . '</small>';
+						? '<div class="lx-npic lx-hasimg"><img src="' . esc_url( oac_library_asset( $image_file ) ) . '" alt="' . esc_attr( $name . ': the illustration of the nakshatra' ) . '" loading="lazy" decoding="async"></div>'
+						: '<div class="lx-npic"><span class="deva" lang="sa">' . esc_html( $deva ) . '</span></div>';
+					$inner = $picture . '<b class="lx-nm">' . esc_html( $name ) . '</b><small>' . (int) ( $i + 1 ) . ' · ' . esc_html( $deity ) . '</small>';
 					if ( isset( $live_children[ $slug ] ) ) :
 						?>
-						<li class="library-nakshatra library-nakshatra--live"><a class="library-nakshatra__link" href="<?php echo esc_url( get_permalink( $live_children[ $slug ] ) ); ?>"><?php echo $inner; // phpcs:ignore ?><em class="library-nakshatra__read">Read the article</em></a></li>
+						<li class="lx-on"><a href="<?php echo esc_url( get_permalink( $live_children[ $slug ] ) ); ?>"><?php echo $inner; // phpcs:ignore ?><em>Read the article</em></a></li>
+					<?php elseif ( in_array( $slug, $soon, true ) ) : ?>
+						<li class="lx-soon"><?php echo $inner; // phpcs:ignore ?><em>Coming soon</em></li>
 					<?php else : ?>
-						<li class="library-nakshatra"><?php echo $inner; // phpcs:ignore ?></li>
+						<li><?php echo $inner; // phpcs:ignore ?></li>
 					<?php endif; ?>
 				<?php endforeach; ?>
 			</ol>
-			<p class="library-nakshatras__note">Under each name: its number and its deity. A gold frame marks a mansion whose article is already in the Library.</p>
-		</div>
+			<p class="lx-note">Under each name: its number and its deity.</p>
+		</div></div>
 	</section>
 
 	<?php
+	// The stories: myths that carry a story text for this block.
 	$stories = array_values( array_filter( $oldest_first, static function ( $card ) {
-		return in_array( 'myths', $card['topics'], true );
+		return in_array( 'myths', $card['topics'], true ) && '' !== trim( (string) get_post_meta( $card['id'], 'lib_story_text', true ) );
 	} ) );
 	if ( $stories ) :
 		?>
-		<section class="library-section library-section--light library-section--compact" id="sacred-stories" aria-labelledby="stories-title">
-			<div class="library-container">
-				<div class="library-head"><span class="library-deva library-head__deva" lang="sa">कथा</span><small class="library-head__gloss">Katha, story</small><h2 class="library-head__title" id="stories-title">Myths &amp; Sacred <i>Stories</i></h2><p class="library-head__intro">The narratives the tradition tells about the grahas, the stars and the measures of time, and what Jyotisha takes from them.</p></div>
-				<div class="library-stories">
+		<section class="c-sec c-light lx-sec" id="sacred-stories" aria-labelledby="myth-h">
+			<div class="c-jy-mid lx-vmid"><div class="wrap lx-fr">
+				<?php echo oac_lx_head( 'कथा', 'Katha, story', 'Myths &amp; Sacred <i>Stories</i>', 'myth-h', 'The narratives the tradition tells about the grahas, the stars and the measures of time, and what Jyotisha takes from them.' ); // phpcs:ignore ?>
+				<div class="lx-stories">
 					<?php foreach ( $stories as $card ) : ?>
-						<a class="library-story<?php echo $card['mine'] ? ' library-story--mine' : ''; ?>" href="<?php echo esc_url( $card['url'] ); ?>">
-							<div class="library-story__figure"><?php echo oac_library_arch( $card['image'] ); // phpcs:ignore ?><div class="library-sill"></div></div>
-							<div class="library-story__body">
-								<small class="library-story__source"><?php echo esc_html( get_post_meta( $card['id'], 'lib_story_source', true ) ?: 'Myths & Sacred Stories' ); ?></small>
-								<h3 class="library-story__title"><?php echo esc_html( $card['title'] ); ?></h3>
-								<span class="library-deva library-story__deva" lang="sa"><?php echo esc_html( get_post_meta( $card['id'], 'lib_title_deva', true ) ); ?></span>
-								<p class="library-story__text"><?php echo esc_html( wp_strip_all_tags( get_post_meta( $card['id'], 'lib_story_text', true ) ?: $card['excerpt'] ) ); ?></p>
-								<div class="library-card__meta"><span class="library-card__level"><?php echo esc_html( $card['levelLine'] ); ?></span><?php echo oac_library_badge( $card ); // phpcs:ignore ?></div>
+						<a class="lx-story<?php echo $card['mine'] ? ' lx-has' : ''; ?>" href="<?php echo esc_url( $card['url'] ); ?>" data-level="<?php echo esc_attr( implode( ' ', $card['levels'] ) ); ?>">
+							<div class="lx-sfig"><?php echo oac_lx_arch( $card['image'] ); // phpcs:ignore ?><div class="c-sill"></div></div>
+							<div class="lx-stx">
+								<small><?php echo esc_html( get_post_meta( $card['id'], 'lib_story_source', true ) ?: 'Myths & Sacred Stories' ); ?></small>
+								<h3><?php echo esc_html( $card['title'] ); ?></h3>
+								<span class="deva" lang="sa"><?php echo esc_html( get_post_meta( $card['id'], 'lib_title_deva', true ) ); ?></span>
+								<p><?php echo esc_html( wp_strip_all_tags( get_post_meta( $card['id'], 'lib_story_text', true ) ) ); ?></p>
+								<?php echo oac_lx_meta( $card ); // phpcs:ignore ?>
 							</div>
 						</a>
 					<?php endforeach; ?>
 				</div>
-			</div>
+			</div></div>
 		</section>
 	<?php endif; ?>
 
-	<?php
-	$catalogue = array(
-		'cards' => $cards,
-		'topics' => array_map( static function ( $topic ) {
-			return array( 'slug' => $topic->slug, 'name' => html_entity_decode( $topic->name ) );
-		}, $topics ),
-		'courses' => array_map( static function ( $level, $course ) {
-			return array( 'level' => $level, 'name' => $course[1] );
-		}, array_keys( $courses ), $courses ),
-	);
-	?>
-	<section class="library-section library-section--light library-section--compact library-catalogue" id="all" aria-labelledby="all-title">
-		<div class="library-container">
-			<div class="library-head"><span class="library-deva library-head__deva" lang="sa">ग्रन्थ</span><small class="library-head__gloss">Grantha, a written work</small><h2 class="library-head__title" id="all-title">All <i>Articles</i></h2></div>
-			<script type="application/json" id="library-catalogue-data"><?php echo wp_json_encode( $catalogue, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE ); ?></script>
-			<div id="library-catalogue">
-				<?php /* Server copy for readers without JavaScript and for search engines; React replaces it. */ ?>
-				<ul class="library-grid"><?php foreach ( $cards as $card ) { echo oac_library_card_html( $card ); } // phpcs:ignore ?></ul>
-				<p class="library-catalogue__count"><?php echo esc_html( count( $cards ) . ( 1 === count( $cards ) ? ' article' : ' articles' ) ); ?></p>
+	<section class="c-sec c-light lx-sec lx-cat" id="all" aria-labelledby="all-h">
+		<div class="c-jy-mid lx-vmid"><div class="wrap lx-fr">
+			<?php echo oac_lx_head( 'ग्रन्थ', 'Grantha, a written work', 'All <i>Articles</i>', 'all-h' ); // phpcs:ignore ?>
+			<div class="lx-tools">
+				<label class="lx-search"><span class="vh">Search articles and Sanskrit terms</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg><input type="search" placeholder="Search by title or term: Lagna, Rahu, Tithi…" autocomplete="off"></label>
+				<label class="lx-sort"><span>Sort</span><select><option value="new">Newest first</option><option value="az">A to Z</option></select></label>
 			</div>
-		</div>
+			<div class="lx-filters" role="group" aria-label="Filter the articles">
+				<div class="lx-frow"><span class="lx-fl">Topic</span><button type="button" class="lx-chip on" data-f="topic" data-v="" aria-pressed="true">All topics</button><?php foreach ( $topics as $topic ) : ?><button type="button" class="lx-chip" data-f="topic" data-v="<?php echo esc_attr( $topic->slug ); ?>" aria-pressed="false"><?php echo esc_html( html_entity_decode( $topic->name ) ); ?></button><?php endforeach; ?></div>
+				<div class="lx-frow"><span class="lx-fl">Course</span><button type="button" class="lx-chip on" data-f="level" data-v="" aria-pressed="true">All courses</button><?php foreach ( $courses as $level => $course ) : ?><button type="button" class="lx-chip" data-f="level" data-v="<?php echo (int) $level; ?>" aria-pressed="false"><?php echo esc_html( $course[1] ); ?></button><?php endforeach; ?></div>
+				<div class="lx-frow"><span class="lx-fl">Access</span><button type="button" class="lx-chip on" data-f="access" data-v="" aria-pressed="true">All</button><button type="button" class="lx-chip" data-f="access" data-v="free" aria-pressed="false">Free to Read</button><button type="button" class="lx-chip" data-f="access" data-v="course" aria-pressed="false">Included with a course</button></div>
+			</div>
+			<p class="lx-count" aria-live="polite"><?php echo esc_html( count( $cards ) . ( 1 === count( $cards ) ? ' article' : ' articles' ) ); ?></p>
+			<ul class="lx-grid lx-g3 lx-all"><?php foreach ( $cards as $card ) { echo oac_lx_card( $card ); } // phpcs:ignore ?></ul>
+			<p class="lx-none" hidden>No article matches yet. Try another word or clear the filters.</p>
+		</div></div>
 	</section>
 
-	<section class="library-cta" aria-labelledby="cta-title">
-		<div class="library-container library-cta__inner">
-			<div>
-				<h2 class="library-cta__title" id="cta-title">Turn Knowledge into <i>Understanding</i></h2>
-				<p class="library-cta__text">Go beyond reading about Jyotisha. Learn its principles, master its classical methods and develop the skills to interpret horoscopes with depth and precision.</p>
-				<?php $first = oac_library_course_card( 1 ); ?>
-				<a class="library-button library-button--light library-cta__button" href="<?php echo esc_url( $first ? $first['url'] : home_url( '/courses/' ) ); ?>">Explore Our Courses</a>
-			</div>
-			<ul class="library-cta__courses">
-				<?php foreach ( array_keys( $courses ) as $level ) : $card = oac_library_course_card( $level ); if ( ! $card ) { continue; } ?>
-					<li><a class="library-cta__course" href="<?php echo esc_url( $card['url'] ); ?>"><small class="library-cta__level">Level <?php echo (int) $level; ?></small><b class="library-cta__name"><?php echo esc_html( $card['title'] ); ?></b><span class="library-cta__price"><?php echo esc_html( $card['price_live'] ); ?></span></a></li>
-				<?php endforeach; ?>
-			</ul>
-		</div>
-	</section>
+	<?php echo oac_lx_courses(); // phpcs:ignore ?>
 </main>
 <?php
 get_footer();

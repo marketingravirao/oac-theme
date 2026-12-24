@@ -23,6 +23,32 @@ function oac_library_seed_topics() {
 	);
 }
 
+/**
+ * Rubric pages (/knowledge-library/<topic>/): the intro line under the title (also the meta description)
+ * and the figure of the topic card. The intro can be changed on the topic's edit screen (“Intro”).
+ */
+function oac_library_topic_extras() {
+	return array(
+		'foundations' => array( 'The building blocks in which every chart is written: the twelve rashis, the nine grahas and the twelve bhavas, and the principles that join them.', 'about/niche-1.webp' ),
+		'celestial-wisdom' => array( 'The real sky behind the horoscope: the ecliptic, the movement of the grahas, the measures of time and the astronomy on which every calculation of Jyotisha rests.', 'about/niche-3.webp' ),
+		'nakshatras' => array( 'The twenty-seven mansions of the Moon, each with its stars, its deity and its ruling graha. Begin with the overview, then read the mansions one by one.', 'library/niche-2.webp' ),
+		'myths' => array( 'The stories the Vedas and the Puranas tell about the Moon, the grahas and the hours of the day, and what Jyotisha keeps from each of them.', 'about/niche-6.webp' ),
+		'art-of-prediction' => array( 'Phalita Jyotisha, the predictive side of the science: the dashas that time events, the divisional charts, the transits and the classical methods of judging a chart.', 'library/niche-4.webp' ),
+		'branches' => array( 'The specialised fields of Jyotisha, beginning with the Panchanga and the choice of the right moment for an important beginning.', 'library/niche-5.webp' ),
+		'path-of-the-astrologer' => array( 'What it means to be a Daivajna: the knowledge, the responsibility and the qualities the tradition asks of an astrologer.', 'about/niche-deepa.webp' ),
+		'texts-sages-tradition' => array( 'The classical texts, the sages and the lineage through which Jyotisha has been handed down.', 'niche-8.webp' ),
+		'language-of-jyotisha' => array( 'The Sanskrit words of Jyotisha, what they mean and the ideas they carry.', 'niche-10.webp' ),
+	);
+}
+
+/**
+ * Nakshatras whose single article is being written: their tile says “Coming soon” (no link)
+ * until the article is published. Slugs as in oac_library_nakshatras().
+ */
+function oac_library_nakshatras_soon() {
+	return array( 'ashwini', 'bharani', 'krittika', 'rohini', 'mrigashira', 'ardra', 'jyeshtha' );
+}
+
 /** URL sections: /knowledge-library/<section>/<article>/. */
 function oac_library_seed_sections() {
 	return array(

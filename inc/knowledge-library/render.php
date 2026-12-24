@@ -33,6 +33,10 @@ function oac_library_resolve( $href ) {
 	if ( '' === $rest ) {
 		return $cache[ $href ] = array( 'post' => null, 'url' => oac_library_home_url() . $fragment, 'home' => true );
 	}
+	if ( in_array( $rest, oac_library_rubric_slugs(), true ) ) {
+		// A rubric page: always live.
+		return $cache[ $href ] = array( 'post' => null, 'url' => oac_library_topic_url( $rest ) . $fragment, 'home' => true );
+	}
 	$segments = explode( '/', $rest );
 	$post = null;
 	if ( count( $segments ) > 1 ) {

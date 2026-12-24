@@ -26,7 +26,7 @@ while ( have_posts() ) :
 
 	$crumbs = array( array( 'Home', home_url( '/' ) ), array( 'Knowledge Library', oac_library_home_url() ) );
 	if ( $topic ) {
-		$crumbs[] = array( html_entity_decode( $topic->name ), oac_library_home_url( $topic->slug ) );
+		$crumbs[] = array( html_entity_decode( $topic->name ), oac_library_topic_url( $topic ) );
 	}
 	foreach ( array_reverse( get_post_ancestors( $article ) ) as $ancestor ) {
 		if ( oac_library_is_live( $ancestor ) ) {
@@ -48,6 +48,11 @@ while ( have_posts() ) :
 		$links[] = array( 'Key terms ↓', '#terms' );
 	}
 	$header = $meta( 'lib_header' );
+	// Contents in the hero band. Sections past the preview point a guest to the locked panel.
+	$nav = array();
+	foreach ( $toc as $i => $entry ) {
+		$nav[] = array( $entry['label'], ( $can_read || 0 === $i ) ? '#' . $entry['anchor'] : '#members' );
+	}
 	?>
 	<main id="main" class="library library--article">
 		<?php
@@ -55,7 +60,7 @@ while ( have_posts() ) :
 			'crumbs' => $crumbs,
 			'deva' => $topic ? get_term_meta( $topic->term_id, 'lib_deva', true ) : '',
 			'eyebrow' => $topic ? html_entity_decode( $topic->name ) : '',
-			'eyebrow_url' => $topic ? oac_library_home_url( $topic->slug ) : '',
+			'eyebrow_url' => $topic ? oac_library_topic_url( $topic ) : '',
 			'title' => get_the_title(),
 			'subtitle' => $meta( 'lib_subtitle' ),
 			'title_deva' => $meta( 'lib_title_deva' ),
@@ -72,14 +77,9 @@ while ( have_posts() ) :
 			'plaque_deva' => $meta( 'lib_plaque_deva' ),
 			'plaque_text' => $meta( 'lib_plaque_text' ),
 			'label' => $meta( 'lib_header_label' ),
+			'nav' => $nav,
 		) );
 		?>
-
-		<?php if ( count( $toc ) > 1 ) : ?>
-			<nav class="library-toc" aria-label="In this article"><div class="library-container library-toc__inner"><span class="library-deva library-toc__deva" lang="sa">विषय</span><ol class="library-toc__list">
-				<?php foreach ( $toc as $entry ) : ?><li class="library-toc__item"><a class="library-toc__link" href="#<?php echo esc_attr( $entry['anchor'] ); ?>"><?php echo esc_html( $entry['label'] ); ?></a></li><?php endforeach; ?>
-			</ol></div></nav>
-		<?php endif; ?>
 
 		<?php echo oac_library_render_part( $parts['myth'] ); // phpcs:ignore WordPress.Security.EscapeOutput -- block output ?>
 
@@ -90,7 +90,7 @@ while ( have_posts() ) :
 					<article class="library-text">
 						<?php echo oac_library_render_body( $parts['body'], ! $can_read ); // phpcs:ignore WordPress.Security.EscapeOutput -- block output ?>
 						<?php if ( ! $can_read ) : ?>
-							<div class="library-locked library-text__members">
+							<div class="library-locked library-text__members" id="members">
 								<span class="library-deva library-locked__deva" lang="sa">अध्ययन</span>
 								<h2 class="library-locked__title">Included with the course</h2>
 								<p class="library-locked__text">
@@ -110,6 +110,7 @@ while ( have_posts() ) :
 								</div>
 							</div>
 						<?php endif; ?>
+						<p class="library-copy"><small>© <?php echo esc_html( gmdate( 'Y' ) ); ?> Online Astrology Classes. This article and our original illustrations may not be reproduced without written permission. Short quotations with a link to this page are welcome. Images from other sources are credited separately.</small></p>
 					</article>
 				</div>
 				<?php echo oac_library_render_part( $parts['invite'] ); // phpcs:ignore WordPress.Security.EscapeOutput -- block output ?>

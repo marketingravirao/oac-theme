@@ -112,6 +112,7 @@ function oac_library_term_fields() {
 			'lib_deva' => 'Devanagari (e.g. खगोल)',
 			'lib_gloss' => 'Gloss (e.g. Khagola, the celestial sphere)',
 			'lib_order' => 'Order on the Library home',
+			'lib_intro' => 'Intro on the topic page (also its meta description)',
 		),
 		'library_course' => array(
 			'lib_level' => 'Level (1–4)',
@@ -260,16 +261,25 @@ function oac_library_sanitize_svg( $value ) {
 
 /* ---------- URLs ---------- */
 
+/** Slugs of the topics that have a rubric page (/knowledge-library/<topic>/). */
+function oac_library_rubric_slugs() {
+	return array_keys( oac_library_topic_extras() );
+}
+
 function oac_library_rewrite_rules() {
 	$base = OAC_LIBRARY_BASE;
 	add_rewrite_rule( '^' . $base . '/?$', 'index.php?post_type=' . OAC_LIBRARY_TYPE, 'top' );
+	// Rubric pages come before the article rules: /knowledge-library/foundations/ is the Foundations topic,
+	// the Foundations article stays at /knowledge-library/disciplines/foundations/.
+	$rubrics = implode( '|', array_map( 'preg_quote', oac_library_rubric_slugs() ) );
+	add_rewrite_rule( '^' . $base . '/(' . $rubrics . ')/?$', 'index.php?oac_library_rubric=$matches[1]', 'top' );
 	add_rewrite_rule( '^' . $base . '/[^/]+/(.+?)/?$', 'index.php?' . OAC_LIBRARY_TYPE . '=$matches[1]', 'top' );
 	add_rewrite_rule( '^' . $base . '/([^/]+)/?$', 'index.php?' . OAC_LIBRARY_TYPE . '=$matches[1]', 'top' );
 }
 add_action( 'init', 'oac_library_rewrite_rules', 10 );
 
 function oac_library_maybe_flush_rules() {
-	$version = 'library-1';
+	$version = 'library-2';
 	if ( get_option( 'oac_library_rewrite' ) !== $version ) {
 		flush_rewrite_rules( false );
 		update_option( 'oac_library_rewrite', $version );
@@ -304,6 +314,93 @@ add_filter( 'post_type_archive_link', 'oac_library_archive_link', 10, 2 );
 function oac_library_home_url( $hash = '' ) {
 	return home_url( user_trailingslashit( OAC_LIBRARY_BASE ) ) . ( $hash ? '#' . $hash : '' );
 }
+
+function oac_library_query_vars( $vars ) {
+	$vars[] = 'oac_library_rubric';
+	return $vars;
+}
+add_filter( 'query_vars', 'oac_library_query_vars' );
+
+/** The address of a topic's rubric page; the Library home filter when the topic has none. */
+function oac_library_topic_url( $topic ) {
+	$slug = is_object( $topic ) ? $topic->slug : (string) $topic;
+	if ( in_array( $slug, oac_library_rubric_slugs(), true ) ) {
+		return home_url( user_trailingslashit( OAC_LIBRARY_BASE . '/' . $slug ) );
+	}
+	return oac_library_home_url( $slug );
+}
+
+/** The topic term of the rubric page being viewed, or null. */
+function oac_library_current_rubric() {
+	$slug = get_query_var( 'oac_library_rubric' );
+	if ( ! $slug || ! in_array( $slug, oac_library_rubric_slugs(), true ) ) {
+		return null;
+	}
+	$term = get_term_by( 'slug', $slug, 'library_topic' );
+	return $term && ! is_wp_error( $term ) ? $term : null;
+}
+
+function oac_library_is_rubric() {
+	return (bool) oac_library_current_rubric();
+}
+
+/** Intro line of a topic: the term field, or the text from the design. */
+function oac_library_topic_intro( $topic ) {
+	$intro = trim( (string) get_term_meta( $topic->term_id, 'lib_intro', true ) );
+	if ( '' === $intro ) {
+		$intro = oac_library_topic_extras()[ $topic->slug ][0] ?? $topic->description;
+	}
+	return $intro;
+}
+
+/** Figure of a topic card (theme artwork). */
+function oac_library_topic_image( $topic ) {
+	$file = oac_library_topic_extras()[ $topic->slug ][1] ?? '';
+	return $file ? get_theme_file_uri( '/assets/images/' . $file ) : '';
+}
+
+/** Published articles of a topic (main or secondary), newest first. */
+function oac_library_topic_articles( $topic ) {
+	return get_posts( array(
+		'post_type' => OAC_LIBRARY_TYPE,
+		'post_status' => 'publish',
+		'has_password' => false,
+		'numberposts' => -1,
+		'orderby' => array( 'date' => 'DESC', 'ID' => 'DESC' ),
+		'tax_query' => array( array( 'taxonomy' => 'library_topic', 'field' => 'term_id', 'terms' => $topic->term_id ) ),
+	) );
+}
+
+/** A rubric request renders the rubric template (a 404 if the topic is gone). */
+function oac_library_rubric_template( $template ) {
+	if ( ! get_query_var( 'oac_library_rubric' ) ) {
+		return $template;
+	}
+	if ( ! oac_library_is_rubric() ) {
+		global $wp_query;
+		$wp_query->set_404();
+		status_header( 404 );
+		return get_404_template();
+	}
+	return get_theme_file_path( 'library-rubric.php' );
+}
+add_filter( 'template_include', 'oac_library_rubric_template' );
+
+/** A rubric page is a real page: the main query loads nothing, and WordPress does not call it a 404. */
+function oac_library_rubric_query( $query ) {
+	if ( ! is_admin() && $query->is_main_query() && $query->get( 'oac_library_rubric' ) ) {
+		$query->set( 'posts_per_page', 1 );
+		$query->set( 'no_found_rows', true );
+		$query->set( 'post_type', OAC_LIBRARY_TYPE );
+		$query->is_home = false;
+	}
+}
+add_action( 'pre_get_posts', 'oac_library_rubric_query' );
+
+function oac_library_rubric_not_404( $preempt, $query ) {
+	return $query->get( 'oac_library_rubric' ) && oac_library_is_rubric() ? true : $preempt;
+}
+add_filter( 'pre_handle_404', 'oac_library_rubric_not_404', 10, 2 );
 
 /** One address per article: a wrong or missing section redirects to the real one. */
 function oac_library_canonical_redirect() {

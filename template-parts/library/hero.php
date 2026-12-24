@@ -11,7 +11,7 @@ $h = wp_parse_args( $args, array(
 	'crumbs' => array(), 'deva' => '', 'eyebrow' => '', 'eyebrow_url' => '', 'title' => '', 'subtitle' => '',
 	'title_deva' => '', 'lead' => '', 'lead2' => '', 'access' => '', 'marks' => array(), 'links' => array(),
 	'window' => 'sky', 'svg' => '', 'position' => '', 'image' => '', 'image_position' => '', 'labels' => array(),
-	'credit' => '', 'plaque_deva' => '', 'plaque_text' => '', 'label' => '',
+	'credit' => '', 'plaque_deva' => '', 'plaque_text' => '', 'label' => '', 'nav' => array(),
 ) );
 $window_class = 'photo' === $h['window'] && $h['image'] ? 'library-hero__figure--photo' : ( $h['svg'] ? 'library-hero__figure--diagram' : 'library-hero__figure--sky' );
 ?>
@@ -58,5 +58,11 @@ $window_class = 'photo' === $h['window'] && $h['image'] ? 'library-hero__figure-
 			</div>
 		</div>
 	</div>
-	<div class="library-hero__band"></div>
+	<?php if ( count( $h['nav'] ) > 1 ) : ?>
+		<nav class="library-hero__band library-hero__band--nav" aria-label="In this article"><div class="library-hero__jump"><ul class="library-hero__jump-list">
+			<?php foreach ( $h['nav'] as $item ) : ?><li class="library-hero__jump-item"><a class="library-hero__jump-link" href="<?php echo esc_attr( $item[1] ); ?>"><?php echo esc_html( $item[0] ); ?></a></li><?php endforeach; ?>
+		</ul></div></nav>
+	<?php else : ?>
+		<div class="library-hero__band"></div>
+	<?php endif; ?>
 </section>

@@ -121,7 +121,7 @@ add_filter( 'the_content_feed', 'oac_library_feed_guard', 99 );
 
 /** Signed-in students with at least one course get the student state on Library pages. */
 function oac_library_body_class( $classes ) {
-	if ( is_post_type_archive( OAC_LIBRARY_TYPE ) || is_singular( OAC_LIBRARY_TYPE ) ) {
+	if ( is_post_type_archive( OAC_LIBRARY_TYPE ) || is_singular( OAC_LIBRARY_TYPE ) || oac_library_is_rubric() ) {
 		$classes[] = 'library-body';
 		$classes[] = oac_library_student_levels() ? 'library-body--student' : 'library-body--guest';
 	}
