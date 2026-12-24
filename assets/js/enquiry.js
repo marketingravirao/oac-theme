@@ -19,7 +19,8 @@
 			const data = new FormData(form);
 			data.set('oac_ajax', '1');
 			try {
-				const response = await fetch(form.action, { method: 'POST', body: data, credentials: 'same-origin' });
+				// Not form.action: the hidden field named "action" shadows that property.
+				const response = await fetch(form.getAttribute('action'), { method: 'POST', body: data, credentials: 'same-origin' });
 				const reply = await response.json().catch(() => null);
 				if (reply?.success) {
 					form.reset();
