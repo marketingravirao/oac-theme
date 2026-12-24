@@ -241,7 +241,8 @@
 .library-sources-fold[open] .library-sources-fold__close { display: inline; }
 .library-sources-fold .library-sources { text-align: left; margin-top: 28px; }
 .library-copy { margin: 26px 0 0; padding-top: 16px; border-top: 1px solid rgba(176, 138, 69, .45); text-align: center; color: var(--inkm); line-height: 1.55; }
-.library-copy small { font-size: 14px; }
+.library-copy small { font-size: 14px; line-height: 1.55; }
+.library-text .library-copy { font-size: 14px; line-height: 1.55; }
 .library-sources { margin-top: clamp(52px, 5vw, 72px); padding-top: 22px; border-top: 1px solid rgba(122, 90, 38, .35); }
 .library-sources__title { font: italic 400 22px var(--serif); color: var(--brassD); }
 .library-sources ul, .library-sources ol { margin-top: 10px; }

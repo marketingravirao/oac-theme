@@ -391,3 +391,6 @@
 .lx-page .lx-vmid>.wrap{max-width:1240px;margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
 .lx-page .lx-vmid>.lx-fr::before{left:var(--pad);right:var(--pad)}
 .lx-page [id]{scroll-margin-top:96px}
+
+/* Theme fixes on top of the generated rules (keep when regenerating). */
+.lx-page .lx-prep p{color:#E9E3D9}
