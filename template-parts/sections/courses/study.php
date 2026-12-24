@@ -7,6 +7,16 @@ $course = $args['course'];
 $reference_price = $course['price'];
 $course['price'] = oac_study_price( $course_id, $reference_price, false );
 $course['tax_label'] = oac_study_tax( $course_id );
+// The FAQ states the Complete Path total as the sum of the four fallback prices in path.json.
+// Print the live total instead, as long as all four levels are on sale.
+$complete = oac_complete_path();
+$path_total = array_sum( array_map( static function ( $card ) {
+	return (int) preg_replace( '/\D/', '', $card['price'] );
+}, oac_learning_path() ) );
+$price_swaps = array( $reference_price => $course['price'] );
+if ( 4 === count( $complete['ids'] ) ) {
+	$price_swaps[ oac_format_inr( $path_total * 100 ) ] = oac_format_inr( $complete['total_minor'] );
+}
 ?>
 <div class="oac-study">
 <main id="course-page" class="c-std<?php echo $course['gold'] ? ' gold-lessons' : ''; ?>">
@@ -181,7 +191,7 @@ $course['tax_label'] = oac_study_tax( $course_id );
     <div class="c-center"><span class="deva" lang="sa">प्रश्न</span><?php oac_study_label( $course, 'प्रश्न' ); ?><h2>Frequently Asked <i>Questions</i></h2></div>
     <dl>
       <?php foreach ( $course['faq'] as list( $question, $answer ) ) : ?>
-        <div><dt><?php echo esc_html( $question ); ?></dt><dd><?php echo wp_kses_post( str_replace( $reference_price, $course['price'], $answer ) ); ?></dd></div>
+        <div><dt><?php echo esc_html( $question ); ?></dt><dd><?php echo wp_kses_post( strtr( $answer, $price_swaps ) ); ?></dd></div>
       <?php endforeach; ?>
     </dl>
 

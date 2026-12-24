@@ -170,14 +170,15 @@ function oac_course_cost( $id ) {
 	return '<span class="oac-course-price">' . $price . ( $tax ? ' <small class="oac-tax-note">' . esc_html( $tax ) . '</small>' : '' ) . '</span>';
 }
 
-function oac_course_action( $post_id, $label = '' ) {
+/** $class: the button's classes; the Our Courses page passes 'btn' alone for its rectangular buttons. */
+function oac_course_action( $post_id, $label = '', $class = 'button button--coral btn' ) {
 	$data = oac_course_data( $post_id );
 	$status = $data ? \OAC\Commerce\Account::course_status( $post_id ) : '';
 	if ( 'owned' === $status ) {
-		return '<a class="button button--coral btn" href="https://mycourses.onlineastrologyclasses.com">' . esc_html__( 'Continue Learning', 'oac-theme' ) . '</a>';
+		return '<a class="' . esc_attr( $class ) . '" href="https://mycourses.onlineastrologyclasses.com">' . esc_html__( 'Continue Learning', 'oac-theme' ) . '</a>';
 	}
 	if ( empty( $data['available'] ) || 'review' === $status ) {
 		return '<span class="course-status">' . esc_html( 'review' === $status ? __( 'Enrollment under review', 'oac-theme' ) : __( 'Enrollment unavailable', 'oac-theme' ) ) . '</span>';
 	}
-	return '<a class="button button--coral btn" data-course-cart="' . esc_attr( $post_id ) . '" href="' . esc_url( add_query_arg( 'oac_post', $post_id, home_url( '/cart/' ) ) ) . '">' . esc_html( $label ?: __( 'Add to Cart', 'oac-theme' ) ) . '</a>';
+	return '<a class="' . esc_attr( $class ) . '" data-course-cart="' . esc_attr( $post_id ) . '" href="' . esc_url( add_query_arg( 'oac_post', $post_id, home_url( '/cart/' ) ) ) . '">' . esc_html( $label ?: __( 'Add to Cart', 'oac-theme' ) ) . '</a>';
 }
