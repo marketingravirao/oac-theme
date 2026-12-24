@@ -1346,6 +1346,14 @@ h2 {
     color: var(--oac-night);
 }
 
+/* The bar is cream now: the old pale hover colour (top of this file) was for the navy bar. */
+.contact-bar a:hover,
+.contact-bar a:focus-visible,
+.contact-bar a:hover i,
+.contact-bar a:focus-visible i {
+    color: var(--oac-red);
+}
+
 .contact-bar__link i {
     font-size: 0.875rem;
 }

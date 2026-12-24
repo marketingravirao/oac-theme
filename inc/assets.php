@@ -116,7 +116,8 @@ function oac_enqueue_assets() {
 		wp_enqueue_script( 'oac-faq-accordion', get_theme_file_uri( $faq_script ), array(), oac_asset_version( $faq_script ), true );
 		wp_script_add_data( 'oac-faq-accordion', 'strategy', 'defer' );
 	}
-	if ( ! $is_home && ! $is_contact && ! $is_affiliates && ! $is_thank_you && ! $is_courses && ! $is_blogs ) {
+	// The contact page has no animations, so it does not load GSAP.
+	if ( ! $is_home && ! $is_affiliates && ! $is_thank_you && ! $is_courses && ! $is_blogs ) {
 		return;
 	}
 
