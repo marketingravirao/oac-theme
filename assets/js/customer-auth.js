@@ -206,7 +206,7 @@
 		message('Verifying your email…');
 		let data;
 		try {
-			data = await request('verify', {email, code: verify.elements.code.value.trim()});
+			data = await request('verify', {email, code: verify.elements.code.value.trim(), intent: origin === register ? 'register' : 'signin'});
 			if (!data.authenticated) throw Error('Sign-in could not be confirmed. Please try again.');
 		} catch (error) {
 			setBusy(false);
