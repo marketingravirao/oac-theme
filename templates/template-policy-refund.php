@@ -163,7 +163,7 @@ get_header();
 
           <span class="oac-refund-title">
             <i class="fa-solid fa-users legal-policy__section-icon" aria-hidden="true"></i>
-            Community Moderation & Affiliate Payments
+            Community Moderation
           </span>
           <i class="fa-solid fa-chevron-down legal-policy__chevron" aria-hidden="true"></i>
         
@@ -173,10 +173,6 @@ get_header();
         <div class="oac-refund-body">
           <p>
             Online Astrology Classes reserves the right to moderate all community discussions and remove content that violates platform policies.
-          </p>
-          <p>
-            Affiliate commissions are processed <strong>30 days after a successful and non-refunded purchase</strong>.
-            Any refunded or disputed transaction will automatically void affiliate commissions.
           </p>
         </div>
       </div>
