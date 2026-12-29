@@ -646,7 +646,7 @@ h2 {
     background: radial-gradient(circle at 30% 107%, #FDF497 0%, #FDF497 5%, #FD5949 45%, #D6249F 60%, #285AEB 90%);
 }
 
-.contact-bar__social a[href*="wa.link"],
+.contact-bar__social a[href*="wa.me"],
 .contact-bar__social a[href*="whatsapp.com"] {
     color: #fff;
     background: #25D366;
@@ -669,7 +669,7 @@ h2 {
 }
 
 .contact-bar__social a[href*="instagram.com"]:hover,
-.contact-bar__social a[href*="wa.link"]:hover,
+.contact-bar__social a[href*="wa.me"]:hover,
 .contact-bar__social a[href*="whatsapp.com"]:hover,
 .contact-bar__social a[href*="linkedin.com"]:hover,
 .contact-bar__social a[href*="youtube.com"]:hover {
@@ -1373,7 +1373,7 @@ h2 {
 }
 
 .contact-bar__social a[href*="instagram.com"],
-.contact-bar__social a[href*="wa.link"],
+.contact-bar__social a[href*="wa.me"],
 .contact-bar__social a[href*="whatsapp.com"],
 .contact-bar__social a[href*="linkedin.com"],
 .contact-bar__social a[href*="youtube.com"] {

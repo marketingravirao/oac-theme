@@ -71,5 +71,18 @@ $shishumara = get_theme_file_uri( '/assets/images/shishumara.webp' );
       </div>
     </div>
   </div>
-  <div class="home-hero__band"></div>
+  <div class="home-hero__band home-band-nav">
+    <nav aria-label="On this page">
+      <ul>
+        <li><a href="#path">Courses</a></li>
+        <li><a href="#tradition">Disciplines</a></li>
+        <li><a href="#library">Library</a></li>
+        <li><a href="#teacher">Teacher</a></li>
+        <li><a href="#videos">Videos</a></li>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#certificate">Certificates</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
 </section>

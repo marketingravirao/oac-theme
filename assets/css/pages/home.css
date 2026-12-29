@@ -138,6 +138,18 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .home-hero__arch { position: absolute; left: calc(56px * var(--s)); top: calc(28px * var(--s)); width: 520px; height: 640px; transform: scale(var(--s)); transform-origin: 0 0; }
 .home-hero__arch img { max-width: none; }
 .home-hero__band { position: relative; z-index: 2; height: 48px; background: var(--band); }
+/* On-this-page links in the brass band: one centred row; on narrow screens it scrolls sideways. */
+.home-band-nav nav { height: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.home-band-nav nav::-webkit-scrollbar { display: none; }
+.home-band-nav ul { display: flex; align-items: center; width: max-content; min-width: 100%; height: 100%; margin: 0; padding: 0 var(--pad); justify-content: center; list-style: none; }
+.home-band-nav li { display: flex; align-items: center; flex: none; }
+.home-band-nav li + li::before { content: "+"; margin: 0 22px; color: var(--ink); opacity: .55; font-size: 12px; }
+.home-band-nav a { display: block; padding: 12px 0; font-family: var(--sans); font-size: 14px; font-weight: 600; line-height: 1; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.home-band-nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.home-band-nav a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+@media (max-width: 700px) { .home-band-nav li + li::before { margin: 0 14px; } }
+/* Keep section headings clear of the fixed header when a band link is followed. */
+.home-page section[id] { scroll-margin-top: 96px; }
 /* Shishumara, the celestial dolphin: beside the arch on wide screens, beside the buttons below 1180px */
 .home-hero__shishumara { height: auto; pointer-events: none; }
 .home-hero__shishumara--wide { position: absolute; z-index: 2; left: calc(-98px * var(--s)); top: calc(92px * var(--s)); width: calc(186px * var(--s)); filter: drop-shadow(0 12px 14px rgba(60, 40, 10, .22)); }

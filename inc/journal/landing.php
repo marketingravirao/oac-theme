@@ -204,6 +204,7 @@ function oac_journal_issue_fields() {
 		'jr_seo_title' => array( 'Search title', 'Title for search engines and sharing, without “| Jyotirmaya”. Default: the post title.', 'text' ),
 		'jr_description' => array( 'Search description', 'Meta description for search engines and sharing. Default: the excerpt.', 'text' ),
 		'jr_read_minutes' => array( 'Read time (minutes)', 'Leave empty to count it from the text.', 'number' ),
+		'jr_read_unit' => array( 'Read time: words after the number', 'In the line under the title, e.g. min film for a video news item. Default: min read.', 'text' ),
 		'jr_next' => array( 'Read Next', 'Optional: the addresses (slugs) of up to three articles, one per line, in order, e.g. sky-of-january-2027. Unpublished ones are skipped and the rest is filled automatically.', 'lines' ),
 		'jr_pin' => array( 'Latest Posts: first card', 'Enter 1 to show this article first in Latest Posts, ahead of newer articles. Empty: newest first.', 'number' ),
 		'jr_image_position' => array( 'Position of the header image', 'CSS object-position of the picture in the arch, e.g. 50% 60%. Default: 50% 40%.', 'text' ),
@@ -381,7 +382,47 @@ function oac_journal_landing_assets() {
 		$js = '/assets/js/journal.js';
 		wp_enqueue_script( 'oac-journal', get_theme_file_uri( $js ), array(), oac_asset_version( $js ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	}
+	if ( is_singular( OAC_JOURNAL_TYPE ) && oac_journal_is_news( get_queried_object() ) ) {
+		// School news (The Courtyard): its own design on top of the Journal post styles.
+		$news_css = '/assets/css/pages/news.css';
+		wp_enqueue_style( 'oac-journal-news', get_theme_file_uri( $news_css ), array( 'oac-journal-home' ), oac_asset_version( $news_css ) );
+		$news_js = '/assets/js/news.js';
+		wp_enqueue_script( 'oac-journal-news', get_theme_file_uri( $news_js ), array(), oac_asset_version( $news_js ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	}
 	wp_enqueue_style( 'oac-mockup-fonts', 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap', array(), null );
 }
 add_action( 'wp_enqueue_scripts', 'oac_journal_landing_assets', 21 );
+
+/** True for a post in the rubric The Courtyard (school news). */
+function oac_journal_is_news( $post ) {
+	$category = $post instanceof WP_Post ? oac_journal_primary_category( $post ) : null;
+	return $category && OAC_JOURNAL_NEWS === $category->slug;
+}
+
+/**
+ * The brass band of a school news post (before Read Next): the post's “Links in the brass band”
+ * field if filled; otherwise, in a longer news item, every H2 with an id in its reading column;
+ * otherwise every framed block of the post (a <section> with an id) with its title.
+ */
+function oac_journal_news_band( $post ) {
+	$post = get_post( $post );
+	if ( trim( (string) get_post_meta( $post->ID, 'jr_band', true ) ) ) {
+		return oac_journal_band( $post );
+	}
+	$content = (string) $post->post_content;
+	$band = array();
+	if ( preg_match( '~<article[^>]*class="[^"]*\bjr-art\b[^"]*"[^>]*>(.*?)</article>~is', $content, $article )
+		&& preg_match_all( '~<h2[^>]*\sid="([^"]+)"[^>]*>(.*?)</h2>~is', $article[1], $found, PREG_SET_ORDER ) ) {
+		foreach ( $found as $h2 ) {
+			$band[] = array( trim( wp_strip_all_tags( $h2[2] ) ), '#' . $h2[1] );
+		}
+		return $band;
+	}
+	if ( preg_match_all( '~<section[^>]*\sid="([^"]+)"[^>]*>.*?<h2[^>]*>(.*?)</h2>~is', $content, $found, PREG_SET_ORDER ) ) {
+		foreach ( $found as $section ) {
+			$band[] = array( trim( wp_strip_all_tags( $section[2] ) ), '#' . $section[1] );
+		}
+	}
+	return $band;
+}
 

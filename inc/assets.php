@@ -70,6 +70,11 @@ function oac_enqueue_assets() {
 		wp_enqueue_script( 'oac-affiliate-form', 'https://app.onlineastrologyclasses.com/js/form_embed.js', array(), null, true );
 		wp_script_add_data( 'oac-affiliate-form', 'strategy', 'defer' );
 	}
+	if ( is_404() ) {
+		// 404 page (404.php): every rule is scoped to .oac-service; images in assets/images/service/.
+		$service_css = '/assets/css/pages/service-pages.css';
+		wp_enqueue_style( 'oac-service-pages', get_theme_file_uri( $service_css ), array( 'oac-theme' ), oac_asset_version( $service_css ) );
+	}
 	if ( $is_thank_you ) {
 		$thank_you_css = '/assets/css/pages/thank-you.css';
 		wp_enqueue_style( 'oac-thank-you', get_theme_file_uri( $thank_you_css ), array( 'oac-theme' ), oac_asset_version( $thank_you_css ) );

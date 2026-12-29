@@ -1,0 +1,73 @@
+/* School news (The Courtyard) */
+.jn-sec .lx-hd{margin-bottom:clamp(36px,4vw,56px)}
+.jn-split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,4vw,64px);align-items:center;max-width:1040px;margin:0 auto}
+.jn-pic{margin:0;padding:10px;border:1px solid var(--brass);outline:1px solid rgba(176,138,69,.45);outline-offset:5px;background:#F6F2EA;border-radius:50% 50% 0 0/22% 22% 0 0;overflow:hidden}
+.jn-pic img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:50% 50% 0 0/20% 20% 0 0}
+.jn-txt{font:400 18px/1.72 var(--sans);color:var(--ink)}
+.jn-txt p{margin:0 0 1.1em}
+
+.jn-mis{font:italic 400 24px/1.35 var(--serif)!important;color:#8E6C35;border-left:2px solid var(--brass);padding-left:18px}
+.jn-ill{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;aspect-ratio:4/5;padding:24px;border-radius:50% 50% 0 0/20% 20% 0 0;background:repeating-linear-gradient(135deg,rgba(176,138,69,.08) 0 12px,transparent 12px 24px),linear-gradient(170deg,#1d4a48,#0f3b3a);color:#E2C27E;outline:2px dashed rgba(226,194,126,.7);outline-offset:-14px}
+.jn-ill span{font:600 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#F3DFA8}
+.jn-ill b{font:400 24px/1.2 var(--serif);color:#F6F2EA;max-width:16em}
+.jn-ill small{font:500 13px/1 var(--sans);color:#E2C27E;border:1px solid rgba(226,194,126,.6);padding:6px 10px}
+.jn-ill-hero{width:100%;height:100%;aspect-ratio:auto;border-radius:0}
+.jn-tabs{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,28px);max-width:1100px}
+.jn-tabs li{display:flex;flex-direction:column;align-items:center;text-align:center;padding:34px 22px 28px;background:#F6F2EA;border:1px solid var(--brass);outline:1px solid rgba(176,138,69,.45);outline-offset:4px;border-radius:120px 120px 0 0/60px 60px 0 0}
+.jn-num{display:flex;flex-direction:column;align-items:center;margin-bottom:12px}
+.jn-num .deva{font-size:34px;color:var(--red);line-height:1.1}.jn-num em{font:italic 400 14px var(--serif);color:#8E6C35}
+.jn-tabs h3{font:400 26px/1.15 var(--serif);color:var(--night);margin:0 0 12px}
+.jn-tabs p{font:400 15.5px/1.6 var(--sans);color:var(--inkm);margin:0 0 22px;flex:1}
+.btn-sm{padding:11px 20px;font-size:14px}
+.jn-begin{max-width:760px;margin:0 auto;text-align:center;font:400 18px/1.72 var(--sans)}
+.jn-begin p{margin:0 0 26px}
+.jn-copy{max-width:760px;margin:clamp(36px,4vw,52px) auto 0;padding-top:18px;border-top:1px solid rgba(176,138,69,.4);text-align:center;font:400 13px/1.6 var(--sans);color:var(--inkm)}
+.jn-film{max-width:1000px;margin:0 auto}.jn-win{margin-top:0}
+.jn-win .slot{position:relative;overflow:hidden;display:block;padding:0}
+.jn-win .slot img{display:block;width:100%;height:100%;object-fit:cover}
+.jn-win .c-play{margin:-46px 0 0 -46px}
+.jn-pts{list-style:none;margin:0 auto;padding:0;max-width:1000px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,26px);counter-reset:p}
+.jn-pts li{position:relative;padding:30px 24px 24px;background:#F6F2EA;border:1px solid var(--brass);outline:1px solid rgba(176,138,69,.45);outline-offset:4px}
+.jn-pts .deva{display:block;font-size:32px;color:var(--red);line-height:1;margin-bottom:12px}
+.jn-pts p{margin:0;font:400 16.5px/1.6 var(--sans);color:var(--ink)}
+.jn-photo{padding:10px}
+.jn-phw .ph-win{background:#0f3b3a}
+@media(max-width:980px){.jn-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.jn-pts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.jn-split{grid-template-columns:1fr}.jn-pic{max-width:360px;margin:0 auto}.jn-tabs,.jn-pts{grid-template-columns:1fr}.jn-txt{font-size:17px}.jn-mis{font-size:21px!important}}
+.lx-fr>.jn-pts,.lx-fr>.jn-tabs,.lx-fr>.jn-split,.lx-fr>.jn-film,.lx-fr>.jn-begin{margin-left:auto!important;margin-right:auto!important;width:100%}.jn-ill-hero{padding-left:34%}
+.lx-fr .jn-copy{margin-left:auto!important;margin-right:auto!important}@media(max-width:720px){.jn-win .c-play{width:60px;height:60px;margin:-30px 0 0 -30px}.jn-win .c-play b{border-left-width:14px;border-top-width:9px;border-bottom-width:9px}}
+.jn-txt p,.jn-begin p,.jn-pts p{color:var(--ink)!important}
+.jn-num{font:400 44px/1 var(--serif);color:var(--red);margin-bottom:14px}
+.jn-n{display:block;font:400 40px/1 var(--serif);color:var(--red);margin-bottom:12px}
+main .lx-fr{--ft:clamp(22px,2.6vw,34px)}
+.jn-plq{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.jn-plq b{font:400 30px/1.05 var(--serif)!important;color:#E2C27E!important}
+.jn-plq small{font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#F3DFA8}
+.jn-sample{display:inline-block;font:600 10.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#fff;background:#B83F2A;padding:4px 7px 3px;vertical-align:.2em;margin-right:4px}
+h1 .jn-sample,h2 .jn-sample{font-size:12px;vertical-align:.5em}
+.jn-sbar{max-width:780px;margin:0 auto 34px!important;padding:12px 18px;border:1px dashed #B83F2A;color:#B83F2A;font:500 14px/1.4 var(--sans);text-align:center;background:rgba(184,63,42,.05)}
+.jn-lead{font-size:20px;line-height:1.65}
+.jn-fig{background:var(--night)}
+.jn-ill-wide{aspect-ratio:16/9;border-radius:0;outline-offset:-10px}
+.jn-quote{margin:1.4em 0;padding:4px 0 4px 22px;border-left:2px solid var(--brass);font:italic 400 26px/1.35 var(--serif);color:#8E6C35}
+.jn-cta{text-align:center;margin-top:1.6em!important}
+.jr-art p{color:var(--ink)!important}.jr-art .jn-quote{color:#8E6C35}
+@media(max-width:760px){main .lx-fr::before{--ft:inherit}}
+.jr-art a.btn{color:var(--cream)!important;text-decoration:none!important}
+
+/* ---------- Added in the theme ----------
+   The film window (.c-win, .c-play, .c-sill, .c-wcap) is styled in the design's style.css, which
+   Journal posts do not load: its rules, scoped to the news film, and the real <video> in the window. */
+.jn-film .slot{display:flex;align-items:center;justify-content:center;text-align:center;font:500 12px/1.3 var(--sans)}
+.jn-film .c-win{position:relative;max-width:980px;margin:clamp(48px,5vw,72px) auto 0;padding:12px 12px 0;border:1px solid rgba(122,90,38,.45);border-bottom:0;border-radius:50% 50% 0 0/26% 26% 0 0}
+.jn-film .c-win .slot{width:100%;aspect-ratio:16/9;border-radius:50% 50% 0 0/25% 25% 0 0;background:linear-gradient(170deg,#1F2D5C,#111833);color:rgba(236,232,225,.6);font-size:13px;align-items:flex-end;padding-bottom:20px}
+.jn-film .c-play{position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-40px 0 0 -46px;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,#F3DFA8,#B08A45 60%,#7A5A26);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px rgba(215,180,108,.18),0 0 60px rgba(215,180,108,.45)}
+.jn-film .c-play b{width:0;height:0;border-left:20px solid #111833;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:6px}
+.jn-film .c-sill{position:relative;height:10px;max-width:1004px;margin:0 auto;background:linear-gradient(180deg,#C9A45E,#7A5A26);border-radius:2px;box-shadow:0 6px 14px -6px rgba(0,0,0,.6)}
+.jn-film .c-wcap{text-align:center;margin-top:20px;font:italic 400 19px var(--serif);color:var(--inkm)}
+.jn-film .jn-win{margin-top:0}
+.jn-film .jn-win .slot{display:block;padding:0}
+.jn-win .slot video{display:block;width:100%;height:100%;object-fit:cover;background:#111833}
+.jn-win.on .c-play{display:none}
+.jn-win.on .slot video{object-fit:contain}
+@media(max-width:720px){.jn-film .jn-win .c-play{width:60px;height:60px;margin:-30px 0 0 -30px}.jn-film .jn-win .c-play b{border-left-width:14px;border-top-width:9px;border-bottom-width:9px}}
