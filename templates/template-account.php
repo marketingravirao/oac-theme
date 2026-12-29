@@ -3,6 +3,7 @@ use OAC\Commerce\Account;
 use OAC\Commerce\Catalogue;
 use OAC\Commerce\Config;
 use OAC\Commerce\GHL_API;
+use OAC\Commerce\Profile;
 
 defined( 'ABSPATH' ) || exit;
 $view = get_query_var( 'oac_account_view', 'account' );
@@ -47,7 +48,11 @@ get_header();
 				<?php if ( null !== $index ) oac_course_illustration( 'level-' . ( $index + 1 ) ); ?>
 			</template>
 		<?php endforeach; ?>
-		<?php if ( ! $signed ) oac_account_auth_markup( 'cart' ); ?>
+		<?php
+		if ( ! $signed || ( class_exists( Profile::class ) && Account::customer( $user ) && ! Profile::complete( (int) $user->ID ) ) ) {
+			oac_account_auth_markup( 'cart' );
+		}
+		?>
 		<?php echo do_shortcode( '[oac_cart]' ); ?>
 	<?php elseif ( ! $signed ) : ?>
 		<div class="oac-box oac-login">
@@ -120,7 +125,15 @@ get_header();
 					</div>
 				<?php else : ?>
 					<form class="oac-box oac-auth-step" method="post" data-oac-profile>
-						<label>Display name<input name="name" type="text" required maxlength="60" autocomplete="name" value="<?php echo esc_attr( $name ); ?>"></label>
+						<?php if ( class_exists( Profile::class ) ) :
+							$details = Profile::get( (int) $user->ID );
+							if ( '' === $details['name'] ) $details['name'] = $name;
+							?>
+							<?php if ( ! Profile::complete( (int) $user->ID ) ) : ?><p>Complete your details to buy courses.</p><?php endif; ?>
+							<?php oac_account_profile_fields( $details ); ?>
+						<?php else : ?>
+							<label>Display name<input name="name" type="text" required maxlength="60" autocomplete="name" value="<?php echo esc_attr( $name ); ?>"></label>
+						<?php endif; ?>
 						<label>Sign-in email<input type="email" readonly value="<?php echo esc_attr( $user->user_email ); ?>"></label>
 						<p>Contact support to change the email linked to your courses.</p>
 						<button class="button button--coral" type="submit">Save changes</button>

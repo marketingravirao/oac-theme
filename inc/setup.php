@@ -106,10 +106,65 @@ function oac_redirect_short_contact() {
 }
 add_action( 'template_redirect', 'oac_redirect_short_contact' );
 
+/**
+ * URL of the page using a policy template, for links in forms.
+ */
+function oac_policy_url( $template, $fallback ) {
+	$pages = get_pages( array( 'meta_key' => '_wp_page_template', 'meta_value' => 'templates/' . $template, 'number' => 1 ) );
+	return $pages ? get_permalink( $pages[0] ) : home_url( $fallback );
+}
+
+/**
+ * Student detail fields shared by the sign-in details step and the profile page.
+ *
+ * @param array $profile Saved values from \OAC\Commerce\Profile::get().
+ */
+function oac_account_profile_fields( $profile ) {
+	$country = $profile['country'] ?: 'IN';
+	$privacy = get_privacy_policy_url() ?: oac_policy_url( 'template-policy-privacy.php', '/privacy-policy/' );
+	$terms = oac_policy_url( 'template-policy-terms.php', '/terms-and-conditions/' );
+	?>
+	<label><?php esc_html_e( 'Full name', 'oac-theme' ); ?>
+		<input type="text" name="name" autocomplete="name" required maxlength="120" value="<?php echo esc_attr( $profile['name'] ); ?>">
+	</label>
+	<label><?php esc_html_e( 'Country', 'oac-theme' ); ?>
+		<select name="country" autocomplete="country" required data-oac-country>
+			<?php foreach ( \OAC\Commerce\Profile::countries() as $code => $label ) : ?>
+				<option value="<?php echo esc_attr( $code ); ?>" <?php selected( $country, $code ); ?>><?php echo esc_html( $label ); ?></option>
+			<?php endforeach; ?>
+		</select>
+	</label>
+	<label data-oac-region <?php if ( 'IN' !== $country ) echo 'hidden'; ?>><?php esc_html_e( 'State or union territory', 'oac-theme' ); ?>
+		<select name="region" autocomplete="address-level1" <?php if ( 'IN' === $country ) echo 'required'; ?>>
+			<option value=""><?php esc_html_e( 'Choose…', 'oac-theme' ); ?></option>
+			<?php foreach ( \OAC\Commerce\Profile::regions() as $region ) : ?>
+				<option <?php selected( $profile['region'], $region ); ?>><?php echo esc_html( $region ); ?></option>
+			<?php endforeach; ?>
+		</select>
+	</label>
+	<label><?php esc_html_e( 'Mobile number (WhatsApp preferred)', 'oac-theme' ); ?>
+		<input type="tel" name="phone" autocomplete="tel" inputmode="tel" required maxlength="24" placeholder="<?php echo 'IN' === $country ? '98765 43210' : '+44 7700 900123'; ?>" value="<?php echo esc_attr( $profile['phone'] ); ?>">
+	</label>
+	<?php if ( empty( $profile['terms'] ) ) : ?>
+		<label class="oac-check">
+			<input type="checkbox" name="terms" value="1" required>
+			<span>I agree to the <a href="<?php echo esc_url( $terms ); ?>" target="_blank" rel="noopener">Terms &amp; Conditions</a> and <a href="<?php echo esc_url( $privacy ); ?>" target="_blank" rel="noopener">Privacy Policy</a>.</span>
+		</label>
+	<?php endif; ?>
+	<label class="oac-check">
+		<input type="checkbox" name="marketing" value="1" <?php checked( ! empty( $profile['marketing'] ) ); ?>>
+		<span><?php esc_html_e( 'Send me class reminders, new courses and offers by email and WhatsApp (optional).', 'oac-theme' ); ?></span>
+	</label>
+	<?php
+}
+
 function oac_account_auth_markup( $context = 'dialog' ) {
 	if ( ! class_exists( '\\OAC\\Commerce\\Account' ) ) {
 		return;
 	}
+	$details = class_exists( '\\OAC\\Commerce\\Profile' );
+	// A signed-in student only reaches this markup to finish their details before checkout.
+	$signed = $details && is_user_logged_in();
 	?>
 	<?php if ( 'dialog' === $context ) : ?>
 	<dialog class="oac-auth-modal" id="oac-auth-modal" aria-labelledby="oac-auth-title">
@@ -122,10 +177,21 @@ function oac_account_auth_markup( $context = 'dialog' ) {
 		<div class="oac-auth-modal__content">
 			<?php if ( 'login' === $context ) : ?>
 				<span class="oac-compass" aria-hidden="true">✧</span>
-				<h1 id="oac-auth-title">Sign in</h1>
+				<h1 id="oac-auth-title"><?php echo $signed ? 'Your details' : 'Sign in'; ?></h1>
 			<?php else : ?>
-				<h2 id="oac-auth-title"><?php echo 'cart' === $context ? 'Verify your email' : 'Sign in'; ?></h2>
+				<h2 id="oac-auth-title"><?php echo $signed ? 'Your details' : ( 'cart' === $context ? 'Verify your email' : 'Sign in' ); ?></h2>
 			<?php endif; ?>
+			<?php if ( $details ) : ?>
+			<form class="oac-auth-step" method="post" data-oac-auth-profile data-context="<?php echo esc_attr( $context ); ?>" <?php if ( ! $signed ) echo 'hidden'; ?>>
+				<p><?php echo 'cart' === $context ? 'We need a few details before payment. You only do this once.' : 'Welcome! Tell us a little about you. You only do this once.'; ?></p>
+				<?php oac_account_profile_fields( $signed ? \OAC\Commerce\Profile::get( get_current_user_id() ) : array( 'name' => '', 'phone' => '', 'country' => '', 'region' => '', 'terms' => false, 'marketing' => false ) ); ?>
+				<button class="button button--coral" type="submit"><?php echo 'cart' === $context ? esc_html__( 'Save & continue to payment', 'oac-theme' ) : esc_html__( 'Save details', 'oac-theme' ); ?></button>
+				<?php if ( 'cart' !== $context ) : ?>
+					<div class="oac-code-actions"><button type="button" data-oac-skip><?php esc_html_e( 'Skip for now', 'oac-theme' ); ?></button></div>
+				<?php endif; ?>
+			</form>
+			<?php endif; ?>
+			<?php if ( ! $signed ) : ?>
 			<form class="oac-auth-step" method="post" data-oac-auth-send>
 				<p><?php echo 'cart' === $context ? 'Use your course email to receive a six-digit code.' : 'Enter your email to receive a six-digit sign-in code.'; ?></p>
 				<label><?php esc_html_e( 'Email address', 'oac-theme' ); ?>
@@ -141,6 +207,7 @@ function oac_account_auth_markup( $context = 'dialog' ) {
 				<button class="button button--coral" type="submit"><?php esc_html_e( 'Verify & continue', 'oac-theme' ); ?></button>
 				<div class="oac-code-actions"><button type="button" data-oac-change>Change email</button><button type="button" data-oac-resend>Resend code</button></div>
 			</form>
+			<?php endif; ?>
 			<p class="oac-auth-modal__status" role="status" aria-live="polite"></p>
 		</div>
 	<?php if ( 'dialog' === $context ) : ?></dialog><?php else : ?></section><?php endif; ?>

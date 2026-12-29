@@ -10,6 +10,7 @@
 	const send = modal?.querySelector('[data-oac-auth-send]');
 	const verify = modal?.querySelector('[data-oac-auth-verify]');
 	const resend = modal?.querySelector('[data-oac-resend]');
+	const details = modal?.querySelector('[data-oac-auth-profile]');
 	const status = modal?.querySelector('[role=status]');
 	const menu = document.querySelector('.oac-account-menu');
 	let email = '', until = 0, busy = false, timer;
@@ -19,6 +20,7 @@
 		status.classList.toggle('is-error', error);
 	}
 	function countdown() {
+		if (!resend) return;
 		const seconds = Math.ceil((until - Date.now()) / 1000);
 		resend.disabled = busy || seconds > 0;
 		resend.textContent = seconds > 0 ? 'Resend in ' + seconds + 's' : 'Resend code';
@@ -27,7 +29,7 @@
 	function setBusy(value) {
 		busy = value;
 		modal.setAttribute('aria-busy', String(value));
-		modal.querySelectorAll('.oac-auth-step button, input').forEach(el => el.disabled = value);
+		modal.querySelectorAll('.oac-auth-step button, input, select').forEach(el => el.disabled = value);
 		countdown();
 	}
 	function changeEmail() {
@@ -44,7 +46,7 @@
 		if (config.authenticated) return location.assign(config.accountUrl);
 		if (!modal || modal.hidden) return location.assign(config.loginUrl);
 		if (modal.showModal && !modal.open) modal.showModal();
-		(send.hidden ? verify.elements.code : send.elements.email).focus();
+		(details && !details.hidden ? details.elements.name : send.hidden ? verify.elements.code : send.elements.email).focus();
 	});
 	document.addEventListener('keydown', event => {
 		if (menu?.open && event.key === 'Escape') {
@@ -107,7 +109,7 @@
 	}
 	send?.addEventListener('submit', sendCode);
 	resend?.addEventListener('click', sendCode);
-	modal?.querySelector('[data-oac-change]').addEventListener('click', () => {
+	modal?.querySelector('[data-oac-change]')?.addEventListener('click', () => {
 		title.textContent = originalTitle;
 		changeEmail();
 	});
@@ -119,6 +121,17 @@
 		try {
 			const data = await request('verify', {email, code: verify.elements.code.value.trim()});
 			if (!data.authenticated) throw Error('Sign-in could not be confirmed. Please try again.');
+			if (details && data.profile_complete === false) {
+				// New student, or details missing: collect them once before continuing.
+				if (data.nonce) config.nonce = data.nonce;
+				setBusy(false);
+				title.textContent = 'Your details';
+				verify.hidden = true;
+				details.hidden = false;
+				message('');
+				details.elements.name.focus();
+				return;
+			}
 			if (location.pathname === new URL(config.loginUrl, location.href).pathname) location.replace(config.accountUrl);
 			else location.reload();
 		} catch (error) {
@@ -127,6 +140,47 @@
 			verify.elements.code.select();
 		}
 	});
+	// India needs a state (GST place of supply); elsewhere the number must carry its country code.
+	document.querySelectorAll('[data-oac-country]').forEach(select => {
+		const form = select.form;
+		const sync = () => {
+			const india = select.value === 'IN';
+			const region = form.querySelector('[data-oac-region]');
+			if (region) {
+				region.hidden = !india;
+				region.querySelector('select').required = india;
+			}
+			const phone = form.elements.namedItem('phone');
+			if (phone) phone.placeholder = india ? '98765 43210' : '+44 7700 900123';
+		};
+		select.addEventListener('change', sync);
+		sync();
+	});
+	const detailsFields = form => {
+		const fields = Object.fromEntries(new FormData(form));
+		if (fields.country !== 'IN') delete fields.region;
+		return fields;
+	};
+	function afterDetails() {
+		if (details.dataset.context === 'login') location.replace(config.accountUrl);
+		else location.reload();
+	}
+	details?.addEventListener('submit', async event => {
+		event.preventDefault();
+		if (busy) return;
+		const fields = detailsFields(details);
+		setBusy(true);
+		message('Saving your details…');
+		try {
+			await request('details', fields);
+			message('Saved.');
+			afterDetails();
+		} catch (error) {
+			setBusy(false);
+			message(error instanceof TypeError ? errorText : error.message, true);
+		}
+	});
+	details?.querySelector('[data-oac-skip]')?.addEventListener('click', afterDetails);
 	document.querySelectorAll('[data-oac-logout]').forEach(control => control.addEventListener('click', async () => {
 		control.disabled = true;
 		try {
@@ -145,9 +199,13 @@
 		submit.disabled = true;
 		note.textContent = 'Saving…';
 		try {
-			const data = await request('profile', { name: profile.elements.namedItem('name').value });
+			const full = profile.querySelector('[data-oac-country]');
+			const data = full
+				? await request('details', detailsFields(profile))
+				: await request('profile', { name: profile.elements.namedItem('name').value });
 			document.querySelectorAll('[data-customer-name]').forEach(el => el.textContent = data.name);
-			note.textContent = 'Your name has been saved.';
+			note.textContent = full ? 'Your details have been saved.' : 'Your name has been saved.';
+			if (full) profile.querySelector('[name=terms]')?.closest('label').remove();
 		} catch (error) {
 			note.textContent = error instanceof TypeError ? errorText : error.message;
 		} finally { submit.disabled = false; }
