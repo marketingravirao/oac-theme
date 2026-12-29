@@ -343,6 +343,10 @@ function oac_journal_head() {
 		}
 	}
 	printf( "<meta name=\"description\" content=\"%s\">\n", esc_attr( $description ) );
+	if ( ! $single ) {
+		// WordPress prints the canonical of a post itself; /journal/ and /journal/all/ need their own.
+		printf( "<link rel=\"canonical\" href=\"%s\">\n", esc_url( oac_journal_paged_url( $url ) ) );
+	}
 	$og = array(
 		'og:type' => $single ? 'article' : 'website', 'og:site_name' => 'Online Astrology Classes', 'og:title' => $title,
 		'og:description' => $description, 'og:url' => $url, 'og:image' => $image, 'og:locale' => 'en_GB',
@@ -366,9 +370,87 @@ function oac_journal_head() {
 			'image' => get_the_post_thumbnail_url( $post, 'full' ) ?: $image,
 		);
 		echo '<script type="application/ld+json">' . wp_json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . "</script>\n";
+		oac_journal_breadcrumb_json_ld( $post );
 	}
 }
 add_action( 'wp_head', 'oac_journal_head', 5 );
+
+/** The address of this page of a list: the base address, or …/page/N/ after page one. */
+function oac_journal_paged_url( $url ) {
+	$paged = max( 1, (int) get_query_var( 'paged' ) );
+	return $paged > 1 ? trailingslashit( $url ) . 'page/' . $paged . '/' : $url;
+}
+
+/**
+ * BreadcrumbList of a post: Home › Journal › its rubric › the post.
+ * Skipped when the post's own text already carries one (e.g. “When the Moon Meets the Royal Star”).
+ */
+function oac_journal_breadcrumb_json_ld( $post ) {
+	$post = get_post( $post );
+	if ( false !== strpos( (string) $post->post_content, 'BreadcrumbList' ) ) {
+		return;
+	}
+	$crumbs = array(
+		array( 'Home', home_url( '/' ) ),
+		array( 'Journal', get_post_type_archive_link( OAC_JOURNAL_TYPE ) ),
+	);
+	$category = oac_journal_primary_category( $post );
+	if ( $category ) {
+		$link = get_term_link( $category );
+		if ( ! is_wp_error( $link ) ) {
+			$crumbs[] = array( oac_journal_term_name( $category ), $link );
+		}
+	}
+	$crumbs[] = array( wp_strip_all_tags( get_the_title( $post ) ), get_permalink( $post ) );
+	$items = array();
+	foreach ( $crumbs as $i => $crumb ) {
+		$items[] = array( '@type' => 'ListItem', 'position' => $i + 1, 'name' => $crumb[0], 'item' => $crumb[1] );
+	}
+	$data = array( '@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => $items );
+	echo '<script type="application/ld+json">' . wp_json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . "</script>\n";
+}
+
+/** Rubric pages (/journal/category/…/): description from the category description, Open Graph, canonical. */
+function oac_journal_category_head() {
+	if ( ! is_tax( 'journal_category' ) ) {
+		return;
+	}
+	$term = get_queried_object();
+	$url = get_term_link( $term );
+	if ( is_wp_error( $url ) ) {
+		return;
+	}
+	$url = oac_journal_paged_url( $url );
+	$title = wp_get_document_title();
+	$description = trim( wp_strip_all_tags( term_description( $term ) ) );
+	if ( '' !== $description ) {
+		printf( "<meta name=\"description\" content=\"%s\">\n", esc_attr( $description ) );
+	}
+	printf( "<link rel=\"canonical\" href=\"%s\">\n", esc_url( $url ) );
+	$og = array(
+		'og:type' => 'website', 'og:site_name' => 'Online Astrology Classes', 'og:title' => $title,
+		'og:description' => $description, 'og:url' => $url,
+		'og:image' => get_theme_file_uri( '/assets/images/journal/og-journal.jpg' ), 'og:locale' => 'en_GB',
+	);
+	foreach ( array_filter( $og ) as $property => $content ) {
+		printf( "<meta property=\"%s\" content=\"%s\">\n", esc_attr( $property ), esc_attr( $content ) );
+	}
+	echo "<meta name=\"twitter:card\" content=\"summary_large_image\">\n";
+}
+add_action( 'wp_head', 'oac_journal_category_head', 5 );
+
+/** A rubric with no published posts yet: noindex, follow. Goes away by itself with its first post. */
+function oac_journal_empty_category_robots( $robots ) {
+	if ( is_tax( 'journal_category' ) ) {
+		$term = get_queried_object();
+		if ( $term instanceof WP_Term && 0 === (int) $term->count ) {
+			$robots['noindex'] = true;
+			$robots['follow'] = true;
+		}
+	}
+	return $robots;
+}
+add_filter( 'wp_robots', 'oac_journal_empty_category_robots' );
 
 /* ---------- assets ---------- */
 
