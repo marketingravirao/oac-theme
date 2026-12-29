@@ -330,3 +330,24 @@
 	.oac-cart-skeleton { grid-template-columns:1fr }
 }
 .oac-cart-gate .oac-login .oac-auth-step p { text-align:left }
+
+/* Wider sign-in card: two columns once the card itself has room */
+.oac-login { width:100%; max-width:min(75vw,60rem); container-type:inline-size }
+.oac-cart-gate__panel { width:min(100%,75vw,60rem) }
+.oac-login .oac-auth-tabs { justify-self:center; width:min(100%,28rem) }
+@media (max-width:800px) {
+	.oac-login { max-width:100% }
+	.oac-cart-gate__panel { width:100% }
+}
+@container (min-width:40rem) {
+	.oac-login :is([data-oac-auth-register],[data-oac-auth-profile]) { grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:1.5rem; row-gap:1.1rem; align-items:end }
+	.oac-login :is([data-oac-auth-register],[data-oac-auth-profile]) > :is(p,.oac-check,button,.oac-code-actions) { grid-column:1 / -1 }
+	.oac-login :is([data-oac-auth-register],[data-oac-auth-profile]) > button[type=submit] { justify-self:center; width:min(100%,24rem) }
+	.oac-login :is([data-oac-auth-send],[data-oac-auth-verify]) { grid-template-columns:minmax(0,1fr) auto; column-gap:1rem; align-items:end }
+	.oac-login :is([data-oac-auth-send],[data-oac-auth-verify]) > :is(p,.oac-code-actions) { grid-column:1 / -1 }
+	.oac-login :is([data-oac-auth-send],[data-oac-auth-verify]) > button[type=submit] { min-height:3.1rem; padding-inline:2rem; white-space:nowrap }
+	.oac-login .oac-auth-modal__content > p.oac-gate-note { text-align:center }
+}
+@container (min-width:40rem) {
+	.oac-cart-gate .oac-auth-modal__content h2, .oac-cart-gate .oac-login .oac-auth-step > p { text-align:center }
+}
