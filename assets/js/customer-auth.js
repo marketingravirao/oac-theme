@@ -216,26 +216,20 @@
 		}
 		// Signed in. Later requests need the new session's nonce.
 		if (data.nonce) config.nonce = data.nonce;
-		if (details && data.profile_complete === false) {
-			if (pending) {
-				// Registration: save the details given before the code.
-				message('Creating your account…');
-				try {
-					await request('details', pending);
-					return finish();
-				} catch (error) {
-					setBusy(false);
-					showDetails(pending);
-					message(error instanceof TypeError ? errorText : error.message, true);
-					return;
-				}
+		if (details && pending && data.profile_complete === false) {
+			// Registration: save the details given before the code.
+			message('Creating your account…');
+			try {
+				await request('details', pending);
+				return finish();
+			} catch (error) {
+				setBusy(false);
+				showDetails(pending);
+				message(error instanceof TypeError ? errorText : error.message, true);
+				return;
 			}
-			// Signed in without details: collect them once before continuing.
-			setBusy(false);
-			message('');
-			showDetails();
-			return;
 		}
+		// Signing in never asks for details: checkout asks for anything still missing.
 		// An existing student keeps their saved details, whichever tab they used.
 		finish();
 	});
