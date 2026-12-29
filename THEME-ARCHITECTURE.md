@@ -6,7 +6,7 @@
 - `header.php` and `footer.php` provide the shared shell; WordPress menus can be assigned to **Primary Navigation**.
 - `front-page.php` composes the homepage from `template-parts/sections/home/`.
 - `templates/template-about.php` is the selectable **About Us** page template; its sections are in `template-parts/sections/about/` and its CSS loads only when that template is selected.
-- `templates/template-contact.php` is the selectable **Contact** page template; it preserves the LeadConnector form and Ahmedabad map, and loads contact styles/animations only when assigned.
+- `templates/template-contact.php` is the selectable **Contact** page template; its "Ask a Question" form is the site's enquiry form (`inc/enquiry.php`, `assets/js/enquiry.js`) with an extra "Your question is about" field, beside the Ahmedabad map. It loads `assets/css/pages/contact-page.css` (images in `assets/images/contact/`) and the enquiry scripts only when assigned. `/contact/` redirects to `/contact-us/` (`inc/setup.php`).
 - `template-parts/components/` contains reusable button, section heading, topic, book, and FAQ markup.
 - `assets/css/theme.css` holds design tokens and shared styles. `assets/css/pages/home.css` is enqueued only on the front page.
 - Shared `.section` spacing is controlled by `--section-space` in `theme.css` (88px desktop, 62px mobile); page stylesheets should compose this utility rather than redefining section padding.

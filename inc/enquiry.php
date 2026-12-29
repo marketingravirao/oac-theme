@@ -1,6 +1,6 @@
 <?php
 /**
- * The "Ask a question" forms on the home page and the course pages.
+ * The "Ask a question" forms on the home page, the course pages and the Contact page.
  * With OAC Commerce active they post to its Enquiries module, which keeps each enquiry in
  * WP Admin → Enquiries and sends it to HighLevel. Without the plugin they fall back to email.
  * Script: assets/js/enquiry.js.
@@ -13,14 +13,14 @@ function oac_enquiry_enabled() {
 	return class_exists( '\OAC\Commerce\Enquiries' );
 }
 
+/** Answer choices: value => label. The plugin's lists win; these fill any list an older plugin lacks (topic). */
 function oac_enquiry_choices() {
-	if ( oac_enquiry_enabled() ) {
-		return \OAC\Commerce\Enquiries::choices();
-	}
-	return array(
+	$choices = array(
+		'topic'      => array( 'course' => 'Choosing a course', 'certificate' => 'Certificate or diploma', 'organisation' => 'Learning for an organisation', 'purchase' => 'A course I have bought', 'other' => 'Something else' ),
 		'experience' => array( 'none' => 'None yet', 'basics' => 'I know the basics', 'self-study' => 'I study on my own', 'practise' => 'I already practise' ),
 		'goal'       => array( 'personal' => 'For myself and my family', 'professional' => 'Professional practice', 'unsure' => 'Not sure yet' ),
 	);
+	return oac_enquiry_enabled() ? \OAC\Commerce\Enquiries::choices() + $choices : $choices;
 }
 
 /** The result of a submission without JavaScript, from ?enquiry= after the redirect. */
@@ -41,9 +41,10 @@ function oac_enquiry_error_message( $result ) {
 
 /**
  * Opening <form> tag. $tried is the class added after the first submit attempt, which shows the
- * field errors. A form already sent (no-JS redirect) is hidden in favour of the thank-you panel.
+ * field errors. $form says which form this is (home, course or contact), stored on the Enquiry
+ * as "Form". A form already sent (no-JS redirect) is hidden in favour of the thank-you panel.
  */
-function oac_enquiry_form_open( $class, $tried ) {
+function oac_enquiry_form_open( $class, $tried, $form ) {
 	$attributes = array(
 		'class'               => $class,
 		'data-enquiry-form'   => '',
@@ -66,6 +67,7 @@ function oac_enquiry_form_open( $class, $tried ) {
 	if ( oac_enquiry_enabled() ) {
 		echo '<input type="hidden" name="action" value="' . esc_attr( \OAC\Commerce\Enquiries::ACTION ) . '">';
 		echo '<input type="hidden" name="oac_page" value="' . esc_url( is_singular() ? get_permalink() : home_url( '/' ) ) . '">';
+		echo '<input type="hidden" name="oac_form" value="' . esc_attr( $form ) . '">';
 		// Left empty by people; bots fill it in.
 		echo '<div class="oac-enquiry-trap" aria-hidden="true"><label>Website <input name="oac_website" tabindex="-1" autocomplete="off"></label></div>';
 	}

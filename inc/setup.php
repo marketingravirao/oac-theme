@@ -92,6 +92,20 @@ function oac_personalized_cache_headers() {
 }
 add_action( 'send_headers', 'oac_personalized_cache_headers' );
 
+// The short address /contact/ (no page of its own) opens the Contact page.
+function oac_redirect_short_contact() {
+	if ( ! is_404() ) {
+		return;
+	}
+	$path = trim( (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
+	$home = trim( (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ), '/' );
+	if ( ( '' === $home ? 'contact' : $home . '/contact' ) === $path ) {
+		wp_safe_redirect( home_url( '/contact-us/' ), 301, 'OAC Theme' );
+		exit;
+	}
+}
+add_action( 'template_redirect', 'oac_redirect_short_contact' );
+
 function oac_account_auth_markup( $context = 'dialog' ) {
 	if ( ! class_exists( '\\OAC\\Commerce\\Account' ) ) {
 		return;

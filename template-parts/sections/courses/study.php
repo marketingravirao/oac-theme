@@ -216,7 +216,7 @@ if ( 4 === count( $complete['ids'] ) ) {
       <h3 <?php oac_enquiry_intro_attributes(); ?>>Ask a question</h3>
       <p class="fm-sub" <?php oac_enquiry_intro_attributes(); ?>>Tell us a little about yourself and we will help you choose the right level.</p>
       <?php $choices = oac_enquiry_choices(); ?>
-      <?php oac_enquiry_form_open( 'fm', 'tried' ); ?>
+      <?php oac_enquiry_form_open( 'fm', 'tried', 'course' ); ?>
         <div class="fm-grid">
           <div class="fm-f"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><span class="fm-err" id="e-name">Enter your name</span></div>
           <div class="fm-f"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><span class="fm-err" id="e-email">Enter an email address like name@example.com</span></div>

@@ -60,10 +60,9 @@ function oac_enqueue_assets() {
 		wp_enqueue_style( 'oac-about', get_theme_file_uri( $about_css ), array( 'oac-theme' ), oac_asset_version( $about_css ) );
 	}
 	if ( $is_contact ) {
-		$contact_css = '/assets/css/pages/contact.css';
+		$contact_css = '/assets/css/pages/contact-page.css';
 		wp_enqueue_style( 'oac-contact', get_theme_file_uri( $contact_css ), array( 'oac-theme' ), oac_asset_version( $contact_css ) );
-		wp_enqueue_script( 'oac-leadconnector-form', 'https://link.msgsndr.com/js/form_embed.js?ver=4.0.6', array(), null, true );
-		wp_script_add_data( 'oac-leadconnector-form', 'strategy', 'defer' );
+		oac_enqueue_enquiry_script();
 	}
 	if ( $is_affiliates ) {
 		$affiliates_css = '/assets/css/pages/affiliates.css';
@@ -147,7 +146,7 @@ function oac_enqueue_assets() {
 }
 add_action( 'wp_enqueue_scripts', 'oac_enqueue_assets' );
 
-// The "Ask a question" form on the home page and the course pages (inc/enquiry.php).
+// The "Ask a question" form on the home page, the course pages and the Contact page (inc/enquiry.php).
 function oac_enqueue_enquiry_script() {
 	// Phone field with a country picker (assets/vendor/intl-tel-input/README.md).
 	$iti = '/assets/vendor/intl-tel-input';
