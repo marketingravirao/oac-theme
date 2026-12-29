@@ -3,6 +3,10 @@
   "gold": true,
   "vine": "vine",
   "library_vine": "vine",
+  "myths": [
+    ["The Chariots of the Grahas", "/knowledge-library/mythology/the-chariots-of-the-grahas/"],
+    ["Jaimini and the Birds of the Vindhya", "/knowledge-library/mythology/jaimini-and-the-birds-of-the-vindhya/"]
+  ],
   "position": "30% 70%",
   "introduction": [
     "The Advayataraka Upanishad reads the word guru syllable by syllable: <i>gu</i> is darkness, and <i>ru</i> is what removes it. It is a spiritual reading of the word rather than a grammarian’s etymology, and it describes an ideal, not a title. For an astrologer, whose science takes its name from light, it is a fitting ideal: to bring clarity where there was confusion.",
@@ -25,7 +29,7 @@
       "lessons": [
         "Transits: Gochar and the Kakshya Concept<p>Gochara counted from the Janma Rashi: the favourable houses for each graha, the promise of the birth chart, the four Moortis of a transit, the Kakshya of 3°45′ and the strength of the houses by their Sarvashtakavarga totals.</p>"
       ],
-      "link": "",
+      "link": "/knowledge-library/disciplines/gochar/",
       "article": "Gochar"
     },
     {
@@ -87,7 +91,7 @@
         "Jaimini Astrology, Part 1<p>Who Jaimini was and how his system differs from Parashara’s: the Chara Karakas found by the degrees of the planets, the special ascendants such as the Arudha (Pada) Lagna and the Upapada, and the aspects of the signs.</p>",
         "Jaimini Astrology, Part 2: Chara Dasha and Yogas<p>The Chara Dasha, periods counted by sign: the order of the signs, the length of each period, the rules for Scorpio and Aquarius with their two lords, and the yogas of the Jaimini system.</p>"
       ],
-      "link": "",
+      "link": "/knowledge-library/disciplines/jaimini-and-chara-dasha/",
       "article": "Jaimini and Chara Dasha"
     }
   ],

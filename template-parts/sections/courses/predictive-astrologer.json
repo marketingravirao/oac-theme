@@ -3,6 +3,9 @@
   "gold": true,
   "vine": "short-vine",
   "library_vine": "library-vine",
+  "myths": [
+    ["Soma and the Daughters of Daksha", "/knowledge-library/mythology/soma-and-the-daughters-of-daksha/"]
+  ],
   "position": "8% 12%",
   "introduction": [
     "Jyotisha is the science of time. One of the six Vedangas, the limbs of the Veda, it was originally concerned with determining the proper time for Vedic rites, and the Paniniya Shiksha calls it the eye of the Veda. Its name comes from <i>jyotis</i>, light: it reads time in the movement of the lights of the sky.",

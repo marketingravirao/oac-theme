@@ -3,6 +3,9 @@
   "gold": true,
   "vine": "vine",
   "library_vine": "vine",
+  "myths": [
+    ["Godhuli: The Hour of Cow-Dust", "/knowledge-library/mythology/godhuli/"]
+  ],
   "position": "78% 30%",
   "introduction": [
     "Jyotisha holds that a moment has a quality, and that the quality can be known. A birth chart shows what a life holds, but it does not yet say when. Many teachers explain the planetary periods in these terms: the chart records the karma a person brings, and the periods show when each part of it is ready to come forward. Prediction asks both questions, what and when, and the second is often the one that matters most to the person asking.",
@@ -83,7 +86,7 @@
     {
       "image": "niche-11.webp",
       "alt": "A white horse with hennaed legs before the sun, figure for the Tajika System",
-      "symbol": "Tajika came to India from Persian astrology; its yearly chart is cast for the Sun’s return.",
+      "symbol": "Tajika came to India from Perso-Arabic astrology; its yearly chart is cast for the Sun’s return.",
       "title": "The Tajika System",
       "sanskrit": "ताजिक",
       "body": "<p>What will this year of my life bring? Tajika answers with a chart of its own for every year, cast for the moment the Sun returns to its place at birth, and with its own aspects and yogas, a method that came into Jyotisha from the Perso-Arabic astrological tradition. You will learn to cast this annual chart, the Varshaphala, with the Dhruvanka table, to find the Muntha, to apply the Mudda Dasha, which compresses the planetary periods into a single year, and to read the Tajika aspects and yogas, among them Ithasala, through the lords of the ascendant and of the matter in question.</p><p>A birthday is a natural moment to look ahead. With the annual chart you can see which areas of life a coming year is likely to bring forward, for you or for someone in your family, and plan with that in mind: when to press on, when to consolidate and what to prepare for.</p><p>For a practising astrologer, the annual reading is a natural, recurring consultation, and Tajika gives it a method of its own. Read together with the birth chart and the running dasha, it lets you give a focused forecast for the year ahead.</p>",

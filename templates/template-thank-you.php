@@ -11,9 +11,9 @@ get_header();
 		<div class="site-width">
 			<div class="purchase-thank-you__card" data-animate="fade-up">
 				<header class="purchase-thank-you__header">
-					<p class="purchase-thank-you__eyebrow"><?php esc_html_e( 'ENROLLMENT CONFIRMATION', 'oac-theme' ); ?></p>
+					<p class="purchase-thank-you__eyebrow"><?php esc_html_e( 'ENROLMENT CONFIRMATION', 'oac-theme' ); ?></p>
 					<h1 id="purchase-thank-you-title"><?php esc_html_e( 'Thank you. Your next chapter starts here.', 'oac-theme' ); ?></h1>
-					<p class="purchase-thank-you__intro"><?php esc_html_e( 'If your payment was successful, we’ll email your order confirmation and course access details to the address you used at enrollment.', 'oac-theme' ); ?></p>
+					<p class="purchase-thank-you__intro"><?php esc_html_e( 'If your payment was successful, we’ll email your order confirmation and course access details to the address you used at enrolment.', 'oac-theme' ); ?></p>
 				</header>
 
 				<section class="purchase-thank-you__next" aria-labelledby="purchase-thank-you-next-title">

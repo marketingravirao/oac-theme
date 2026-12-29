@@ -3,6 +3,9 @@
   "gold": false,
   "vine": "vine",
   "library_vine": "vine",
+  "myths": [
+    ["The Churning of the Ocean", "/knowledge-library/mythology/samudra-manthana/"]
+  ],
   "position": "42% 40%",
   "introduction": [
     "Varahamihira opens his Brihat Samhita by describing Jyotisha as a science that rests on three branches. Tantra follows the motion of the planets by calculation, hora reads the chart of a person, and samhita reads the sky for the world at large: weather and harvests, omens, and the fortunes of countries. The order is telling: a reading is only as sound as the sky behind it. Before a house can be interpreted, the places of the planets, the signs and the rising degree must be true to the sky, and Khagola Shastra, the science of the celestial sphere, shows you where they come from.",
