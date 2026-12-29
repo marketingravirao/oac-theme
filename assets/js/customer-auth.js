@@ -14,6 +14,7 @@
 	const status = modal?.querySelector('[role=status]');
 	const tablist = modal?.querySelector('[data-oac-auth-tabs]');
 	const tabs = Array.from(modal?.querySelectorAll('[data-oac-tab]') || []);
+	const notFound = modal?.querySelector('[data-oac-not-found]');
 	const context = modal?.dataset.context || details?.dataset.context || 'dialog';
 	const menu = document.querySelector('.oac-account-menu');
 	// origin: the form that asked for the code. pending: registration details saved after the code.
@@ -50,6 +51,7 @@
 		verify.reset();
 		if (details) details.hidden = true;
 		if (tablist) tablist.hidden = false;
+		if (notFound) notFound.hidden = true;
 		title.textContent = titleFor(form);
 		message('');
 		if (focus) (form === register ? register.elements.namedItem('name') : send.elements.email).focus();
@@ -164,7 +166,16 @@
 		verify.elements.code.focus();
 		message('Sending your code…');
 		try {
-			const data = await request('send', { email });
+			const data = await request('send', { email, intent: form === register ? 'register' : 'signin' });
+			if (data.message === 'not_found' && notFound) {
+				// No account and no HighLevel contact for this email: no code was sent.
+				setBusy(false);
+				showForm(send, false);
+				email = '';
+				notFound.hidden = false;
+				notFound.querySelector('[data-oac-to-register]').focus();
+				return;
+			}
 			if (data.message === 'wait') throw Error('Please wait before requesting another code. You can still use your latest code.');
 			if (data.message !== 'sent') throw Error('We could not send a code. Check your email address or try again later.');
 			until = Date.now() + 60000;
@@ -182,6 +193,12 @@
 	register?.addEventListener('submit', sendCode);
 	resend?.addEventListener('click', sendCode);
 	modal?.querySelector('[data-oac-change]')?.addEventListener('click', () => showForm(origin));
+	notFound?.querySelector('[data-oac-to-register]').addEventListener('click', () => {
+		const address = send.elements.email.value.trim();
+		showForm(register);
+		register.elements.namedItem('email').value = address;
+	});
+	send?.elements.email.addEventListener('input', () => { if (notFound) notFound.hidden = true; });
 	verify?.addEventListener('submit', async event => {
 		event.preventDefault();
 		if (busy) return;

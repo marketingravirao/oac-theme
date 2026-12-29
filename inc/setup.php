@@ -241,6 +241,12 @@ function oac_account_auth_markup( $context = 'dialog', $tab = 'signin' ) {
 					<input type="email" name="email" autocomplete="email" required maxlength="254">
 				</label>
 				<button class="button button--coral" type="submit"><?php esc_html_e( 'Send code', 'oac-theme' ); ?></button>
+				<?php if ( $details ) : ?>
+				<div class="oac-not-found" data-oac-not-found hidden>
+					<p><strong><?php esc_html_e( 'Email not found.', 'oac-theme' ); ?></strong> <?php esc_html_e( 'Please register to continue.', 'oac-theme' ); ?></p>
+					<button type="button" class="button button--coral" data-oac-to-register><?php esc_html_e( 'Register with this email', 'oac-theme' ); ?></button>
+				</div>
+				<?php endif; ?>
 			</form>
 			<?php if ( $details ) : ?>
 			<form class="oac-auth-step" method="post" data-oac-auth-register role="tabpanel" id="oac-panel-register" aria-labelledby="oac-tab-register" <?php if ( ! $register ) echo 'hidden'; ?>>
