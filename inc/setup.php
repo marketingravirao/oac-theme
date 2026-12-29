@@ -48,6 +48,7 @@ add_filter( 'nav_menu_css_class', 'oac_mark_login_menu_item', 10, 3 );
 
 function oac_register_account_routes() {
 	add_rewrite_rule( '^login/?$', 'index.php?oac_account_view=login', 'top' );
+	add_rewrite_rule( '^register/?$', 'index.php?oac_account_view=register', 'top' );
 	add_rewrite_rule( '^cart/?$', 'index.php?oac_account_view=cart', 'top' );
 	add_rewrite_rule( '^my-account/?$', 'index.php?oac_account_view=account', 'top' );
 	add_rewrite_rule( '^my-courses/?$', 'index.php?oac_account_view=courses', 'top' );
@@ -56,6 +57,15 @@ function oac_register_account_routes() {
 	add_rewrite_tag( '%oac_account_view%', '([^&]+)' );
 }
 add_action( 'init', 'oac_register_account_routes' );
+
+// Refresh rewrite rules once when the account routes change (a theme update does not switch themes).
+function oac_refresh_account_routes() {
+	if ( '2' !== get_option( 'oac_account_routes' ) ) {
+		flush_rewrite_rules( false );
+		update_option( 'oac_account_routes', '2' );
+	}
+}
+add_action( 'init', 'oac_refresh_account_routes', 20 );
 
 function oac_account_template( $template ) {
 	$view = get_query_var( 'oac_account_view' );
@@ -68,7 +78,7 @@ function oac_account_template( $template ) {
 add_filter( 'template_include', 'oac_account_template' );
 
 add_filter( 'document_title_parts', static function ( $parts ) {
-	$titles = array( 'login' => 'Sign in', 'cart' => 'Your cart', 'account' => 'My courses', 'orders' => 'My orders', 'profile' => 'My profile', 'courses' => 'My courses' );
+	$titles = array( 'login' => 'Sign in', 'register' => 'Register', 'cart' => 'Your cart', 'account' => 'My courses', 'orders' => 'My orders', 'profile' => 'My profile', 'courses' => 'My courses' );
 	$view = get_query_var( 'oac_account_view' );
 	if ( is_string( $view ) && isset( $titles[ $view ] ) ) {
 		$parts['title'] = $titles[ $view ];
@@ -119,7 +129,7 @@ function oac_policy_url( $template, $fallback ) {
  *
  * @param array $profile Saved values from \OAC\Commerce\Profile::get().
  */
-function oac_account_profile_fields( $profile ) {
+function oac_account_profile_fields( $profile, $with_email = false ) {
 	$country = $profile['country'] ?: 'IN';
 	$privacy = get_privacy_policy_url() ?: oac_policy_url( 'template-policy-privacy.php', '/privacy-policy/' );
 	$terms = oac_policy_url( 'template-policy-terms.php', '/terms-and-conditions/' );
@@ -127,6 +137,11 @@ function oac_account_profile_fields( $profile ) {
 	<label><?php esc_html_e( 'Full name', 'oac-theme' ); ?>
 		<input type="text" name="name" autocomplete="name" required maxlength="120" value="<?php echo esc_attr( $profile['name'] ); ?>">
 	</label>
+	<?php if ( $with_email ) : ?>
+		<label><?php esc_html_e( 'Email address', 'oac-theme' ); ?>
+			<input type="email" name="email" autocomplete="email" required maxlength="254">
+		</label>
+	<?php endif; ?>
 	<label><?php esc_html_e( 'Country', 'oac-theme' ); ?>
 		<select name="country" autocomplete="country" required data-oac-country>
 			<?php foreach ( \OAC\Commerce\Profile::countries() as $code => $label ) : ?>
@@ -143,7 +158,7 @@ function oac_account_profile_fields( $profile ) {
 		</select>
 	</label>
 	<label><?php esc_html_e( 'Mobile number (WhatsApp preferred)', 'oac-theme' ); ?>
-		<input type="tel" name="phone" autocomplete="tel" inputmode="tel" required maxlength="24" placeholder="<?php echo 'IN' === $country ? '98765 43210' : '+44 7700 900123'; ?>" value="<?php echo esc_attr( $profile['phone'] ); ?>">
+		<input type="tel" name="phone" autocomplete="tel" inputmode="tel" required maxlength="24" pattern="[\+0-9 \(\)\.\-]{8,24}" title="<?php esc_attr_e( 'Digits, spaces and a leading + only', 'oac-theme' ); ?>" placeholder="<?php echo 'IN' === $country ? '98765 43210' : '+44 7700 900123'; ?>" value="<?php echo esc_attr( $profile['phone'] ); ?>">
 	</label>
 	<?php if ( empty( $profile['terms'] ) ) : ?>
 		<label class="oac-check">
@@ -158,13 +173,28 @@ function oac_account_profile_fields( $profile ) {
 	<?php
 }
 
-function oac_account_auth_markup( $context = 'dialog' ) {
+/**
+ * Sign-in and registration markup.
+ *
+ * Contexts: login (the /login/ and /register/ page), gate (guest cart overlay),
+ * cart (a signed-in student finishing their details beside the cart) and dialog (legacy popup).
+ *
+ * @param string $context Where the markup is shown.
+ * @param string $tab     signin or register: the tab open at first.
+ */
+function oac_account_auth_markup( $context = 'dialog', $tab = 'signin' ) {
 	if ( ! class_exists( '\\OAC\\Commerce\\Account' ) ) {
 		return;
 	}
 	$details = class_exists( '\\OAC\\Commerce\\Profile' );
 	// A signed-in student only reaches this markup to finish their details before checkout.
 	$signed = $details && is_user_logged_in();
+	$register = $details && 'register' === $tab;
+	$empty = array( 'name' => '', 'phone' => '', 'country' => '', 'region' => '', 'terms' => false, 'marketing' => false );
+	$titles = 'gate' === $context
+		? array( 'signin' => __( 'Sign in to see your cart', 'oac-theme' ), 'register' => __( 'Register to see your cart', 'oac-theme' ) )
+		: array( 'signin' => __( 'Sign in', 'oac-theme' ), 'register' => __( 'Create your account', 'oac-theme' ) );
+	$title = $signed ? __( 'Your details', 'oac-theme' ) : $titles[ $register ? 'register' : 'signin' ];
 	?>
 	<?php if ( 'dialog' === $context ) : ?>
 	<dialog class="oac-auth-modal" id="oac-auth-modal" aria-labelledby="oac-auth-title">
@@ -172,19 +202,30 @@ function oac_account_auth_markup( $context = 'dialog' ) {
 			<button class="oac-auth-modal__close" type="submit" value="close" aria-label="<?php esc_attr_e( 'Close sign-in', 'oac-theme' ); ?>">×</button>
 		</form>
 	<?php else : ?>
-	<section id="oac-auth-modal" class="oac-inline-auth" <?php if ( 'cart' === $context ) echo 'hidden'; ?>>
+	<section id="oac-auth-modal" class="oac-inline-auth" data-context="<?php echo esc_attr( $context ); ?>" <?php if ( 'cart' === $context ) echo 'hidden'; ?>
+		data-title-signin="<?php echo esc_attr( $titles['signin'] ); ?>" data-title-register="<?php echo esc_attr( $titles['register'] ); ?>">
 	<?php endif; ?>
 		<div class="oac-auth-modal__content">
 			<?php if ( 'login' === $context ) : ?>
 				<span class="oac-compass" aria-hidden="true">✧</span>
-				<h1 id="oac-auth-title"><?php echo $signed ? 'Your details' : 'Sign in'; ?></h1>
+				<h1 id="oac-auth-title"><?php echo esc_html( $title ); ?></h1>
 			<?php else : ?>
-				<h2 id="oac-auth-title"><?php echo $signed ? 'Your details' : ( 'cart' === $context ? 'Verify your email' : 'Sign in' ); ?></h2>
+				<h2 id="oac-auth-title"><?php echo esc_html( $title ); ?></h2>
+			<?php endif; ?>
+			<?php if ( 'gate' === $context && ! $signed ) : ?>
+				<p class="oac-gate-note"><?php esc_html_e( 'Your selected courses are saved. Sign in, or register if you are new, to review them and pay.', 'oac-theme' ); ?>
+					<strong data-oac-cart-waiting hidden></strong></p>
+			<?php endif; ?>
+			<?php if ( ! $signed && $details ) : ?>
+			<div class="oac-auth-tabs" role="tablist" aria-label="<?php esc_attr_e( 'Sign in or register', 'oac-theme' ); ?>" data-oac-auth-tabs>
+				<button type="button" role="tab" id="oac-tab-signin" aria-controls="oac-panel-signin" aria-selected="<?php echo $register ? 'false' : 'true'; ?>" <?php if ( $register ) echo 'tabindex="-1"'; ?> data-oac-tab="signin"><?php esc_html_e( 'I’m a student', 'oac-theme' ); ?></button>
+				<button type="button" role="tab" id="oac-tab-register" aria-controls="oac-panel-register" aria-selected="<?php echo $register ? 'true' : 'false'; ?>" <?php if ( ! $register ) echo 'tabindex="-1"'; ?> data-oac-tab="register"><?php esc_html_e( 'New student', 'oac-theme' ); ?></button>
+			</div>
 			<?php endif; ?>
 			<?php if ( $details ) : ?>
 			<form class="oac-auth-step" method="post" data-oac-auth-profile data-context="<?php echo esc_attr( $context ); ?>" <?php if ( ! $signed ) echo 'hidden'; ?>>
 				<p><?php echo 'cart' === $context ? 'We need a few details before payment. You only do this once.' : 'Welcome! Tell us a little about you. You only do this once.'; ?></p>
-				<?php oac_account_profile_fields( $signed ? \OAC\Commerce\Profile::get( get_current_user_id() ) : array( 'name' => '', 'phone' => '', 'country' => '', 'region' => '', 'terms' => false, 'marketing' => false ) ); ?>
+				<?php oac_account_profile_fields( $signed ? \OAC\Commerce\Profile::get( get_current_user_id() ) : $empty ); ?>
 				<button class="button button--coral" type="submit"><?php echo 'cart' === $context ? esc_html__( 'Save & continue to payment', 'oac-theme' ) : esc_html__( 'Save details', 'oac-theme' ); ?></button>
 				<?php if ( 'cart' !== $context ) : ?>
 					<div class="oac-code-actions"><button type="button" data-oac-skip><?php esc_html_e( 'Skip for now', 'oac-theme' ); ?></button></div>
@@ -192,13 +233,20 @@ function oac_account_auth_markup( $context = 'dialog' ) {
 			</form>
 			<?php endif; ?>
 			<?php if ( ! $signed ) : ?>
-			<form class="oac-auth-step" method="post" data-oac-auth-send>
-				<p><?php echo 'cart' === $context ? 'Use your course email to receive a six-digit code.' : 'Enter your email to receive a six-digit sign-in code.'; ?></p>
+			<form class="oac-auth-step" method="post" data-oac-auth-send <?php if ( $details ) echo 'role="tabpanel" id="oac-panel-signin" aria-labelledby="oac-tab-signin"'; ?> <?php if ( $register ) echo 'hidden'; ?>>
+				<p><?php esc_html_e( 'Enter the email you registered with. We’ll send you a six-digit sign-in code.', 'oac-theme' ); ?></p>
 				<label><?php esc_html_e( 'Email address', 'oac-theme' ); ?>
 					<input type="email" name="email" autocomplete="email" required maxlength="254">
 				</label>
 				<button class="button button--coral" type="submit"><?php esc_html_e( 'Send code', 'oac-theme' ); ?></button>
 			</form>
+			<?php if ( $details ) : ?>
+			<form class="oac-auth-step" method="post" data-oac-auth-register role="tabpanel" id="oac-panel-register" aria-labelledby="oac-tab-register" <?php if ( ! $register ) echo 'hidden'; ?>>
+				<p><?php esc_html_e( 'New to Online Astrology Classes? Fill in your details and we’ll email you a code to confirm your account.', 'oac-theme' ); ?></p>
+				<?php oac_account_profile_fields( $empty, true ); ?>
+				<button class="button button--coral" type="submit"><?php esc_html_e( 'Register & send code', 'oac-theme' ); ?></button>
+			</form>
+			<?php endif; ?>
 			<form class="oac-auth-step" method="post" data-oac-auth-verify hidden>
 				<p>Enter the code sent to <strong data-oac-recipient></strong>. It expires in 10 minutes.</p>
 				<label><?php esc_html_e( 'Six-digit code', 'oac-theme' ); ?>

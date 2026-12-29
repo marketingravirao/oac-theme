@@ -294,3 +294,39 @@
 .oac-auth-step label.oac-check input[type=checkbox] { flex:none; width:1.15rem; height:1.15rem; min-height:0; margin:.15rem 0 0; padding:0; accent-color:#ae3727 }
 .oac-auth-step label.oac-check a { color:#a34629; text-decoration:underline }
 .oac-inline-auth .oac-auth-step select { border-color:#b7ac9b }
+
+/* Sign in / Register tabs */
+.oac-auth-tabs { display:grid; grid-template-columns:1fr 1fr; gap:.25rem; padding:.3rem; border-radius:999px; background:#f4ede1 }
+.oac-auth-tabs[hidden] { display:none!important }
+.oac-auth-tabs button { min-height:2.75rem; padding:.6rem .5rem; border:0; border-radius:999px; background:none; color:#5b5f70; font:600 .95rem/1.2 'Hanken Grotesk',sans-serif; cursor:pointer }
+.oac-auth-tabs button[aria-selected=true] { background:#fff; color:#111833; box-shadow:0 1px 4px rgb(17 24 51 / 14%) }
+.oac-auth-tabs button:hover:not([aria-selected=true]) { color:#893421 }
+.oac-auth-tabs button:disabled { opacity:.6; cursor:wait }
+
+/* Guest cart: a blurred placeholder under the sign-in card */
+.oac-cart-gate { display:grid; margin-top:1.5rem }
+.oac-cart-gate > * { grid-area:1 / 1 }
+.oac-cart-skeleton { display:grid; grid-template-columns:minmax(0,1fr) minmax(16rem,24rem); gap:2rem; align-content:start; filter:blur(6px); opacity:.7; pointer-events:none; user-select:none }
+.oac-skel-items, .oac-skel-summary { display:grid; gap:1rem; align-content:start; padding:1.5rem; border:1px solid #e1d8c8; border-radius:1rem; background:#fff }
+.oac-skel-summary { padding-top:0; overflow:hidden }
+.oac-skel-row { display:grid; grid-template-columns:5rem minmax(0,1fr) 5rem; gap:1rem; align-items:center; padding-top:1rem; border-top:1px solid #eee6d8 }
+.oac-skel-lines { display:grid; gap:.6rem }
+.oac-skel { display:block; height:1rem; border-radius:.5rem; background:linear-gradient(90deg,#ebe3d5 25%,#f6f1e8 50%,#ebe3d5 75%); background-size:200% 100%; animation:oac-skel 1.6s linear infinite }
+.oac-skel--title { width:45%; height:2rem }
+.oac-skel--cover { width:5rem; height:5rem; border-radius:.8rem }
+.oac-skel--short { width:55% }
+.oac-skel--price { height:1.25rem }
+.oac-skel--band { height:4.5rem; margin:0 -1.5rem .5rem; border-radius:0; background:#111833; animation:none }
+.oac-skel--button { height:3rem; margin-top:1rem; border-radius:999px; background:#d79a8e; animation:none }
+@keyframes oac-skel { to { background-position:-200% 0 } }
+@media (prefers-reduced-motion:reduce) { .oac-skel { animation:none } }
+.oac-cart-gate__panel { position:relative; z-index:1; justify-self:center; align-self:start; width:min(100%,30rem); padding:clamp(1rem,5vw,3.5rem) 0 2rem }
+.oac-cart-gate .oac-login { max-width:none; margin:0; text-align:left; box-shadow:0 1.5rem 4rem rgb(17 24 51 / 18%) }
+.oac-cart-gate .oac-auth-modal__content h2 { margin:0; font:400 clamp(2rem,6vw,2.6rem)/1.1 'Instrument Serif',serif; color:#111833 }
+.oac-gate-note { margin:0; font:400 1rem/1.5 'Hanken Grotesk',sans-serif; color:#505668 }
+.oac-gate-note strong { display:block; margin-top:.35rem; color:#893421 }
+.oac-gate-note strong[hidden] { display:none }
+@media (max-width:800px) {
+	.oac-cart-skeleton { grid-template-columns:1fr }
+}
+.oac-cart-gate .oac-login .oac-auth-step p { text-align:left }

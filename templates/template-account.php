@@ -15,8 +15,9 @@ $links = array(
 	'courses' => array( 'My courses', 'book-open' ),
 	'orders' => array( 'Orders', 'receipt' ), 'profile' => array( 'Profile', 'user' ),
 );
-if ( $signed && 'login' === $view ) {
-	wp_safe_redirect( home_url( '/my-account/' ) );
+if ( $signed && in_array( $view, array( 'login', 'register' ), true ) ) {
+	$back = isset( $_GET['redirect_to'] ) && is_string( $_GET['redirect_to'] ) ? esc_url_raw( wp_unslash( $_GET['redirect_to'] ) ) : '';
+	wp_safe_redirect( wp_validate_redirect( '' !== $back ? $back : home_url( '/my-account/' ), home_url( '/my-account/' ) ) );
 	exit;
 }
 nocache_headers();
@@ -31,6 +32,27 @@ get_header();
 			<h1>Your <i>cart</i></h1>
 			<a class="oac-back" href="<?php echo esc_url( home_url( '/our-courses/' ) ); ?>">&larr; Continue browsing</a>
 		</div>
+		<?php if ( ! $signed ) : ?>
+			<?php // Guests see a blurred placeholder; the cart itself loads after sign-in. ?>
+			<div class="oac-cart-gate" data-oac-cart-gate>
+				<div class="oac-cart-skeleton" aria-hidden="true" inert>
+					<div class="oac-skel-items">
+						<span class="oac-skel oac-skel--title"></span>
+						<?php for ( $i = 0; $i < 2; $i++ ) : ?>
+							<div class="oac-skel-row"><span class="oac-skel oac-skel--cover"></span><span class="oac-skel-lines"><span class="oac-skel"></span><span class="oac-skel oac-skel--short"></span></span><span class="oac-skel oac-skel--price"></span></div>
+						<?php endfor; ?>
+					</div>
+					<div class="oac-skel-summary">
+						<span class="oac-skel oac-skel--band"></span>
+						<span class="oac-skel"></span><span class="oac-skel"></span><span class="oac-skel oac-skel--short"></span>
+						<span class="oac-skel oac-skel--button"></span>
+					</div>
+				</div>
+				<div class="oac-cart-gate__panel">
+					<div class="oac-box oac-login"><?php oac_account_auth_markup( 'gate' ); ?></div>
+				</div>
+			</div>
+		<?php else : ?>
 		<?php
 		// Optional display metadata only. The commerce plugin supplies eligibility and pricing.
 		$path = oac_learning_path();
@@ -49,14 +71,15 @@ get_header();
 			</template>
 		<?php endforeach; ?>
 		<?php
-		if ( ! $signed || ( class_exists( Profile::class ) && Account::customer( $user ) && ! Profile::complete( (int) $user->ID ) ) ) {
+		if ( ( class_exists( Profile::class ) && Account::customer( $user ) && ! Profile::complete( (int) $user->ID ) ) ) {
 			oac_account_auth_markup( 'cart' );
 		}
 		?>
 		<?php echo do_shortcode( '[oac_cart]' ); ?>
+		<?php endif; ?>
 	<?php elseif ( ! $signed ) : ?>
 		<div class="oac-box oac-login">
-			<?php oac_account_auth_markup( 'login' ); ?>
+			<?php oac_account_auth_markup( 'login', 'register' === $view ? 'register' : 'signin' ); ?>
 		</div>
 	<?php elseif ( ! Account::customer( $user ) ) : ?>
 		<section class="oac-box"><h1>Student account required</h1><p>Use a separate student email to access purchases and learning history.</p><button class="oac-plain" data-oac-logout>Sign out</button></section>

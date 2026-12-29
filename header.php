@@ -109,14 +109,11 @@
 					</nav>
 				</details>
 			<?php elseif ( class_exists( '\\OAC\\Commerce\\Account' ) ) : ?>
-				<button class="oac-header-login" type="button" data-oac-login-open>
+				<a class="oac-header-login" href="<?php echo esc_url( home_url( '/login/' ) ); ?>" data-oac-login-open>
 					<?php esc_html_e( 'Sign in', 'oac-theme' ); ?>
-				</button>
+				</a>
 			<?php endif; ?>
 		</div>
-		<?php if ( class_exists( '\\OAC\\Commerce\\Account' ) ) : ?>
-			<?php if ( ! is_user_logged_in() && ! get_query_var( 'oac_account_view' ) ) oac_account_auth_markup(); ?>
-		<?php endif; ?>
 	</div>
 </header>
 </div>
