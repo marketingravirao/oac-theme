@@ -206,8 +206,10 @@ function oac_account_auth_markup( $context = 'dialog', $tab = 'signin' ) {
 		data-title-signin="<?php echo esc_attr( $titles['signin'] ); ?>" data-title-register="<?php echo esc_attr( $titles['register'] ); ?>">
 	<?php endif; ?>
 		<div class="oac-auth-modal__content">
+			<?php if ( in_array( $context, array( 'login', 'gate' ), true ) ) : ?>
+				<img class="oac-auth-emblem" src="<?php echo esc_url( get_theme_file_uri( '/assets/images/sign-in-emblem.png' ) ); ?>" alt="" width="236" height="244">
+			<?php endif; ?>
 			<?php if ( 'login' === $context ) : ?>
-				<span class="oac-compass" aria-hidden="true">✧</span>
 				<h1 id="oac-auth-title"><?php echo esc_html( $title ); ?></h1>
 			<?php else : ?>
 				<h2 id="oac-auth-title"><?php echo esc_html( $title ); ?></h2>
